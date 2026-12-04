@@ -1,0 +1,8 @@
+{
+  "name": "backstage-tool-cspell",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "cspell": "10.7.0"
+  }
+}

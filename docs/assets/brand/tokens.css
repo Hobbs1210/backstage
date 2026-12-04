@@ -1,0 +1,76 @@
+/* Backstage Brand Identity Tokens — Back-Fold Ribbon x Parallax Cobalt */
+
+:root,
+[data-surface="dark"] {
+  --bs-bg-canvas: #0B0E14;
+  --bs-bg-surface: #111622;
+  --bs-bg-elevated: #181F30;
+  --bs-bg-code: #0D111A;
+
+  --bs-border-subtle: #232C42;
+  --bs-border-strong: #33415C;
+
+  --bs-ink-primary: #F5F6F8;
+  --bs-ink-secondary: #9BA6BC;
+  --bs-ink-muted: #8491AB;
+
+  --bs-brand-cobalt: #3B82F6;
+  --bs-brand-fold: #1D4ED8;
+  --bs-brand-slate: #6B768B;
+
+  --bs-accent-solid: #2563EB;
+  --bs-accent-solid-hover: #1D4ED8;
+  --bs-accent-on-solid: #FFFFFF;
+  --bs-accent-text: #60A5FA;
+  --bs-accent-tint: rgba(59, 130, 246, 0.14);
+
+  --bs-ok: #4ADE80;
+  --bs-ok-tint: rgba(74, 222, 128, 0.12);
+  --bs-warn: #FBBF24;
+  --bs-warn-tint: rgba(251, 191, 36, 0.12);
+  --bs-err: #F87171;
+  --bs-err-tint: rgba(248, 113, 113, 0.12);
+
+  --bs-focus-ring: #60A5FA;
+
+  --bs-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --bs-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --bs-radius-sm: 6px;
+  --bs-radius-md: 10px;
+  --bs-radius-lg: 16px;
+  --bs-radius-pill: 999px;
+}
+
+[data-surface="light"] {
+  --bs-bg-canvas: #F6F7FA;
+  --bs-bg-surface: #FFFFFF;
+  --bs-bg-elevated: #EDF0F7;
+  --bs-bg-code: #F1F4FA;
+
+  --bs-border-subtle: #DCE2EE;
+  --bs-border-strong: #B8C3D9;
+
+  --bs-ink-primary: #111318;
+  --bs-ink-secondary: #4B5568;
+  --bs-ink-muted: #525E75;
+
+  --bs-brand-cobalt: #2563EB;
+  --bs-brand-fold: #1E40AF;
+  --bs-brand-slate: #6B768B;
+
+  --bs-accent-solid: #2563EB;
+  --bs-accent-solid-hover: #1D4ED8;
+  --bs-accent-on-solid: #FFFFFF;
+  --bs-accent-text: #1D4ED8;
+  --bs-accent-tint: rgba(37, 99, 235, 0.09);
+
+  --bs-ok: #15803D;
+  --bs-ok-tint: rgba(21, 128, 61, 0.10);
+  --bs-warn: #A16207;
+  --bs-warn-tint: rgba(161, 98, 7, 0.10);
+  --bs-err: #B91C1C;
+  --bs-err-tint: rgba(185, 28, 28, 0.10);
+
+  --bs-focus-ring: #1D4ED8;
+}

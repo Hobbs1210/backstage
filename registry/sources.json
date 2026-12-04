@@ -1,0 +1,2579 @@
+[
+  {
+    "id": "egm",
+    "name": "Elephant Goldfish Model",
+    "source": "https://github.com/google/elephant-goldfish-model",
+    "reference": "https://github.com/google/elephant-goldfish-model",
+    "kind": "Upstream plugin/workflow",
+    "purpose": "Install the complete supported plugin (including personas and standards) for Codex, Claude Code and Antigravity. Owns spec-driven architecture, independent document review, implementation readiness and drift review.",
+    "skills": [
+      {
+        "path": "skills/egm-bootstrap/SKILL.md",
+        "name": "egm-bootstrap"
+      },
+      {
+        "path": "skills/egm-brainstorm/SKILL.md",
+        "name": "egm-brainstorm"
+      },
+      {
+        "path": "skills/egm-draft/SKILL.md",
+        "name": "egm-draft"
+      },
+      {
+        "path": "skills/egm-drift-report/SKILL.md",
+        "name": "egm-drift-report"
+      },
+      {
+        "path": "skills/egm-lite/SKILL.md",
+        "name": "egm-lite"
+      },
+      {
+        "path": "skills/egm-resolve/SKILL.md",
+        "name": "egm-resolve"
+      },
+      {
+        "path": "skills/egm-review-loop/SKILL.md",
+        "name": "egm-review-loop"
+      },
+      {
+        "path": "skills/egm-review/SKILL.md",
+        "name": "egm-review"
+      }
+    ],
+    "revision": "41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf",
+    "license": "Apache-2.0",
+    "manifests": [
+      ".agents/plugins/marketplace.json",
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      ".cursor-plugin/marketplace.json",
+      ".cursor-plugin/plugin.json",
+      ".plugin/plugin.json",
+      "plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Install the complete native EGM plugin rather than staging partial skills."
+    },
+    "plugin": {
+      "package": "egm@egm",
+      "guide": "docs/harnesses.md",
+      "verifiedClients": [
+        "codex"
+      ]
+    }
+  },
+  {
+    "id": "superpowers",
+    "name": "Superpowers",
+    "source": "https://github.com/obra/superpowers",
+    "reference": "https://github.com/obra/superpowers",
+    "kind": "Plugin/skills",
+    "purpose": "Implementation workflow, systematic debugging, TDD, review and verification.",
+    "skills": [
+      {
+        "path": "skills/brainstorming/SKILL.md",
+        "name": "brainstorming"
+      },
+      {
+        "path": "skills/diagnosing-superpowers/SKILL.md",
+        "name": "diagnosing-superpowers"
+      },
+      {
+        "path": "skills/dispatching-parallel-agents/SKILL.md",
+        "name": "dispatching-parallel-agents"
+      },
+      {
+        "path": "skills/executing-plans/SKILL.md",
+        "name": "executing-plans"
+      },
+      {
+        "path": "skills/finishing-a-development-branch/SKILL.md",
+        "name": "finishing-a-development-branch"
+      },
+      {
+        "path": "skills/receiving-code-review/SKILL.md",
+        "name": "receiving-code-review"
+      },
+      {
+        "path": "skills/requesting-code-review/SKILL.md",
+        "name": "requesting-code-review"
+      },
+      {
+        "path": "skills/subagent-driven-development/SKILL.md",
+        "name": "subagent-driven-development"
+      },
+      {
+        "path": "skills/systematic-debugging/SKILL.md",
+        "name": "systematic-debugging"
+      },
+      {
+        "path": "skills/test-driven-development/SKILL.md",
+        "name": "test-driven-development"
+      },
+      {
+        "path": "skills/using-git-worktrees/SKILL.md",
+        "name": "using-git-worktrees"
+      },
+      {
+        "path": "skills/using-superpowers/SKILL.md",
+        "name": "using-superpowers"
+      },
+      {
+        "path": "skills/verification-before-completion/SKILL.md",
+        "name": "verification-before-completion"
+      },
+      {
+        "path": "skills/writing-plans/SKILL.md",
+        "name": "writing-plans"
+      },
+      {
+        "path": "skills/writing-skills/SKILL.md",
+        "name": "writing-skills"
+      }
+    ],
+    "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "license": "MIT",
+    "manifests": [
+      ".agents/plugins/marketplace.json",
+      ".antigravity-plugin/plugin.json",
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      ".cursor-plugin/plugin.json",
+      ".devin-plugin/plugin.json",
+      ".kimi-plugin/plugin.json",
+      ".muse-plugin/marketplace.json",
+      ".muse-plugin/plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Install Superpowers through its host-native plugin route."
+    },
+    "plugin": {
+      "package": "superpowers@superpowers",
+      "guide": "README.md",
+      "verifiedClients": []
+    }
+  },
+  {
+    "id": "addy",
+    "name": "Addy Osmani Agent Skills",
+    "source": "https://github.com/addyosmani/agent-skills",
+    "reference": "https://github.com/addyosmani/agent-skills",
+    "kind": "Skill collection",
+    "purpose": "Register all relevant upstream skills; activate detected/task-specific standards: accessibility-engineering, documentation-and-adrs, API design, performance, simplification, testing, and other verified skills.",
+    "skills": [
+      {
+        "path": "skills/accessibility-engineering/SKILL.md",
+        "name": "accessibility-engineering"
+      },
+      {
+        "path": "skills/api-and-interface-design/SKILL.md",
+        "name": "api-and-interface-design"
+      },
+      {
+        "path": "skills/browser-testing-with-devtools/SKILL.md",
+        "name": "browser-testing-with-devtools"
+      },
+      {
+        "path": "skills/ci-cd-and-automation/SKILL.md",
+        "name": "ci-cd-and-automation"
+      },
+      {
+        "path": "skills/code-review-and-quality/SKILL.md",
+        "name": "code-review-and-quality"
+      },
+      {
+        "path": "skills/code-simplification/SKILL.md",
+        "name": "code-simplification"
+      },
+      {
+        "path": "skills/constraint-driven-development/SKILL.md",
+        "name": "constraint-driven-development"
+      },
+      {
+        "path": "skills/context-engineering/SKILL.md",
+        "name": "context-engineering"
+      },
+      {
+        "path": "skills/debugging-and-error-recovery/SKILL.md",
+        "name": "debugging-and-error-recovery"
+      },
+      {
+        "path": "skills/deprecation-and-migration/SKILL.md",
+        "name": "deprecation-and-migration"
+      },
+      {
+        "path": "skills/documentation-and-adrs/SKILL.md",
+        "name": "documentation-and-adrs"
+      },
+      {
+        "path": "skills/doubt-driven-development/SKILL.md",
+        "name": "doubt-driven-development"
+      },
+      {
+        "path": "skills/frontend-ui-engineering/SKILL.md",
+        "name": "frontend-ui-engineering"
+      },
+      {
+        "path": "skills/git-workflow-and-versioning/SKILL.md",
+        "name": "git-workflow-and-versioning"
+      },
+      {
+        "path": "skills/idea-refine/SKILL.md",
+        "name": "idea-refine"
+      },
+      {
+        "path": "skills/incremental-implementation/SKILL.md",
+        "name": "incremental-implementation"
+      },
+      {
+        "path": "skills/interview-me/SKILL.md",
+        "name": "interview-me"
+      },
+      {
+        "path": "skills/observability-and-instrumentation/SKILL.md",
+        "name": "observability-and-instrumentation"
+      },
+      {
+        "path": "skills/performance-optimization/SKILL.md",
+        "name": "performance-optimization"
+      },
+      {
+        "path": "skills/planning-and-task-breakdown/SKILL.md",
+        "name": "planning-and-task-breakdown"
+      },
+      {
+        "path": "skills/security-and-hardening/SKILL.md",
+        "name": "security-and-hardening"
+      },
+      {
+        "path": "skills/shipping-and-launch/SKILL.md",
+        "name": "shipping-and-launch"
+      },
+      {
+        "path": "skills/source-driven-development/SKILL.md",
+        "name": "source-driven-development"
+      },
+      {
+        "path": "skills/spec-driven-development/SKILL.md",
+        "name": "spec-driven-development"
+      },
+      {
+        "path": "skills/test-driven-development/SKILL.md",
+        "name": "test-driven-development"
+      },
+      {
+        "path": "skills/using-agent-skills/SKILL.md",
+        "name": "using-agent-skills"
+      }
+    ],
+    "revision": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+    "license": "MIT",
+    "manifests": [
+      ".agents/plugins/marketplace.json",
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      "plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "dotnet",
+    "name": "Official .NET skills",
+    "source": "https://github.com/dotnet/skills",
+    "reference": "https://github.com/dotnet/skills",
+    "kind": "Plugin/skills",
+    "purpose": ".NET/C#, ASP.NET Core, Blazor, SDK, testing, MSBuild and relevant official skills.",
+    "skills": [
+      {
+        "path": "plugins/dotnet-advanced/skills/csharp-scripts/SKILL.md",
+        "name": "csharp-scripts"
+      },
+      {
+        "path": "plugins/dotnet-advanced/skills/dotnet-pinvoke/SKILL.md",
+        "name": "dotnet-pinvoke"
+      },
+      {
+        "path": "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md",
+        "name": "nuget-trusted-publishing"
+      },
+      {
+        "path": "plugins/dotnet-advanced/skills/vectorization/SKILL.md",
+        "name": "vectorization"
+      },
+      {
+        "path": "plugins/dotnet-ai/skills/technology-selection/SKILL.md",
+        "name": "technology-selection"
+      },
+      {
+        "path": "plugins/dotnet-aspnetcore/skills/convert-blazor-server-to-webapp/SKILL.md",
+        "name": "convert-blazor-server-to-webapp"
+      },
+      {
+        "path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi/SKILL.md",
+        "name": "dotnet-webapi"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/add-aspire-to-blazor/SKILL.md",
+        "name": "add-aspire-to-blazor"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/author-component/SKILL.md",
+        "name": "author-component"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/collect-user-input/SKILL.md",
+        "name": "collect-user-input"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/configure-auth/SKILL.md",
+        "name": "configure-auth"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/coordinate-components/SKILL.md",
+        "name": "coordinate-components"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/create-blazor-project/SKILL.md",
+        "name": "create-blazor-project"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/fetch-and-send-data/SKILL.md",
+        "name": "fetch-and-send-data"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/plan-ui-change/SKILL.md",
+        "name": "plan-ui-change"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/support-prerendering/SKILL.md",
+        "name": "support-prerendering"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/use-igniteui-blazor/SKILL.md",
+        "name": "use-igniteui-blazor"
+      },
+      {
+        "path": "plugins/dotnet-blazor/skills/use-js-interop/SKILL.md",
+        "name": "use-js-interop"
+      },
+      {
+        "path": "plugins/dotnet-data/skills/create-datadriven-aspnetcore/SKILL.md",
+        "name": "create-datadriven-aspnetcore"
+      },
+      {
+        "path": "plugins/dotnet-data/skills/optimizing-ef-core-queries/SKILL.md",
+        "name": "optimizing-ef-core-queries"
+      },
+      {
+        "path": "plugins/dotnet-diag/skills/analyzing-dotnet-performance/SKILL.md",
+        "name": "analyzing-dotnet-performance"
+      },
+      {
+        "path": "plugins/dotnet-diag/skills/android-tombstone-symbolication/SKILL.md",
+        "name": "android-tombstone-symbolication"
+      },
+      {
+        "path": "plugins/dotnet-diag/skills/apple-crash-symbolication/SKILL.md",
+        "name": "apple-crash-symbolication"
+      },
+      {
+        "path": "plugins/dotnet-diag/skills/clr-activation-debugging/SKILL.md",
+        "name": "clr-activation-debugging"
+      },
+      {
+        "path": "plugins/dotnet-diag/skills/dotnet-trace-collect/SKILL.md",
+        "name": "dotnet-trace-collect"
+      },
+      {
+        "path": "plugins/dotnet-diag/skills/dump-collect/SKILL.md",
+        "name": "dump-collect"
+      },
+      {
+        "path": "plugins/dotnet-diag/skills/microbenchmarking/SKILL.md",
+        "name": "microbenchmarking"
+      },
+      {
+        "path": "plugins/dotnet-experimental/skills/exp-mock-usage-analysis/SKILL.md",
+        "name": "exp-mock-usage-analysis"
+      },
+      {
+        "path": "plugins/dotnet-experimental/skills/exp-test-maintainability/SKILL.md",
+        "name": "exp-test-maintainability"
+      },
+      {
+        "path": "plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md",
+        "name": "dotnet-maui-doctor"
+      },
+      {
+        "path": "plugins/dotnet-maui/skills/maui-app-lifecycle/SKILL.md",
+        "name": "maui-app-lifecycle"
+      },
+      {
+        "path": "plugins/dotnet-maui/skills/maui-collectionview/SKILL.md",
+        "name": "maui-collectionview"
+      },
+      {
+        "path": "plugins/dotnet-maui/skills/maui-data-binding/SKILL.md",
+        "name": "maui-data-binding"
+      },
+      {
+        "path": "plugins/dotnet-maui/skills/maui-dependency-injection/SKILL.md",
+        "name": "maui-dependency-injection"
+      },
+      {
+        "path": "plugins/dotnet-maui/skills/maui-safe-area/SKILL.md",
+        "name": "maui-safe-area"
+      },
+      {
+        "path": "plugins/dotnet-maui/skills/maui-shell-navigation/SKILL.md",
+        "name": "maui-shell-navigation"
+      },
+      {
+        "path": "plugins/dotnet-maui/skills/maui-theming/SKILL.md",
+        "name": "maui-theming"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/binlog-failure-analysis/SKILL.md",
+        "name": "binlog-failure-analysis"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/binlog-generation/SKILL.md",
+        "name": "binlog-generation"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/build-parallelism/SKILL.md",
+        "name": "build-parallelism"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/build-perf-baseline/SKILL.md",
+        "name": "build-perf-baseline"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/build-perf-diagnostics/SKILL.md",
+        "name": "build-perf-diagnostics"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/check-bin-obj-clash/SKILL.md",
+        "name": "check-bin-obj-clash"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/copy-to-output-directory/SKILL.md",
+        "name": "copy-to-output-directory"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/directory-build-organization/SKILL.md",
+        "name": "directory-build-organization"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/eliminate-redundant-restores/SKILL.md",
+        "name": "eliminate-redundant-restores"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/eval-performance/SKILL.md",
+        "name": "eval-performance"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/extension-points/SKILL.md",
+        "name": "extension-points"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/find-repeated-work-within-one-build/SKILL.md",
+        "name": "find-repeated-work-within-one-build"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/including-generated-files/SKILL.md",
+        "name": "including-generated-files"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/incremental-build/SKILL.md",
+        "name": "incremental-build"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/item-management/SKILL.md",
+        "name": "item-management"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/msbuild-antipatterns/SKILL.md",
+        "name": "msbuild-antipatterns"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/msbuild-modernization/SKILL.md",
+        "name": "msbuild-modernization"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/property-patterns/SKILL.md",
+        "name": "property-patterns"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/resolve-project-references/SKILL.md",
+        "name": "resolve-project-references"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/target-authoring/SKILL.md",
+        "name": "target-authoring"
+      },
+      {
+        "path": "plugins/dotnet-msbuild/skills/troubleshoot-binlog-mcp/SKILL.md",
+        "name": "troubleshoot-binlog-mcp"
+      },
+      {
+        "path": "plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md",
+        "name": "convert-to-cpm"
+      },
+      {
+        "path": "plugins/dotnet-template-engine/skills/template-authoring/SKILL.md",
+        "name": "template-authoring"
+      },
+      {
+        "path": "plugins/dotnet-template-engine/skills/template-comparison/SKILL.md",
+        "name": "template-comparison"
+      },
+      {
+        "path": "plugins/dotnet-template-engine/skills/template-discovery/SKILL.md",
+        "name": "template-discovery"
+      },
+      {
+        "path": "plugins/dotnet-template-engine/skills/template-instantiation/SKILL.md",
+        "name": "template-instantiation"
+      },
+      {
+        "path": "plugins/dotnet-template-engine/skills/template-smart-defaults/SKILL.md",
+        "name": "template-smart-defaults"
+      },
+      {
+        "path": "plugins/dotnet-template-engine/skills/template-validation/SKILL.md",
+        "name": "template-validation"
+      },
+      {
+        "path": "plugins/dotnet-test-migration/skills/migrate-mstest-v1v2-to-v3/SKILL.md",
+        "name": "migrate-mstest-v1v2-to-v3"
+      },
+      {
+        "path": "plugins/dotnet-test-migration/skills/migrate-mstest-v3-to-v4/SKILL.md",
+        "name": "migrate-mstest-v3-to-v4"
+      },
+      {
+        "path": "plugins/dotnet-test-migration/skills/migrate-nunit-to-mstest/SKILL.md",
+        "name": "migrate-nunit-to-mstest"
+      },
+      {
+        "path": "plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md",
+        "name": "migrate-vstest-to-mtp"
+      },
+      {
+        "path": "plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest/SKILL.md",
+        "name": "migrate-xunit-to-mstest"
+      },
+      {
+        "path": "plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3/SKILL.md",
+        "name": "migrate-xunit-to-xunit-v3"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/assertion-quality/SKILL.md",
+        "name": "assertion-quality"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/code-testing-agent/SKILL.md",
+        "name": "code-testing-agent"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/code-testing-extensions/SKILL.md",
+        "name": "code-testing-extensions"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/code-testing/SKILL.md",
+        "name": "code-testing"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/coverage-analysis/SKILL.md",
+        "name": "coverage-analysis"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/crap-score/SKILL.md",
+        "name": "crap-score"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/detect-static-dependencies/SKILL.md",
+        "name": "detect-static-dependencies"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/filter-syntax/SKILL.md",
+        "name": "filter-syntax"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/find-untested-sources/SKILL.md",
+        "name": "find-untested-sources"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/generate-testability-wrappers/SKILL.md",
+        "name": "generate-testability-wrappers"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/grade-tests/SKILL.md",
+        "name": "grade-tests"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/migrate-static-to-wrapper/SKILL.md",
+        "name": "migrate-static-to-wrapper"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/mtp-hot-reload/SKILL.md",
+        "name": "mtp-hot-reload"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/platform-detection/SKILL.md",
+        "name": "platform-detection"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/run-tests/SKILL.md",
+        "name": "run-tests"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/scaffold-dotnet-test-project/SKILL.md",
+        "name": "scaffold-dotnet-test-project"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/test-analysis-extensions/SKILL.md",
+        "name": "test-analysis-extensions"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/test-anti-patterns/SKILL.md",
+        "name": "test-anti-patterns"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/test-gap-analysis/SKILL.md",
+        "name": "test-gap-analysis"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/test-smell-detection/SKILL.md",
+        "name": "test-smell-detection"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/test-tagging/SKILL.md",
+        "name": "test-tagging"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/test-value-evidence/SKILL.md",
+        "name": "test-value-evidence"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/testability-obstacle/SKILL.md",
+        "name": "testability-obstacle"
+      },
+      {
+        "path": "plugins/dotnet-test/skills/writing-mstest-tests/SKILL.md",
+        "name": "writing-mstest-tests"
+      },
+      {
+        "path": "plugins/dotnet-upgrade/skills/dotnet-aot-compat/SKILL.md",
+        "name": "dotnet-aot-compat"
+      },
+      {
+        "path": "plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11/SKILL.md",
+        "name": "migrate-dotnet10-to-dotnet11"
+      },
+      {
+        "path": "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md",
+        "name": "migrate-dotnet8-to-dotnet9"
+      },
+      {
+        "path": "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md",
+        "name": "migrate-dotnet9-to-dotnet10"
+      },
+      {
+        "path": "plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md",
+        "name": "migrate-nullable-references"
+      },
+      {
+        "path": "plugins/dotnet-upgrade/skills/thread-abort-migration/SKILL.md",
+        "name": "thread-abort-migration"
+      },
+      {
+        "path": "plugins/dotnet-winforms/skills/winforms-expert/SKILL.md",
+        "name": "winforms-expert"
+      },
+      {
+        "path": "plugins/dotnet/skills/csharp-expert/SKILL.md",
+        "name": "csharp-expert"
+      },
+      {
+        "path": "plugins/dotnet/skills/csharp-refactoring/SKILL.md",
+        "name": "csharp-refactoring"
+      },
+      {
+        "path": "plugins/dotnet/skills/dotnet-breaking-changes/SKILL.md",
+        "name": "dotnet-breaking-changes"
+      },
+      {
+        "path": "plugins/dotnet/skills/msbuild/SKILL.md",
+        "name": "msbuild"
+      },
+      {
+        "path": "plugins/dotnet/skills/setup-local-sdk/SKILL.md",
+        "name": "setup-local-sdk"
+      },
+      {
+        "path": "plugins/dotnet11/skills/process-api-net11/SKILL.md",
+        "name": "process-api-net11"
+      },
+      {
+        "path": "plugins/dotnet11/skills/system-text-json-net11/SKILL.md",
+        "name": "system-text-json-net11"
+      }
+    ],
+    "revision": "7d18ed3d98a274e9e414fed877cbd8e1d18699ef",
+    "license": "MIT",
+    "manifests": [
+      ".agents/plugins/marketplace.json",
+      ".claude-plugin/marketplace.json",
+      ".cursor-plugin/marketplace.json",
+      ".github/plugin/marketplace.json",
+      "plugins/dotnet-advanced/.claude-plugin/plugin.json",
+      "plugins/dotnet-advanced/.codex-plugin/plugin.json",
+      "plugins/dotnet-advanced/plugin.json",
+      "plugins/dotnet-ai/.claude-plugin/plugin.json",
+      "plugins/dotnet-ai/.codex-plugin/plugin.json",
+      "plugins/dotnet-ai/plugin.json",
+      "plugins/dotnet-aspnetcore/.claude-plugin/plugin.json",
+      "plugins/dotnet-aspnetcore/.codex-plugin/plugin.json",
+      "plugins/dotnet-aspnetcore/plugin.json",
+      "plugins/dotnet-blazor/.claude-plugin/plugin.json",
+      "plugins/dotnet-blazor/.codex-plugin/plugin.json",
+      "plugins/dotnet-blazor/plugin.json",
+      "plugins/dotnet-data/.claude-plugin/plugin.json",
+      "plugins/dotnet-data/.codex-plugin/plugin.json",
+      "plugins/dotnet-data/plugin.json",
+      "plugins/dotnet-diag/.claude-plugin/plugin.json",
+      "plugins/dotnet-diag/.codex-plugin/plugin.json",
+      "plugins/dotnet-diag/plugin.json",
+      "plugins/dotnet-experimental/.claude-plugin/plugin.json",
+      "plugins/dotnet-experimental/.codex-plugin/plugin.json",
+      "plugins/dotnet-experimental/plugin.json",
+      "plugins/dotnet-maui/.claude-plugin/plugin.json",
+      "plugins/dotnet-maui/.codex-plugin/plugin.json",
+      "plugins/dotnet-maui/plugin.json",
+      "plugins/dotnet-msbuild/.claude-plugin/plugin.json",
+      "plugins/dotnet-msbuild/.codex-plugin/plugin.json",
+      "plugins/dotnet-msbuild/plugin.json",
+      "plugins/dotnet-nuget/.claude-plugin/plugin.json",
+      "plugins/dotnet-nuget/.codex-plugin/plugin.json",
+      "plugins/dotnet-nuget/plugin.json",
+      "plugins/dotnet-template-engine/.claude-plugin/plugin.json",
+      "plugins/dotnet-template-engine/.codex-plugin/plugin.json",
+      "plugins/dotnet-template-engine/plugin.json",
+      "plugins/dotnet-test-migration/.claude-plugin/plugin.json",
+      "plugins/dotnet-test-migration/.codex-plugin/plugin.json",
+      "plugins/dotnet-test-migration/plugin.json",
+      "plugins/dotnet-test/.claude-plugin/plugin.json",
+      "plugins/dotnet-test/.codex-plugin/plugin.json",
+      "plugins/dotnet-test/plugin.json",
+      "plugins/dotnet-upgrade/.claude-plugin/plugin.json",
+      "plugins/dotnet-upgrade/.codex-plugin/plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "plugin": {
+      "package": "dotnet@dotnet",
+      "guide": "README.md",
+      "verifiedClients": []
+    }
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel Agent Skills",
+    "source": "https://github.com/vercel-labs/agent-skills",
+    "reference": "https://github.com/vercel-labs/agent-skills",
+    "kind": "Skills",
+    "purpose": "Select `vercel-react-best-practices` and `web-design-guidelines` from verified upstream identifiers. React-specific advice only on compatible projects.",
+    "skills": [
+      {
+        "path": "skills/react-best-practices/SKILL.md",
+        "name": "vercel-react-best-practices"
+      },
+      {
+        "path": "skills/web-design-guidelines/SKILL.md",
+        "name": "web-design-guidelines"
+      }
+    ],
+    "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+    "license": null,
+    "manifests": [],
+    "licenseFiles": [],
+    "bundlePolicy": {
+      "allowStage": true,
+      "allowUnlicensedSkills": [
+        "vercel-react-best-practices"
+      ]
+    }
+  },
+  {
+    "id": "astryx",
+    "name": "Astryx",
+    "source": "https://github.com/meta/astryx",
+    "reference": "https://github.com/meta/astryx/tree/main/plugins/astryx",
+    "kind": "Plugin/design skill",
+    "purpose": "Design-system and component authoring guidance; only use framework-specific code where compatible.",
+    "skills": [
+      {
+        "path": "plugins/astryx/skills/astryx/SKILL.md",
+        "name": "astryx"
+      }
+    ],
+    "revision": "3b877dbb2b27edc833f55b76d69f14596bfbf712",
+    "license": "MIT",
+    "manifests": [
+      ".agents/plugins/marketplace.json",
+      ".claude-plugin/marketplace.json",
+      "plugins/astryx/.claude-plugin/plugin.json",
+      "plugins/astryx/.codex-plugin/plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "plugin": {
+      "package": "astryx@astryx",
+      "guide": "README.md",
+      "verifiedClients": []
+    }
+  },
+  {
+    "id": "hairline",
+    "name": "Hairline",
+    "source": "https://github.com/lucasmarkes/hairline",
+    "reference": "https://github.com/lucasmarkes/hairline",
+    "kind": "Skill/tool",
+    "purpose": "Purposeful UI illustrations and details; verify adapter/framework support.",
+    "skills": [
+      {
+        "path": "skills/hairline-adopt/SKILL.md",
+        "name": "hairline-adopt"
+      },
+      {
+        "path": "skills/hairline-create/SKILL.md",
+        "name": "hairline-create"
+      }
+    ],
+    "revision": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "unslop",
+    "name": "Unslop",
+    "source": "https://github.com/heydamir/unslop",
+    "reference": "https://github.com/heydamir/unslop",
+    "kind": "Skill",
+    "purpose": "Identify and eliminate generic AI-style UI artifacts; safe standalone preview polishing.",
+    "skills": [
+      {
+        "path": "skills/unslop/SKILL.md",
+        "name": "unslop"
+      }
+    ],
+    "revision": "620163eedb3529d9cd23a3994ed8d287d06f760d",
+    "license": "CC-BY-4.0",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "impeccable",
+    "name": "Impeccable",
+    "source": "https://github.com/pbakaus/impeccable",
+    "reference": "https://github.com/pbakaus/impeccable",
+    "kind": "Skill/collection",
+    "purpose": "Targeted visual and interaction refinement, responsive quality and consistency.",
+    "skills": [
+      {
+        "path": ".agents/skills/impeccable/SKILL.md",
+        "name": "impeccable"
+      }
+    ],
+    "revision": "1b869a1e565a7e7961b5b1f7698a85e11700f84e",
+    "license": "Apache-2.0",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".cursor-plugin/marketplace.json",
+      "cursor-plugin/.cursor-plugin/plugin.json",
+      "plugin/.claude-plugin/plugin.json",
+      "plugin/.grok-plugin/plugin.json",
+      "tests/oracle/golden/context-hook-not-installed-plugin.json",
+      "tests/oracle/golden/context-hook-recent-cache-plugin.json",
+      "tests/oracle/golden/live-poll-no-server.json",
+      "tests/oracle/golden/question-update-no-server.json",
+      "tests/oracle/golden/question-wait-no-server.json"
+    ],
+    "licenseFiles": [
+      "LICENSE",
+      "cursor-plugin/LICENSE"
+    ]
+  },
+  {
+    "id": "hallmark",
+    "name": "Hallmark",
+    "source": "https://github.com/Nutlope/hallmark",
+    "reference": "https://github.com/Nutlope/hallmark",
+    "kind": "Skill",
+    "purpose": "Design direction, concepts and HTML prototypes.",
+    "skills": [
+      {
+        "path": "skills/hallmark/SKILL.md",
+        "name": "hallmark"
+      }
+    ],
+    "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "license": "MIT",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE",
+      "skills/hallmark/LICENSE"
+    ]
+  },
+  {
+    "id": "brand-identity",
+    "name": "Brand Identity",
+    "source": "https://github.com/fatihaydost/brand-identity-skill",
+    "reference": "https://github.com/fatihaydost/brand-identity-skill",
+    "kind": "Skill bundle",
+    "purpose": "Develop or critique a cohesive brand identity from a brief. Compare logos, typography and palettes, measure accessibility and legibility, and build guidelines for a selected direction.",
+    "skills": [
+      {
+        "path": "skills/brand-identity/SKILL.md",
+        "name": "brand-identity"
+      }
+    ],
+    "revision": "f58b2a497c8486ef841402ac71169d5972631ff2",
+    "license": "MIT",
+    "manifests": [
+      ".agents/plugins/marketplace.json",
+      ".antigravity-plugin/plugin.json",
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      ".cursor-plugin/plugin.json",
+      "gemini-extension.json"
+    ],
+    "licenseFiles": [
+      "LICENSE",
+      "skills/brand-identity/LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "installation": {
+      "strategy": "Install the complete pinned bundle with a native plugin or the skills CLI",
+      "requirements": [
+        "Python 3.10+",
+        "Chromium-based browser",
+        "uv recommended"
+      ],
+      "guide": "docs/integrations.md#brand-identity",
+      "privacy": "The upstream tools can download Python packages and fonts and can visit site URLs supplied by the user."
+    },
+    "plugin": {
+      "package": "brand-identity@brand-identity",
+      "guide": "docs/integrations.md#brand-identity",
+      "verifiedClients": []
+    }
+  },
+  {
+    "id": "dimensional-drawing",
+    "name": "Dimensional Drawing",
+    "source": "https://github.com/enesozturk/dimensional-drawing",
+    "reference": "https://github.com/enesozturk/dimensional-drawing",
+    "kind": "Skill",
+    "purpose": "Create a technical handoff sheet for a UI component. Show measured spacing, radii, layers and viewport placement in one HTML drawing, with unknown dimensions marked [TBD].",
+    "skills": [
+      {
+        "path": "skills/dimensional-drawing/SKILL.md",
+        "name": "dimensional-drawing"
+      }
+    ],
+    "revision": "5c457437c8c83524308aad3b7443e81adcc13153",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "agent-browser",
+    "name": "Agent Browser",
+    "source": "https://github.com/vercel-labs/agent-browser",
+    "reference": "https://github.com/vercel-labs/agent-browser",
+    "kind": "CLI + skill",
+    "purpose": "Exploratory browser interaction, visual audits and actual screenshots.",
+    "skills": [
+      {
+        "path": "skill-data/core/SKILL.md",
+        "name": "core"
+      }
+    ],
+    "revision": "6b86f23e8e453a7a4cc1a773824f32f628812881",
+    "license": "Apache-2.0",
+    "manifests": [
+      ".claude-plugin/marketplace.json"
+    ],
+    "licenseFiles": [
+      "LICENSE",
+      "docs/src/components/stageshow/vendor/LICENSE"
+    ]
+  },
+  {
+    "id": "playwright-cli",
+    "name": "Playwright CLI",
+    "source": "https://github.com/microsoft/playwright-cli",
+    "reference": "https://github.com/microsoft/playwright-cli",
+    "kind": "CLI + skill",
+    "purpose": "Scriptable browser operations, reproducible visual and E2E validation; use project Playwright test tooling for persistent regression tests.",
+    "skills": [
+      {
+        "path": "skills/playwright-cli/SKILL.md",
+        "name": "playwright-cli"
+      }
+    ],
+    "revision": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
+    "license": "Apache-2.0",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "security-audit",
+    "name": "Cloudflare Security Audit",
+    "source": "https://github.com/cloudflare/security-audit-skill",
+    "reference": "https://github.com/cloudflare/security-audit-skill",
+    "kind": "Security workflow",
+    "purpose": "Deep security audits with upstream-required isolation and confirmation, when supported.",
+    "skills": [
+      {
+        "path": "skills/security-audit/SKILL.md",
+        "name": "security-audit"
+      }
+    ],
+    "revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Security audit workflows require manual isolation and license review."
+    }
+  },
+  {
+    "id": "grounded-docs",
+    "name": "Grounded Docs / docs-mcp-server",
+    "source": "https://github.com/arabold/docs-mcp-server",
+    "reference": "https://github.com/arabold/docs-mcp-server",
+    "kind": "MCP",
+    "purpose": "Local-first documentation retrieval and indexing; no mandatory paid provider.",
+    "skills": [],
+    "revision": "1c4eb115de9b5723dbc6a167a294f645f610bfd6",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "ms-learn",
+    "name": "Microsoft Learn MCP",
+    "source": "https://github.com/MicrosoftDocs/mcp",
+    "reference": "https://github.com/MicrosoftDocs/mcp",
+    "kind": "MCP",
+    "purpose": "Version-aware public Microsoft documentation for .NET, Azure and Microsoft products.",
+    "skills": [],
+    "revision": "f0a9478a954c9b3a7c6525a5183466902ca60731",
+    "license": "CC-BY-4.0",
+    "manifests": [
+      ".agents/plugins/marketplace.json",
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      ".github/plugin/plugin.json",
+      ".mcp.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "mermaid",
+    "name": "Mermaid CLI",
+    "source": "https://github.com/mermaid-js/mermaid-cli",
+    "reference": "https://github.com/mermaid-js/mermaid-cli",
+    "kind": "CLI",
+    "purpose": "Compile diagrams into real SVG/PNG artifacts; validate syntax.",
+    "skills": [],
+    "revision": "1423a0d7967d275a9d360ba0617f569550827c8b",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "cspell",
+    "name": "CSpell",
+    "source": "https://github.com/streetsidesoftware/cspell",
+    "reference": "https://github.com/streetsidesoftware/cspell",
+    "kind": "CLI",
+    "purpose": "Spelling, domain dictionary, documentation and relevant source checks.",
+    "skills": [],
+    "revision": "8fa4358f0a9140bd340f627e342c0e4a7428d49d",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "packages/cspell-bundled-dicts/LICENSE",
+      "packages/cspell-config-lib/LICENSE",
+      "packages/cspell-dictionary-bundler-plugin/LICENSE",
+      "packages/cspell-dictionary/LICENSE",
+      "packages/cspell-eslint-plugin/LICENSE",
+      "packages/cspell-filetypes/LICENSE",
+      "packages/cspell-gitignore/LICENSE",
+      "packages/cspell-glob/LICENSE",
+      "packages/cspell-grammar/LICENSE",
+      "packages/cspell-io/LICENSE",
+      "packages/cspell-lib/LICENSE",
+      "packages/cspell-normalize-json/LICENSE",
+      "packages/cspell-performance-monitor/LICENSE",
+      "packages/cspell-pipe/LICENSE",
+      "packages/cspell-resolver/LICENSE",
+      "packages/cspell-service-bus/LICENSE",
+      "packages/cspell-strong-weak-map/LICENSE",
+      "packages/cspell-tools/LICENSE",
+      "packages/cspell-trie-lib/LICENSE",
+      "packages/cspell-trie/LICENSE",
+      "packages/cspell-types/LICENSE",
+      "packages/cspell-url/LICENSE",
+      "packages/cspell-worker/LICENSE",
+      "packages/cspell/LICENSE",
+      "packages/dynamic-import/LICENSE",
+      "packages/flatpack-json/LICENSE",
+      "packages/hunspell-reader/LICENSE",
+      "packages/hunspell-reader/dictionaries/et-EE/LICENSE",
+      "packages/rpc/LICENSE"
+    ]
+  },
+  {
+    "id": "markdownlint",
+    "name": "markdownlint-cli2",
+    "source": "https://github.com/DavidAnson/markdownlint-cli2",
+    "reference": "https://github.com/DavidAnson/markdownlint-cli2",
+    "kind": "CLI",
+    "purpose": "Markdown linting and consistency.",
+    "skills": [],
+    "revision": "d4df4cec471ce155946474590d7b95920f623ccb",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "formatter-codequality/LICENSE",
+      "formatter-default/LICENSE",
+      "formatter-json/LICENSE",
+      "formatter-junit/LICENSE",
+      "formatter-pretty/LICENSE",
+      "formatter-sarif/LICENSE",
+      "formatter-summarize/LICENSE",
+      "formatter-template/LICENSE"
+    ]
+  },
+  {
+    "id": "lychee",
+    "name": "lychee",
+    "source": "https://github.com/lycheeverse/lychee",
+    "reference": "https://github.com/lycheeverse/lychee",
+    "kind": "CLI",
+    "purpose": "Link checks with offline/local mode and explicit network controls.",
+    "skills": [],
+    "revision": "f10ac2774dac100dfdbf014647487520a8ffe08d",
+    "license": "Apache-2.0",
+    "manifests": [],
+    "licenseFiles": []
+  },
+  {
+    "id": "pandoc",
+    "name": "Pandoc",
+    "source": "https://github.com/jgm/pandoc",
+    "reference": "https://github.com/jgm/pandoc",
+    "kind": "CLI",
+    "purpose": "Export canonical Markdown to HTML, DOCX and PDF when dependencies are installed.",
+    "skills": [],
+    "revision": "4347b787954ab6371458f6801af663f2ea54ea26",
+    "license": "GPL-2.0",
+    "manifests": [],
+    "licenseFiles": [
+      "wasm/LICENSE"
+    ]
+  },
+  {
+    "id": "cocoindex",
+    "name": "CocoIndex Code",
+    "source": "https://github.com/cocoindex-io/cocoindex-code",
+    "reference": "https://github.com/cocoindex-io/cocoindex-code",
+    "kind": "CLI + `ccc` skill + optional MCP",
+    "purpose": "Primary natural-language source search; local AST-aware chunking, incremental vector index.",
+    "skills": [
+      {
+        "path": "skills/ccc/SKILL.md",
+        "name": "ccc"
+      }
+    ],
+    "revision": "e1c6636a046cb7cd1ff697ea72eb336043a4a4a6",
+    "license": "Apache-2.0",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".mcp.json",
+      ".omp-plugin/marketplace.json",
+      ".omp-plugin/plugin.json",
+      "server.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "model": {
+      "repo": "Snowflake/snowflake-arctic-embed-xs",
+      "cacheDir": "models--Snowflake--snowflake-arctic-embed-xs",
+      "revision": "d8c86521100d3556476a063fc2342036d45c106f",
+      "file": "model.safetensors"
+    }
+  },
+  {
+    "id": "codebase-memory",
+    "name": "Codebase Memory MCP",
+    "source": "https://github.com/DeusData/codebase-memory-mcp",
+    "reference": "https://github.com/DeusData/codebase-memory-mcp",
+    "kind": "CLI/MCP",
+    "purpose": "Primary relationship graph, impact analysis, execution/deployment tracing and architecture exploration.",
+    "skills": [],
+    "revision": "3b2f1f15d2d75965f73461ea2f17121f75b62122",
+    "license": "MIT",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      "plugin/.claude-plugin/plugin.json",
+      "plugin/.mcp.json",
+      "server.json"
+    ],
+    "licenseFiles": [
+      "LICENSE",
+      "graph-ui/stubs/sharp/LICENSE",
+      "internal/cbm/vendored/common/LICENSE",
+      "internal/cbm/vendored/common/tree_sitter/LICENSE",
+      "internal/cbm/vendored/grammars/ada/LICENSE",
+      "internal/cbm/vendored/grammars/agda/LICENSE",
+      "internal/cbm/vendored/grammars/apex/LICENSE",
+      "internal/cbm/vendored/grammars/arkts/LICENSE",
+      "internal/cbm/vendored/grammars/assembly/LICENSE",
+      "internal/cbm/vendored/grammars/astro/LICENSE",
+      "internal/cbm/vendored/grammars/awk/LICENSE",
+      "internal/cbm/vendored/grammars/bash/LICENSE",
+      "internal/cbm/vendored/grammars/beancount/LICENSE",
+      "internal/cbm/vendored/grammars/bibtex/LICENSE",
+      "internal/cbm/vendored/grammars/bicep/LICENSE",
+      "internal/cbm/vendored/grammars/bitbake/LICENSE",
+      "internal/cbm/vendored/grammars/blade/LICENSE",
+      "internal/cbm/vendored/grammars/c/LICENSE",
+      "internal/cbm/vendored/grammars/c_sharp/LICENSE",
+      "internal/cbm/vendored/grammars/cairo/LICENSE",
+      "internal/cbm/vendored/grammars/capnp/LICENSE",
+      "internal/cbm/vendored/grammars/cfml/LICENSE",
+      "internal/cbm/vendored/grammars/cfscript/LICENSE",
+      "internal/cbm/vendored/grammars/chialisp/LICENSE",
+      "internal/cbm/vendored/grammars/clojure/LICENSE",
+      "internal/cbm/vendored/grammars/cmake/LICENSE",
+      "internal/cbm/vendored/grammars/cobol/LICENSE",
+      "internal/cbm/vendored/grammars/commonlisp/LICENSE",
+      "internal/cbm/vendored/grammars/cpp/LICENSE",
+      "internal/cbm/vendored/grammars/crystal/LICENSE"
+    ]
+  },
+  {
+    "id": "ast-grep",
+    "name": "ast-grep",
+    "source": "https://github.com/ast-grep/ast-grep",
+    "reference": "https://github.com/ast-grep/ast-grep",
+    "kind": "CLI",
+    "purpose": "Syntax-tree search, targeted structural patterns and reviewed rewrites.",
+    "skills": [],
+    "revision": "6af5cdc473fa838039a23a4b43819eaa9a610074",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "crates/napi/LICENSE"
+    ]
+  },
+  {
+    "id": "ripgrep",
+    "name": "ripgrep",
+    "source": "https://github.com/BurntSushi/ripgrep",
+    "reference": "https://github.com/BurntSushi/ripgrep",
+    "kind": "CLI",
+    "purpose": "Fast exact/regex textual discovery and fallback.",
+    "skills": [],
+    "revision": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+    "license": "Unlicense",
+    "manifests": [],
+    "licenseFiles": [
+      "COPYING",
+      "crates/globset/COPYING",
+      "crates/grep/COPYING",
+      "crates/ignore/COPYING"
+    ]
+  },
+  {
+    "id": "oha",
+    "name": "oha",
+    "source": "https://github.com/hatoo/oha",
+    "reference": "https://github.com/hatoo/oha",
+    "kind": "HTTP load-testing CLI",
+    "purpose": "Measure throughput, latency distribution and errors for approved local/test HTTP targets; bounded concurrency, request rate and duration.",
+    "skills": [],
+    "revision": "cfb610ac2c5070633a7442c614d18b0bba789917",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "hyperfine",
+    "name": "hyperfine",
+    "source": "https://github.com/sharkdp/hyperfine",
+    "reference": "https://github.com/sharkdp/hyperfine",
+    "kind": "CLI benchmark runner",
+    "purpose": "Repeatable wall-clock and supported measurement comparisons for commands, builds, scripts and startup; warmups, repetitions and structured exports.",
+    "skills": [],
+    "revision": "c5161524980522320c7d3425e714cc0965a869a5",
+    "license": "Apache-2.0",
+    "manifests": [],
+    "licenseFiles": []
+  },
+  {
+    "id": "web-quality",
+    "name": "Addy Osmani Web Quality Skills",
+    "source": "https://github.com/addyosmani/web-quality-skills",
+    "reference": "https://github.com/addyosmani/web-quality-skills",
+    "kind": "Skill collection",
+    "purpose": "Measurement-led browser quality and performance, Core Web Vitals, accessibility, SEO and best-practice audits; select relevant upstream skills rather than duplicate general Addy or design guidance.",
+    "skills": [
+      {
+        "path": "skills/accessibility/SKILL.md",
+        "name": "accessibility"
+      },
+      {
+        "path": "skills/best-practices/SKILL.md",
+        "name": "best-practices"
+      },
+      {
+        "path": "skills/core-web-vitals/SKILL.md",
+        "name": "core-web-vitals"
+      },
+      {
+        "path": "skills/performance/SKILL.md",
+        "name": "performance"
+      },
+      {
+        "path": "skills/seo/SKILL.md",
+        "name": "seo"
+      },
+      {
+        "path": "skills/web-quality-audit/SKILL.md",
+        "name": "web-quality-audit"
+      }
+    ],
+    "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+    "license": "MIT",
+    "manifests": [
+      ".agents/plugins/marketplace.json",
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      "codex/.codex-plugin/plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "dotnet-performance",
+    "name": "Performance-Skill",
+    "source": "https://github.com/wieslawsoltes/Performance-Skill",
+    "reference": "https://github.com/wieslawsoltes/Performance-Skill",
+    "kind": "Modular .NET skill",
+    "purpose": ".NET profiling, allocations/GC, CPU, concurrency, startup, benchmarking and diagnostics; install the entire skill with its references and scripts.",
+    "skills": [
+      {
+        "path": "SKILL.md",
+        "name": "dotnet-performance"
+      }
+    ],
+    "revision": "cef013dc2cadc48f29457172c6f5a5daf6cd0791",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "bun-benchmark",
+    "name": "Bun Project Benchmarking",
+    "source": "https://github.com/jarle/bun-skills",
+    "reference": "https://github.com/jarle/bun-skills/blob/main/skills/bun-project-benchmarking/SKILL.md",
+    "kind": "Targeted Bun skill",
+    "purpose": "Bun-specific microbenchmarks, HTTP benchmark methodology and runtime/heap memory measurement; coordinate oha and hyperfine rather than invent another benchmark runner.",
+    "skills": [
+      {
+        "path": "skills/bun-project-benchmarking/SKILL.md",
+        "name": "Bun Benchmarking"
+      }
+    ],
+    "revision": "f3601051c277d3d08be8619b2a80529e29ea1789",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "mssql-performance",
+    "name": "MSSQL Performance Skills",
+    "source": "https://github.com/vanterx/mssql-performance-skills",
+    "reference": "https://github.com/vanterx/mssql-performance-skills",
+    "kind": "SQL Server skill collection",
+    "purpose": "Local/offline T-SQL, query plans, IO/time, waits, Query Store, index, blocking, deadlock and workload regression analysis; route relevant skills only, with human-validated recommendations. Do not configure the upstream hosted MCP connector by default.",
+    "skills": [
+      {
+        "path": "skills/mssql-performance-review/SKILL.md",
+        "name": "mssql-performance-review"
+      },
+      {
+        "path": "skills/sqlag-review/SKILL.md",
+        "name": "sqlag-review"
+      },
+      {
+        "path": "skills/sqlblocking-review/SKILL.md",
+        "name": "sqlblocking-review"
+      },
+      {
+        "path": "skills/sqlbootstraplog-review/SKILL.md",
+        "name": "sqlbootstraplog-review"
+      },
+      {
+        "path": "skills/sqlclusterlog-review/SKILL.md",
+        "name": "sqlclusterlog-review"
+      },
+      {
+        "path": "skills/sqldbconfig-review/SKILL.md",
+        "name": "sqldbconfig-review"
+      },
+      {
+        "path": "skills/sqldeadlock-review/SKILL.md",
+        "name": "sqldeadlock-review"
+      },
+      {
+        "path": "skills/sqldiskio-review/SKILL.md",
+        "name": "sqldiskio-review"
+      },
+      {
+        "path": "skills/sqlencryption-review/SKILL.md",
+        "name": "sqlencryption-review"
+      },
+      {
+        "path": "skills/sqlerrorlog-review/SKILL.md",
+        "name": "sqlerrorlog-review"
+      },
+      {
+        "path": "skills/sqlhadr-review/SKILL.md",
+        "name": "sqlhadr-review"
+      },
+      {
+        "path": "skills/sqlindex-advisor/SKILL.md",
+        "name": "sqlindex-advisor"
+      },
+      {
+        "path": "skills/sqlmemory-review/SKILL.md",
+        "name": "sqlmemory-review"
+      },
+      {
+        "path": "skills/sqlmigration-objects-review/SKILL.md",
+        "name": "sqlmigration-objects-review"
+      },
+      {
+        "path": "skills/sqlmigration-review/SKILL.md",
+        "name": "sqlmigration-review"
+      },
+      {
+        "path": "skills/sqlmigration-security-review/SKILL.md",
+        "name": "sqlmigration-security-review"
+      },
+      {
+        "path": "skills/sqlperfmon-review/SKILL.md",
+        "name": "sqlperfmon-review"
+      },
+      {
+        "path": "skills/sqlplan-batch/SKILL.md",
+        "name": "sqlplan-batch"
+      },
+      {
+        "path": "skills/sqlplan-compare/SKILL.md",
+        "name": "sqlplan-compare"
+      },
+      {
+        "path": "skills/sqlplan-review/SKILL.md",
+        "name": "sqlplan-review"
+      },
+      {
+        "path": "skills/sqlprocstats-review/SKILL.md",
+        "name": "sqlprocstats-review"
+      },
+      {
+        "path": "skills/sqlquerystore-review/SKILL.md",
+        "name": "sqlquerystore-review"
+      },
+      {
+        "path": "skills/sqlspn-review/SKILL.md",
+        "name": "sqlspn-review"
+      },
+      {
+        "path": "skills/sqlstats-review/SKILL.md",
+        "name": "sqlstats-review"
+      },
+      {
+        "path": "skills/sqltrace-review/SKILL.md",
+        "name": "sqltrace-review"
+      },
+      {
+        "path": "skills/sqlwait-review/SKILL.md",
+        "name": "sqlwait-review"
+      },
+      {
+        "path": "skills/sqlworkload-compare/SKILL.md",
+        "name": "sqlworkload-compare"
+      },
+      {
+        "path": "skills/ssrstracelog-review/SKILL.md",
+        "name": "ssrstracelog-review"
+      },
+      {
+        "path": "skills/tsql-review/SKILL.md",
+        "name": "tsql-review"
+      }
+    ],
+    "revision": "850dbb86fec77ae2610c36ff31b16657e4c60d37",
+    "license": "MIT",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".mcp.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "skills",
+    "name": "Vercel skills",
+    "source": "https://github.com/vercel-labs/skills",
+    "reference": "https://github.com/vercel-labs/skills",
+    "kind": "Installation infrastructure",
+    "purpose": "Install and track compatible skill dependencies using the documented CLI.",
+    "skills": [],
+    "revision": "48b26c69ffee94fe2208b77230204f5200d76a80",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ]
+  },
+  {
+    "id": "accessibility-agents",
+    "name": "Accessibility Agents (Community-Access)",
+    "source": "https://github.com/Community-Access/accessibility-agents",
+    "reference": "https://awesome-copilot.github.com/plugin/accessibility-agents/",
+    "kind": "Upstream plugin/skills",
+    "purpose": "Router-and-specialist accessibility plugin (web, documents, markdown, mobile, desktop) with a strict findings schema, WCAG 2.2 criteria validation, and an optional local MCP server. Pinned to the build commit listed by awesome-copilot.",
+    "skills": [
+      {
+        "path": "accessibility-agents/skills/accessibility-lead/SKILL.md",
+        "name": "accessibility-lead"
+      },
+      {
+        "path": "accessibility-agents/skills/web-accessibility-wizard/SKILL.md",
+        "name": "web-accessibility-wizard"
+      },
+      {
+        "path": "accessibility-agents/skills/document-accessibility-wizard/SKILL.md",
+        "name": "document-accessibility-wizard"
+      },
+      {
+        "path": "accessibility-agents/skills/markdown-a11y-assistant/SKILL.md",
+        "name": "markdown-a11y-assistant"
+      },
+      {
+        "path": "accessibility-agents/skills/aria-specialist/SKILL.md",
+        "name": "aria-specialist"
+      },
+      {
+        "path": "accessibility-agents/skills/keyboard-navigator/SKILL.md",
+        "name": "keyboard-navigator"
+      },
+      {
+        "path": "accessibility-agents/skills/modal-specialist/SKILL.md",
+        "name": "modal-specialist"
+      },
+      {
+        "path": "accessibility-agents/skills/forms-specialist/SKILL.md",
+        "name": "forms-specialist"
+      },
+      {
+        "path": "accessibility-agents/skills/contrast-master/SKILL.md",
+        "name": "contrast-master"
+      },
+      {
+        "path": "accessibility-agents/skills/live-region-controller/SKILL.md",
+        "name": "live-region-controller"
+      },
+      {
+        "path": "accessibility-agents/skills/alt-text-headings/SKILL.md",
+        "name": "alt-text-headings"
+      },
+      {
+        "path": "accessibility-agents/skills/link-checker/SKILL.md",
+        "name": "link-checker"
+      },
+      {
+        "path": "accessibility-agents/skills/tables-data-specialist/SKILL.md",
+        "name": "tables-data-specialist"
+      },
+      {
+        "path": "accessibility-agents/skills/mobile-accessibility/SKILL.md",
+        "name": "mobile-accessibility"
+      },
+      {
+        "path": "accessibility-agents/skills/media-accessibility/SKILL.md",
+        "name": "media-accessibility"
+      },
+      {
+        "path": "accessibility-agents/skills/compliance-mapping/SKILL.md",
+        "name": "compliance-mapping"
+      },
+      {
+        "path": "accessibility-agents/skills/accessibility-statement/SKILL.md",
+        "name": "accessibility-statement"
+      },
+      {
+        "path": "accessibility-agents/skills/testing-coach/SKILL.md",
+        "name": "testing-coach"
+      },
+      {
+        "path": "accessibility-agents/skills/pdf-accessibility/SKILL.md",
+        "name": "pdf-accessibility"
+      },
+      {
+        "path": "accessibility-agents/skills/word-accessibility/SKILL.md",
+        "name": "word-accessibility"
+      }
+    ],
+    "revision": "44594ff1f61b8c8ff3fd1a26dd6744655a9204dd",
+    "license": "MIT",
+    "manifests": [
+      "accessibility-agents/.claude-plugin/plugin.json",
+      "accessibility-agents/plugin.json",
+      "accessibility-agents/mcp.json",
+      "accessibility-agents/hooks/hooks.json"
+    ],
+    "licenseFiles": [
+      "accessibility-agents/LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Complete plugin with hooks and a bundled MCP server; its remote document tools can upload files and some steps run unpinned npx. Install the full plugin only after isolation review."
+    },
+    "plugin": {
+      "package": "accessibility-agents",
+      "guide": "accessibility-agents/README.md",
+      "verifiedClients": []
+    }
+  },
+  {
+    "id": "privacy-compliance",
+    "name": "Privacy Compliance (PGScully)",
+    "source": "https://github.com/PGScully/privacy-compliance",
+    "reference": "https://github.com/PGScully/privacy-compliance",
+    "kind": "Skills",
+    "purpose": "Jurisdiction-scoped privacy review, policy drafting, and lifecycle audit references (GDPR, AI Act, Data Act, CCPA, Australia, New Zealand) with pinpoint citations.",
+    "skills": [
+      {
+        "path": "skills/privacy-compliance/SKILL.md",
+        "name": "privacy-compliance"
+      }
+    ],
+    "revision": "16fac7878fed0446b99da7cd52878309ed7f39e4",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "skills/privacy-compliance/LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Reference content only; staging has not been exercised against this pin and the license file lives inside the skill directory."
+    }
+  },
+  {
+    "id": "jpeetz-skills",
+    "name": "Agent Skills compliance-legal (JPeetz)",
+    "source": "https://github.com/JPeetz/agent-skills",
+    "reference": "https://github.com/JPeetz/agent-skills/tree/main/skills/compliance-legal",
+    "kind": "Skills",
+    "purpose": "Compliance-legal skills: privacy (GDPR, CCPA, HIPAA, LGPD), DPIA and DSAR tooling, EU AI Act classification, PCI DSS control mapping, open-source license compliance, and a WCAG audit skill.",
+    "skills": [
+      {
+        "path": "skills/compliance-legal/privacy-compliance/SKILL.md",
+        "name": "privacy-compliance"
+      },
+      {
+        "path": "skills/compliance-legal/data-privacy-compliance/SKILL.md",
+        "name": "data-privacy-compliance"
+      },
+      {
+        "path": "skills/compliance-legal/gdpr-dsgvo-expert/SKILL.md",
+        "name": "gdpr-dsgvo-expert"
+      },
+      {
+        "path": "skills/compliance-legal/eu-ai-act-compliance/SKILL.md",
+        "name": "eu-ai-act-compliance"
+      },
+      {
+        "path": "skills/compliance-legal/fsi-compliance-checker/SKILL.md",
+        "name": "fsi-compliance-checker"
+      },
+      {
+        "path": "skills/compliance-legal/open-source-license-compliance/SKILL.md",
+        "name": "open-source-license-compliance"
+      },
+      {
+        "path": "skills/frontend/accessibility-compliance-audit/SKILL.md",
+        "name": "accessibility-compliance-audit"
+      }
+    ],
+    "revision": "de425b41b0fd234b0909a565a1d4c3023223aedc",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "skills/compliance-legal/privacy-compliance/LICENSE",
+      "skills/compliance-legal/data-privacy-compliance/LICENSE",
+      "skills/compliance-legal/gdpr-dsgvo-expert/LICENSE",
+      "skills/compliance-legal/eu-ai-act-compliance/LICENSE",
+      "skills/compliance-legal/fsi-compliance-checker/LICENSE",
+      "skills/compliance-legal/open-source-license-compliance/LICENSE",
+      "skills/frontend/accessibility-compliance-audit/LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "No repository-level license (per-skill MIT with different holders); independent review found dated citations and a scanner that echoes matched personal data. Reference only."
+    }
+  },
+  {
+    "id": "site-risk-check",
+    "name": "Site Risk Check (kobimantzur)",
+    "source": "https://github.com/kobimantzur/agent-skills",
+    "reference": "https://github.com/kobimantzur/agent-skills",
+    "kind": "Skill",
+    "purpose": "Live-page legal-risk scan for consent gating, policy links, basic accessibility, and HTTPS, with honest checks-run and not-evaluated reporting.",
+    "skills": [
+      {
+        "path": "skills/site-risk-check/SKILL.md",
+        "name": "site-risk-check"
+      }
+    ],
+    "revision": "7ac0ce9d4d520bf0387d3da3646a1a4c0a792ee0",
+    "license": "MIT",
+    "manifests": [
+      ".claude-plugin/marketplace.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Bundles a network-fetching Python scanner; run only against sites you own, in an isolated, operator-approved context."
+    }
+  },
+  {
+    "id": "compliance-auditor",
+    "name": "Compliance Auditor (FuzulsFriend)",
+    "source": "https://github.com/FuzulsFriend/compliance-auditor",
+    "reference": "https://github.com/FuzulsFriend/compliance-auditor",
+    "kind": "Skill",
+    "purpose": "Evidence-first privacy policy and terms drafting with code-versus-claims review lanes and a code/UI punch list.",
+    "skills": [
+      {
+        "path": "SKILL.md",
+        "name": "compliance-auditor"
+      }
+    ],
+    "revision": "1ae483b2aa6a53111078eccfe8c9b1a786d70099",
+    "license": "NOASSERTION",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Modified MIT text (SPDX NOASSERTION); the upstream workflow edits pages, writes host memory files, and commits and pushes. Reference only."
+    }
+  },
+  {
+    "id": "knip",
+    "name": "Knip",
+    "source": "https://github.com/webpro-nl/knip",
+    "reference": "https://knip.dev",
+    "kind": "CLI",
+    "purpose": "Finds unused files, exports, types, enum and namespace members and dependencies, plus unlisted dependencies and binaries, unresolved imports, and circular imports in JS/TS projects and monorepos.",
+    "skills": [],
+    "revision": "2e9ee8c63c3d3b66801bdff9ee65e3fcc805d8f9",
+    "license": "ISC",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "packages/knip/LICENSE",
+      "packages/mcp-server/LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "No skills to stage. The CLI executes project JS/TS config files, custom reporters, and knip.ts; --fix, --fix-type, and --allow-remove-files each enable fix mode and --allow-remove-files deletes files without a VCS check; its documented MCP launch is unpinned npx. Reference only; run a pinned project-local install through a reviewed quality gate."
+    }
+  },
+  {
+    "id": "fallow",
+    "name": "Fallow",
+    "source": "https://github.com/fallow-rs/fallow",
+    "reference": "https://fallow.tools/docs/",
+    "kind": "CLI + skill",
+    "purpose": "Rust CLI that analyzes JS/TS repositories without executing project code for unused files, exports, and dependencies, duplication, complexity, cycles, and boundary violations, with guarded auto-fix that never deletes files.",
+    "skills": [
+      {
+        "path": "npm/fallow/skills/fallow/SKILL.md",
+        "name": "fallow"
+      },
+      {
+        "path": "npm/fallow/skills/fallow-setup/SKILL.md",
+        "name": "fallow-setup"
+      }
+    ],
+    "revision": "c9913631b013684f7cded00de1db069d3effb1a7",
+    "license": "MIT",
+    "manifests": [
+      "server.json",
+      ".claude/settings.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "The repository ships active Claude hooks (.claude/settings.json runs python3/node scripts and enables a tag-pinned third-party marketplace plugin), its MCP server exposes destructive fix_apply and networked feedback tools, its README MCP config is unpinned npx, and its skills offer fallow agent install (writes hooks and MCP registrations). Shipped skills have no license file in npm/fallow/. Reference only."
+    }
+  },
+  {
+    "id": "jscpd",
+    "name": "jscpd",
+    "source": "https://github.com/kucherenko/jscpd",
+    "reference": "https://jscpd.dev",
+    "kind": "CLI + skills",
+    "purpose": "Copy/paste detector for 224 formats (Rust v5 binary): Rabin-Karp token clones with opt-in renamed, near-miss, and semantic passes, thresholds and baselines, plus dead code, complexity, and a health score.",
+    "skills": [
+      {
+        "path": "skills/jscpd/SKILL.md",
+        "name": "jscpd"
+      },
+      {
+        "path": "skills/dry-refactoring/SKILL.md",
+        "name": "dry-refactoring"
+      },
+      {
+        "path": "skills/codebase-refactoring/SKILL.md",
+        "name": "codebase-refactoring"
+      },
+      {
+        "path": "skills/compare-codebases/SKILL.md",
+        "name": "compare-codebases"
+      },
+      {
+        "path": "skills/code-migration/SKILL.md",
+        "name": "code-migration"
+      }
+    ],
+    "revision": "45390947bd3c77ed2c0a9a5863852197505a6821",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "rust/crates/cpd-reporter/assets/prism/LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Upstream skills run unpinned npx jscpd (fetches the latest native binary), can download a 548 MB embedding model (--semantic-download), and direct refactoring and deletion; the GitHub Action pipes a remote install script to bash. Reference only."
+    }
+  },
+  {
+    "id": "atlas",
+    "name": "Atlas (ariga/atlas)",
+    "source": "https://github.com/ariga/atlas",
+    "reference": "https://atlasgo.io",
+    "kind": "CLI + plugin/skills",
+    "purpose": "Database schema-as-code CLI: inspects, diffs, lints, tests, and applies declarative or versioned migrations across 15 databases; the repository also ships Ariga's official agent skills and Claude marketplace.",
+    "skills": [
+      {
+        "path": "skills/atlas/SKILL.md",
+        "name": "atlas"
+      },
+      {
+        "path": "skills/atlas-action/SKILL.md",
+        "name": "atlas-action"
+      },
+      {
+        "path": "skills/atlas-clickhouse/SKILL.md",
+        "name": "atlas-clickhouse"
+      },
+      {
+        "path": "skills/atlas-databricks/SKILL.md",
+        "name": "atlas-databricks"
+      },
+      {
+        "path": "skills/atlas-lakebase/SKILL.md",
+        "name": "atlas-lakebase"
+      },
+      {
+        "path": "skills/atlas-mssql/SKILL.md",
+        "name": "atlas-mssql"
+      },
+      {
+        "path": "skills/atlas-mysql/SKILL.md",
+        "name": "atlas-mysql"
+      },
+      {
+        "path": "skills/atlas-onboard/SKILL.md",
+        "name": "atlas-onboard"
+      },
+      {
+        "path": "skills/atlas-operator/SKILL.md",
+        "name": "atlas-operator"
+      },
+      {
+        "path": "skills/atlas-oracle/SKILL.md",
+        "name": "atlas-oracle"
+      },
+      {
+        "path": "skills/atlas-postgres/SKILL.md",
+        "name": "atlas-postgres"
+      },
+      {
+        "path": "skills/atlas-redshift/SKILL.md",
+        "name": "atlas-redshift"
+      },
+      {
+        "path": "skills/atlas-snowflake/SKILL.md",
+        "name": "atlas-snowflake"
+      },
+      {
+        "path": "skills/atlas-spanner/SKILL.md",
+        "name": "atlas-spanner"
+      }
+    ],
+    "revision": "ebac23a152204aef7b769e7239a27e4fb53e9026",
+    "license": "Apache-2.0",
+    "manifests": [
+      ".claude-plugin/marketplace.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "installation": {
+      "strategy": "Operator-installed Atlas CLI; prefer the Apache-2.0 community build unless Atlas Pro features are licensed",
+      "requirements": [
+        "A disposable dev database (Docker or sqlite in-memory) for migrate lint and schema diff"
+      ],
+      "guide": "docs/hygiene.md#atlas",
+      "privacy": "The standard binary is MSA-licensed, checks for updates daily, and talks to Atlas Cloud after atlas login (lint, test, and drift are Pro features there); lint replays migrations on a dev database."
+    },
+    "plugin": {
+      "package": "atlas@ariga",
+      "guide": "skills/README.md",
+      "verifiedClients": []
+    },
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Upstream skills drive the Atlas binary against live and Docker dev databases, need database credentials, pre-approve file-writing commands (migrate diff/hash/import), and gate lint/test/drift behind atlas login; Ariga maintains them on atlasgo.io. Install the full plugin only after review."
+    }
+  },
+  {
+    "id": "dotnet-unused",
+    "name": "dotnet-unused",
+    "source": "https://github.com/mkokkerametla/dotnet-unused",
+    "reference": "https://github.com/mkokkerametla/dotnet-unused/blob/607530859237e2b98b5fd525889b59fe49717a1e/README.md",
+    "kind": ".NET tool",
+    "purpose": "Roslyn/MSBuildWorkspace .NET global tool that reports unused C# types, methods, properties, fields, and using directives, plus heuristic unused NuGet packages; --fix removes unused usings.",
+    "skills": [],
+    "revision": "607530859237e2b98b5fd525889b59fe49717a1e",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "vscode-extension/LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "No agent content to stage. Loading a solution runs MSBuild design-time builds, project analyzers, and source generators in-process; --fix rewrites .cs files; the VS Code extension spawns the CLI with shell: true. Reference only; never run against untrusted repositories."
+    }
+  },
+  {
+    "id": "dead-code-cleanup",
+    "name": "dead-code-cleanup (nanzhi84)",
+    "source": "https://github.com/nanzhi84/dead-code-cleanup",
+    "reference": "https://github.com/nanzhi84/dead-code-cleanup/tree/96adafb91de313b6b7324baf8203cf5f3c6b6ed0",
+    "kind": "Skill",
+    "purpose": "Single-skill pipeline (Chinese body) for repo-wide dead-code deletion: worktree isolation, green baseline, false-positive checklist, batched verified deletes, loop-until-dry, two reviews, and a PR with green CI.",
+    "skills": [
+      {
+        "path": "SKILL.md",
+        "name": "dead-code-cleanup"
+      }
+    ],
+    "revision": "96adafb91de313b6b7324baf8203cf5f3c6b6ed0",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "scripts/init-cleanup.sh fetches from origin and creates a branch and worktree inside the target repository; the skill runs unpinned npx and go run @latest tools, installs dependencies, deletes code autonomously, and pushes a PR by default. Reference only."
+    }
+  },
+  {
+    "id": "codebase-hygiene-skills",
+    "name": "codebase-hygiene-skills (Dudude-bit)",
+    "source": "https://github.com/Dudude-bit/codebase-hygiene-skills",
+    "reference": "https://github.com/Dudude-bit/codebase-hygiene-skills/tree/389c74d61a3e8119a3b5bd22fd85d0dc1e86588b",
+    "kind": "Plugin/skills",
+    "purpose": "Claude Code plugin with two approval-gated judgment skills: remove cruft only after multi-path reachability proof, and merge duplication only when copies change for the same reason.",
+    "skills": [
+      {
+        "path": "skills/cleaning-up-projects/SKILL.md",
+        "name": "cleaning-up-projects"
+      },
+      {
+        "path": "skills/unifying-projects/SKILL.md",
+        "name": "unifying-projects"
+      }
+    ],
+    "revision": "389c74d61a3e8119a3b5bd22fd85d0dc1e86588b",
+    "license": "MIT",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "plugin": {
+      "package": "codebase-hygiene@codebase-hygiene-skills",
+      "guide": "README.md",
+      "verifiedClients": []
+    },
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Markdown-only, approval-gated skills, but staging has not been exercised and the repository also holds scripts/release.sh (commits, pushes, and publishes releases); LICENSE names holder kirillinakin. Reference only until a staged install is verified."
+    }
+  },
+  {
+    "id": "rusticstack-skills",
+    "name": "RusticStack skills",
+    "source": "https://github.com/RusticStack/skills",
+    "reference": "https://github.com/RusticStack/skills/tree/a67c23eb342bdbc5f93788d06a612cf78eb5f372",
+    "kind": "Plugin/skills",
+    "purpose": "Five Markdown-only skills that prune dead code, unused dependencies, low-value tests, and stale comments and docs, and clarify code without behavior change, each requiring per-item proof and a numstat-backed report.",
+    "skills": [
+      {
+        "path": "skills/prune-dead-code/SKILL.md",
+        "name": "prune-dead-code"
+      },
+      {
+        "path": "skills/prune-dependencies/SKILL.md",
+        "name": "prune-dependencies"
+      },
+      {
+        "path": "skills/prune-tests/SKILL.md",
+        "name": "prune-tests"
+      },
+      {
+        "path": "skills/prune-docs-and-comments/SKILL.md",
+        "name": "prune-docs-and-comments"
+      },
+      {
+        "path": "skills/clarify-code/SKILL.md",
+        "name": "clarify-code"
+      }
+    ],
+    "revision": "a67c23eb342bdbc5f93788d06a612cf78eb5f372",
+    "license": "MIT",
+    "manifests": [
+      ".claude-plugin/marketplace.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "plugin": {
+      "package": "prune-dead-code@rusticstack-skills",
+      "guide": "README.md",
+      "verifiedClients": []
+    },
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "The skills delete code, tests, comments, docs, and dependencies (wiping and reinstalling package trees over the network) after a single upfront question with no per-change approval, search beyond the target repository, and four of five report no trial run. Reference only."
+    }
+  },
+  {
+    "id": "vulture",
+    "name": "Vulture",
+    "source": "https://github.com/jendrikseipp/vulture",
+    "reference": "https://github.com/jendrikseipp/vulture/blob/5a68d467e78b35c57258e09a06db9573f6440938/README.md",
+    "kind": "CLI",
+    "purpose": "Finds unused Python code (imports, functions, classes, methods, variables, attributes, properties, and unreachable code) with confidence values, whitelists, and decorator or name ignores.",
+    "skills": [],
+    "revision": "5a68d467e78b35c57258e09a06db9573f6440938",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE.txt"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "No agent content to stage; operator-installed CLI. Results are name-based and need framework whitelists, so it confirms rather than replaces review."
+    }
+  },
+  {
+    "id": "deptry",
+    "name": "deptry",
+    "source": "https://github.com/fpgmaas/deptry",
+    "reference": "https://deptry.com",
+    "kind": "CLI",
+    "purpose": "Finds missing (DEP001), unused (DEP002), transitive (DEP003), misplaced development (DEP004), and standard-library (DEP005) Python dependencies across pyproject, requirements, Pipfile, and setup files.",
+    "skills": [],
+    "revision": "258e669be6b6ae05825ef63cb31f6df4b1bd14df",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "No agent content to stage; operator-installed CLI that reads package metadata from the active environment, so it must run inside the project's virtualenv."
+    }
+  },
+  {
+    "id": "staticcheck",
+    "name": "Staticcheck (go-tools)",
+    "source": "https://github.com/dominikh/go-tools",
+    "reference": "https://staticcheck.dev/docs/checks/#U1000",
+    "kind": "CLI",
+    "purpose": "Go static analysis suite whose U1000 check reports unused functions, types, fields, methods, variables, and constants using full type information.",
+    "skills": [],
+    "revision": "8371db75e9daf10073dc2ba684c2a24a1d6ead95",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "LICENSE-THIRD-PARTY"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "No agent content to stage; operator-installed CLI that type-checks packages and needs module dependencies downloaded."
+    }
+  },
+  {
+    "id": "cargo-machete",
+    "name": "cargo-machete",
+    "source": "https://github.com/bnjbvr/cargo-machete",
+    "reference": "https://github.com/bnjbvr/cargo-machete/blob/0d7b0dba9fa90eff25b0af9b787bd31f1062e10a/README.md",
+    "kind": "CLI",
+    "purpose": "Fast, text-based detection of unused Cargo dependencies with package and workspace ignore metadata and an optional cargo-metadata mode.",
+    "skills": [],
+    "revision": "0d7b0dba9fa90eff25b0af9b787bd31f1062e10a",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE.md"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "No agent content to stage; operator-installed CLI whose --fix mode edits Cargo.toml."
+    }
+  },
+  {
+    "id": "openspec",
+    "name": "OpenSpec",
+    "source": "https://github.com/Fission-AI/OpenSpec",
+    "reference": "https://github.com/Fission-AI/OpenSpec/tree/7413e4142d8e1639f03dd718f654b771cc2b874d",
+    "kind": "CLI + skills",
+    "purpose": "Brownfield-first spec-driven development: living capability specs under openspec/specs plus change folders (proposal, design, tasks, delta specs with ADDED/MODIFIED/REMOVED/RENAMED requirements and WHEN/THEN scenarios) that a strict validator checks and archive merges into the specs of record.",
+    "skills": [
+      {
+        "path": "skills/openspec/SKILL.md",
+        "name": "openspec"
+      },
+      {
+        "path": "skills/openspec-apply-change/SKILL.md",
+        "name": "openspec-apply-change"
+      },
+      {
+        "path": "skills/openspec-archive-change/SKILL.md",
+        "name": "openspec-archive-change"
+      },
+      {
+        "path": "skills/openspec-bulk-archive-change/SKILL.md",
+        "name": "openspec-bulk-archive-change"
+      },
+      {
+        "path": "skills/openspec-continue-change/SKILL.md",
+        "name": "openspec-continue-change"
+      },
+      {
+        "path": "skills/openspec-explore/SKILL.md",
+        "name": "openspec-explore"
+      },
+      {
+        "path": "skills/openspec-ff-change/SKILL.md",
+        "name": "openspec-ff-change"
+      },
+      {
+        "path": "skills/openspec-new-change/SKILL.md",
+        "name": "openspec-new-change"
+      },
+      {
+        "path": "skills/openspec-onboard/SKILL.md",
+        "name": "openspec-onboard"
+      },
+      {
+        "path": "skills/openspec-propose/SKILL.md",
+        "name": "openspec-propose"
+      },
+      {
+        "path": "skills/openspec-sync-specs/SKILL.md",
+        "name": "openspec-sync-specs"
+      },
+      {
+        "path": "skills/openspec-update-change/SKILL.md",
+        "name": "openspec-update-change"
+      },
+      {
+        "path": "skills/openspec-verify-change/SKILL.md",
+        "name": "openspec-verify-change"
+      }
+    ],
+    "revision": "7413e4142d8e1639f03dd718f654b771cc2b874d",
+    "license": "MIT",
+    "manifests": [
+      "package.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Upstream skills are generated from the CLI's workflow templates and drive the openspec binary (Bash(openspec:*)); the documented install is unpinned npx openspec@latest, and archive rewrites the specs of record. Reference only; Backstage validates and archives the same delta grammar natively with a reviewed digest."
+    }
+  },
+  {
+    "id": "spec-kit",
+    "name": "GitHub Spec Kit",
+    "source": "https://github.com/github/spec-kit",
+    "reference": "https://github.com/github/spec-kit/tree/2a559c5e4517902884f021ca1b0d2cbfd6226c09",
+    "kind": "CLI + command templates",
+    "purpose": "Spec-Driven Development toolkit (specify CLI): a versioned constitution, prioritized user stories with FR/SC IDs and Given/When/Then acceptance, capped [NEEDS CLARIFICATION] markers, plan with constitution gates, research, data model and contracts, T001 [P] [US1] task lists, requirement-quality checklists, and a read-only cross-artifact analysis.",
+    "skills": [],
+    "revision": "2a559c5e4517902884f021ca1b0d2cbfd6226c09",
+    "license": "MIT",
+    "manifests": [
+      "pyproject.toml"
+    ],
+    "licenseFiles": [
+      "LICENSE",
+      "extensions/template/LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "No portable SKILL.md bundle: command templates are rendered per agent by specify init, and their helper scripts (bash, PowerShell, Python) create feature branches and directories and run extension hooks. Reference only; Backstage reads the specs/NNN-feature layout and runs its consistency checks deterministically."
+    }
+  },
+  {
+    "id": "bmad-method",
+    "name": "BMad Method (reference only)",
+    "source": "https://github.com/bmad-code-org/BMAD-METHOD",
+    "reference": "https://github.com/bmad-code-org/BMAD-METHOD/tree/c978bf8542c3f13f734dc70356266d40514c3a94",
+    "kind": "Skill modules",
+    "purpose": "Agile planning method (v7): analyst, PM, product owner, architect, UX, and builder personas over an altitude-scaled intent-spec tree (story, epic, initiative, program), facilitated documents, adversarial and multi-lens review, re-planning on scope change, readiness checks, and retrospectives. BMad names are trademarks of BMad Code, LLC and are not used by Backstage.",
+    "skills": [
+      {
+        "path": "skills/core-tools/bmad/SKILL.md",
+        "name": "bmad"
+      },
+      {
+        "path": "skills/core-tools/bmad-advanced-elicitation/SKILL.md",
+        "name": "bmad-advanced-elicitation"
+      },
+      {
+        "path": "skills/core-tools/bmad-brainstorming/SKILL.md",
+        "name": "bmad-brainstorming"
+      },
+      {
+        "path": "skills/core-tools/bmad-deep-recon/SKILL.md",
+        "name": "bmad-deep-recon"
+      },
+      {
+        "path": "skills/core-tools/bmad-facilitate/SKILL.md",
+        "name": "bmad-facilitate"
+      },
+      {
+        "path": "skills/core-tools/bmad-forge-idea/SKILL.md",
+        "name": "bmad-forge-idea"
+      },
+      {
+        "path": "skills/core-tools/bmad-party-mode/SKILL.md",
+        "name": "bmad-party-mode"
+      },
+      {
+        "path": "skills/core-tools/bmad-review/SKILL.md",
+        "name": "bmad-review"
+      },
+      {
+        "path": "skills/core-tools/bmad-shard-pro/SKILL.md",
+        "name": "bmad-shard-pro"
+      },
+      {
+        "path": "skills/method/bmad-agent-analyst/SKILL.md",
+        "name": "bmad-agent-analyst"
+      },
+      {
+        "path": "skills/method/bmad-agent-architect/SKILL.md",
+        "name": "bmad-agent-architect"
+      },
+      {
+        "path": "skills/method/bmad-agent-dev/SKILL.md",
+        "name": "bmad-agent-dev"
+      },
+      {
+        "path": "skills/method/bmad-agent-pm/SKILL.md",
+        "name": "bmad-agent-pm"
+      },
+      {
+        "path": "skills/method/bmad-agent-po/SKILL.md",
+        "name": "bmad-agent-po"
+      },
+      {
+        "path": "skills/method/bmad-agent-ux-designer/SKILL.md",
+        "name": "bmad-agent-ux-designer"
+      },
+      {
+        "path": "skills/method/bmad-build/SKILL.md",
+        "name": "bmad-build"
+      },
+      {
+        "path": "skills/method/bmad-code-review/SKILL.md",
+        "name": "bmad-code-review"
+      },
+      {
+        "path": "skills/method/bmad-project-context/SKILL.md",
+        "name": "bmad-project-context"
+      },
+      {
+        "path": "skills/method/bmad-retrospective/SKILL.md",
+        "name": "bmad-retrospective"
+      }
+    ],
+    "revision": "c978bf8542c3f13f734dc70356266d40514c3a94",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "TRADEMARK.md"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Skills depend on module records, layered TOML configuration, shared doc templates, and Python helper scripts installed by the external npx installer, and the trademark notice excludes the BMad names from the MIT grant. Reference only; install through the upstream installer when wanted."
+    }
+  },
+  {
+    "id": "mattpocock-skills",
+    "name": "Matt Pocock skills",
+    "source": "https://github.com/mattpocock/skills",
+    "reference": "https://github.com/mattpocock/skills/tree/e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1",
+    "kind": "Plugin/skills",
+    "purpose": "Small composable engineering skills: frontier-based grilling with recommended answers, a living GLOSSARY.md and ADRs, to-spec, tracer-bullet tickets with blocking edges, seam-first TDD, two-axis (standards and spec) code review, wayfinder decision maps, and handoffs.",
+    "skills": [
+      {
+        "path": "skills/engineering/ask-matt/SKILL.md",
+        "name": "ask-matt"
+      },
+      {
+        "path": "skills/engineering/code-review/SKILL.md",
+        "name": "code-review"
+      },
+      {
+        "path": "skills/engineering/codebase-design/SKILL.md",
+        "name": "codebase-design"
+      },
+      {
+        "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+        "name": "diagnosing-bugs"
+      },
+      {
+        "path": "skills/engineering/domain-modeling/SKILL.md",
+        "name": "domain-modeling"
+      },
+      {
+        "path": "skills/engineering/grill-with-docs/SKILL.md",
+        "name": "grill-with-docs"
+      },
+      {
+        "path": "skills/engineering/implement/SKILL.md",
+        "name": "implement"
+      },
+      {
+        "path": "skills/engineering/implement-spec/SKILL.md",
+        "name": "implement-spec"
+      },
+      {
+        "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+        "name": "improve-codebase-architecture"
+      },
+      {
+        "path": "skills/engineering/pr/SKILL.md",
+        "name": "pr"
+      },
+      {
+        "path": "skills/engineering/prototype/SKILL.md",
+        "name": "prototype"
+      },
+      {
+        "path": "skills/engineering/research/SKILL.md",
+        "name": "research"
+      },
+      {
+        "path": "skills/engineering/retro/SKILL.md",
+        "name": "retro"
+      },
+      {
+        "path": "skills/engineering/tdd/SKILL.md",
+        "name": "tdd"
+      },
+      {
+        "path": "skills/engineering/to-spec/SKILL.md",
+        "name": "to-spec"
+      },
+      {
+        "path": "skills/engineering/to-tickets/SKILL.md",
+        "name": "to-tickets"
+      },
+      {
+        "path": "skills/engineering/triage/SKILL.md",
+        "name": "triage"
+      },
+      {
+        "path": "skills/engineering/wayfinder/SKILL.md",
+        "name": "wayfinder"
+      },
+      {
+        "path": "skills/productivity/grill-me/SKILL.md",
+        "name": "grill-me"
+      },
+      {
+        "path": "skills/productivity/grilling/SKILL.md",
+        "name": "grilling"
+      },
+      {
+        "path": "skills/productivity/handoff/SKILL.md",
+        "name": "handoff"
+      }
+    ],
+    "revision": "e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1",
+    "license": "MIT",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Skills compose by invoking one another and the setup skill writes tracker and label configuration; implement-spec dispatches background subagents in separate worktrees and git-guardrails installs a hook. Install the native plugin rather than staging partial skills."
+    },
+    "plugin": {
+      "package": "mattpocock-skills@mattpocock",
+      "guide": "README.md",
+      "verifiedClients": []
+    }
+  },
+  {
+    "id": "interview-me",
+    "name": "interview-me",
+    "source": "https://github.com/Sorbh/interview-me",
+    "reference": "https://github.com/Sorbh/interview-me/tree/ad9e1a886396095989d05381519bc479df01db87",
+    "kind": "Plugin/skill",
+    "purpose": "Deep-dive spec interviewer: analyzes the input against the codebase, asks one question at a time with a visible coverage tracker, pushes back, runs an opt-in red team, writes an opinionated spec with a stable Decisions Log, and audits spec-to-code drift in verify mode.",
+    "skills": [
+      {
+        "path": "skills/interview-me/SKILL.md",
+        "name": "interview-me"
+      }
+    ],
+    "revision": "ad9e1a886396095989d05381519bc479df01db87",
+    "license": "MIT",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "The skill is Claude Code specific (AskUserQuestion, forked subagents, ultrathink), reads GitHub issues through gh, writes git-tracked interview state, and can post back to the issue. Install the native plugin rather than staging the skill."
+    },
+    "plugin": {
+      "package": "interview-me@sorbh",
+      "guide": "README.md",
+      "verifiedClients": []
+    }
+  }
+]

@@ -1,0 +1,244 @@
+{
+  "core": {
+    "description": "Baseline local search and portable skill tooling",
+    "dependencies": ["ripgrep", "skills"]
+  },
+  "engineering": {
+    "description": "General implementation, testing, review, and planning standards",
+    "dependencies": ["superpowers", "addy"]
+  },
+  "search": {
+    "description": "Structural, semantic, and call-graph code retrieval",
+    "dependencies": ["ripgrep", "ast-grep", "cocoindex", "codebase-memory"]
+  },
+  "architecture": {
+    "description": "Spec-driven architecture boundaries, ADRs, and call-graph mapping",
+    "dependencies": ["egm", "codebase-memory"]
+  },
+  "security": {
+    "description": "Defensive security auditing and hardening controls",
+    "dependencies": ["security-audit"]
+  },
+  "docs": {
+    "description": "Canonical Markdown validation, linting, diagrams, and export",
+    "dependencies": [
+      "pandoc",
+      "cspell",
+      "markdownlint",
+      "lychee",
+      "mermaid",
+      "grounded-docs"
+    ]
+  },
+  "performance": {
+    "description": "Repeatable command benchmarks, load tests, and profiling",
+    "dependencies": ["hyperfine"]
+  },
+  "design": {
+    "description": "Standalone UI previews, brand identity, component specs, and visual audits",
+    "dependencies": [
+      "hallmark",
+      "brand-identity",
+      "impeccable",
+      "astryx",
+      "hairline",
+      "unslop",
+      "dimensional-drawing"
+    ]
+  },
+  "frontend": {
+    "description": "Frontend engineering, browser verification, and UI quality standards",
+    "dependencies": [
+      "agent-browser",
+      "playwright-cli",
+      "impeccable",
+      "astryx",
+      "hairline",
+      "unslop",
+      "dimensional-drawing"
+    ]
+  },
+  "browser": {
+    "description": "Headless browser verification and web quality measurements",
+    "dependencies": ["agent-browser", "playwright-cli", "web-quality"]
+  },
+  "react": {
+    "description": "React application guidance",
+    "dependencies": ["vercel", "agent-browser"]
+  },
+  "nextjs": {
+    "description": "Next.js application guidance",
+    "dependencies": ["vercel", "agent-browser"]
+  },
+  "tanstack-start": {
+    "description": "TanStack Start application guidance",
+    "dependencies": ["vercel", "agent-browser"]
+  },
+  "angular": {
+    "description": "Angular application guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "vue": {
+    "description": "Vue application guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "nuxt": {
+    "description": "Nuxt application guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "solid": {
+    "description": "SolidJS application guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "solidstart": {
+    "description": "SolidStart application guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "svelte": {
+    "description": "Svelte application guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "sveltekit": {
+    "description": "SvelteKit application guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "preact": {
+    "description": "Preact application guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "astro": {
+    "description": "Astro site guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "remix": {
+    "description": "Remix / React Router application guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "html": {
+    "description": "Standalone HTML/CSS interface guidance",
+    "dependencies": ["agent-browser"]
+  },
+  "playwright": {
+    "description": "Playwright end-to-end browser automation",
+    "dependencies": ["playwright-cli", "agent-browser"]
+  },
+  "vitest": {
+    "description": "Vitest test runner",
+    "dependencies": []
+  },
+  "jest": {
+    "description": "Jest test runner",
+    "dependencies": []
+  },
+  "typescript": {
+    "description": "TypeScript structural analysis and type safety",
+    "dependencies": ["ast-grep"]
+  },
+  "node": {
+    "description": "Node.js service and tooling stack",
+    "dependencies": []
+  },
+  "bun": {
+    "description": "Bun runtime and benchmarking",
+    "dependencies": ["bun-benchmark"]
+  },
+  "dotnet": {
+    "description": ".NET ecosystem skills and Microsoft documentation",
+    "dependencies": ["dotnet", "ms-learn"]
+  },
+  "aspnet": {
+    "description": "ASP.NET Core web and API stack",
+    "dependencies": ["dotnet", "ms-learn"]
+  },
+  "blazor": {
+    "description": "Blazor interactive web UI stack",
+    "dependencies": ["dotnet", "ms-learn"]
+  },
+  "mudblazor": {
+    "description": "MudBlazor component library",
+    "dependencies": ["dotnet"]
+  },
+  "ef-core": {
+    "description": "Entity Framework Core data access",
+    "dependencies": ["dotnet"]
+  },
+  "sql-server": {
+    "description": "SQL Server offline diagnostics and query performance",
+    "dependencies": ["mssql-performance"]
+  },
+  "rust": {
+    "description": "Rust Cargo projects and structural search",
+    "dependencies": ["ast-grep"]
+  },
+  "python": {
+    "description": "Python projects and structural search",
+    "dependencies": ["ast-grep"]
+  },
+  "go": {
+    "description": "Go modules and structural search",
+    "dependencies": ["ast-grep"]
+  },
+  "java": {
+    "description": "Java / Kotlin Maven or Gradle projects",
+    "dependencies": ["ast-grep"]
+  },
+  "azure": {
+    "description": "Azure infrastructure and official documentation",
+    "dependencies": ["ms-learn"]
+  },
+  "infrastructure": {
+    "description": "Containers, CI/CD, and infrastructure as code",
+    "dependencies": ["addy"]
+  },
+  "privacy": {
+    "description": "Privacy engineering references for data mapping, consent, rights, and notices",
+    "dependencies": [
+      "privacy-compliance",
+      "site-risk-check",
+      "jpeetz-skills",
+      "compliance-auditor"
+    ]
+  },
+  "compliance": {
+    "description": "Control-framework, regulated-data, license, and AI governance references",
+    "dependencies": ["jpeetz-skills", "privacy-compliance", "security-audit"]
+  },
+  "accessibility": {
+    "description": "Accessibility audit references and browser verification for WCAG 2.2 AA",
+    "dependencies": ["accessibility-agents", "agent-browser", "playwright-cli"]
+  },
+  "hygiene": {
+    "description": "Dead code, dependency, duplication, and cleanup references (knip, fallow, jscpd, and reviewed-removal skills)",
+    "dependencies": [
+      "knip",
+      "fallow",
+      "jscpd",
+      "dead-code-cleanup",
+      "codebase-hygiene-skills",
+      "rusticstack-skills"
+    ]
+  },
+  "migrations": {
+    "description": "Schema-as-code migration linting, directory integrity, and drift detection",
+    "dependencies": ["atlas"]
+  },
+  "spec": {
+    "description": "Spec-driven development references: change deltas, constitutions, interviews, PRDs, tickets, and test-first execution",
+    "dependencies": [
+      "openspec",
+      "spec-kit",
+      "bmad-method",
+      "mattpocock-skills",
+      "interview-me",
+      "superpowers"
+    ]
+  },
+  "openspec": {
+    "description": "OpenSpec layout detected (openspec/specs and openspec/changes)",
+    "dependencies": ["openspec"]
+  },
+  "spec-kit": {
+    "description": "Spec Kit layout detected (.specify/ and specs/NNN-feature)",
+    "dependencies": ["spec-kit"]
+  }
+}

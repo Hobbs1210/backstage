@@ -1,0 +1,209 @@
+{
+  "starter": {
+    "description": "Core daily workflow essentials for any repository",
+    "skills": [
+      "backstage-setup",
+      "backstage-task",
+      "backstage-plan",
+      "backstage-feature",
+      "backstage-fix",
+      "backstage-test",
+      "backstage-review"
+    ]
+  },
+  "fullstack": {
+    "description": "End-to-end web application engineering, UI review, and testing",
+    "skills": [
+      "backstage-task",
+      "backstage-plan",
+      "backstage-spec",
+      "backstage-feature",
+      "backstage-fix",
+      "backstage-debug",
+      "backstage-refactor",
+      "backstage-hygiene",
+      "backstage-test",
+      "backstage-review",
+      "backstage-design",
+      "backstage-frontend",
+      "backstage-accessibility",
+      "backstage-document",
+      "backstage-readme"
+    ]
+  },
+  "backend": {
+    "description": "Services, APIs, databases, architecture, and performance",
+    "skills": [
+      "backstage-task",
+      "backstage-plan",
+      "backstage-spec",
+      "backstage-feature",
+      "backstage-fix",
+      "backstage-debug",
+      "backstage-architecture",
+      "backstage-database",
+      "backstage-migrate",
+      "backstage-hygiene-schema",
+      "backstage-performance",
+      "backstage-benchmark",
+      "backstage-load-test",
+      "backstage-security",
+      "backstage-observability"
+    ]
+  },
+  "frontend-design": {
+    "description": "UI/UX design previews, components, brand identity, and accessibility",
+    "skills": [
+      "backstage-design",
+      "backstage-brand-identity",
+      "backstage-ui-audit",
+      "backstage-component",
+      "backstage-frontend",
+      "backstage-accessibility",
+      "backstage-web-quality"
+    ]
+  },
+  "docs": {
+    "description": "Canonical technical documentation, ADRs, diagrams, and audits",
+    "skills": [
+      "backstage-document",
+      "backstage-document-feature",
+      "backstage-document-api",
+      "backstage-document-architecture",
+      "backstage-document-user",
+      "backstage-document-runbook",
+      "backstage-document-review",
+      "backstage-document-sync",
+      "backstage-document-audit",
+      "backstage-document-export",
+      "backstage-diagram",
+      "backstage-adr",
+      "backstage-readme",
+      "backstage-readme-audit",
+      "backstage-readme-sync"
+    ]
+  },
+  "security-ops": {
+    "description": "Security controls, CI/CD delivery, observability, and release readiness",
+    "skills": [
+      "backstage-security",
+      "backstage-observability",
+      "backstage-devops",
+      "backstage-release",
+      "backstage-doctor",
+      "backstage-update",
+      "backstage-adr"
+    ]
+  },
+  "privacy": {
+    "description": "Privacy engineering: data mapping, rights, consent, retention, notices, impact assessments, and breach readiness",
+    "skills": [
+      "backstage-compliance",
+      "backstage-privacy",
+      "backstage-privacy-map",
+      "backstage-privacy-impact",
+      "backstage-privacy-rights",
+      "backstage-privacy-retention",
+      "backstage-privacy-consent",
+      "backstage-privacy-notice",
+      "backstage-compliance-children",
+      "backstage-compliance-breach"
+    ]
+  },
+  "compliance": {
+    "description": "Control-framework evidence, regulated data, licenses, AI governance, security, and conformance reporting",
+    "skills": [
+      "backstage-compliance",
+      "backstage-compliance-audit",
+      "backstage-compliance-health",
+      "backstage-compliance-payments",
+      "backstage-compliance-licenses",
+      "backstage-compliance-ai",
+      "backstage-compliance-breach",
+      "backstage-privacy",
+      "backstage-privacy-map",
+      "backstage-security",
+      "backstage-accessibility-conformance",
+      "backstage-adr"
+    ]
+  },
+  "accessibility": {
+    "description": "WCAG 2.2 AA audits and remediation across keyboard, semantics, forms, visual design, content, documents, mobile, tests, and conformance reports",
+    "skills": [
+      "backstage-accessibility",
+      "backstage-accessibility-keyboard",
+      "backstage-accessibility-semantics",
+      "backstage-accessibility-forms",
+      "backstage-accessibility-visual",
+      "backstage-accessibility-content",
+      "backstage-accessibility-documents",
+      "backstage-accessibility-mobile",
+      "backstage-accessibility-testing",
+      "backstage-accessibility-conformance",
+      "backstage-ui-audit",
+      "backstage-frontend"
+    ]
+  },
+  "hygiene": {
+    "description": "Codebase hygiene: dead code, dependencies, duplication, migration safety, .NET cleanup, debt, and reviewed removal batches",
+    "skills": [
+      "backstage-hygiene",
+      "backstage-hygiene-dead-code",
+      "backstage-hygiene-dependencies",
+      "backstage-hygiene-duplication",
+      "backstage-hygiene-schema",
+      "backstage-hygiene-dotnet",
+      "backstage-hygiene-python",
+      "backstage-hygiene-go",
+      "backstage-hygiene-rust",
+      "backstage-hygiene-jvm",
+      "backstage-hygiene-debt",
+      "backstage-hygiene-cleanup",
+      "backstage-find-duplicates",
+      "backstage-refactor",
+      "backstage-test"
+    ]
+  },
+  "spec": {
+    "description": "Spec-driven development: interviews, principles, PRDs, change proposals with spec deltas, clarification, design, tasks, readiness analysis, test-first implementation, verification, and reviewed archive",
+    "skills": [
+      "backstage-spec",
+      "backstage-spec-interview",
+      "backstage-spec-brainstorm",
+      "backstage-spec-constitution",
+      "backstage-spec-glossary",
+      "backstage-spec-prd",
+      "backstage-spec-propose",
+      "backstage-spec-clarify",
+      "backstage-spec-design",
+      "backstage-spec-tasks",
+      "backstage-spec-analyze",
+      "backstage-spec-implement",
+      "backstage-spec-verify",
+      "backstage-spec-correct-course",
+      "backstage-spec-baseline",
+      "backstage-spec-archive",
+      "backstage-review",
+      "backstage-adr"
+    ]
+  },
+  "readme": {
+    "description": "README drafting from verified facts, audits, modernization, badges, visuals and tech-stack icons, monorepo indexes, community health files, profile READMEs, and managed-block sync",
+    "skills": [
+      "backstage-readme",
+      "backstage-readme-create",
+      "backstage-readme-audit",
+      "backstage-readme-modernize",
+      "backstage-readme-badges",
+      "backstage-readme-visuals",
+      "backstage-readme-sync",
+      "backstage-readme-monorepo",
+      "backstage-readme-community",
+      "backstage-readme-profile",
+      "backstage-document",
+      "backstage-document-review",
+      "backstage-diagram",
+      "backstage-brand-identity"
+    ]
+  }
+}

@@ -1,0 +1,964 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Backstage project settings v1",
+  "type": "object",
+  "required": [
+    "version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "codex",
+          "claude",
+          "antigravity",
+          "copilot",
+          "copilot-cli",
+          "cursor",
+          "windsurf",
+          "opencode",
+          "gemini",
+          "zed",
+          "cline",
+          "continue",
+          "kiro",
+          "kilocode",
+          "aider",
+          "kimi"
+        ]
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 180
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "disableProfiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 180
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 180
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "disableSkills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 180
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 180
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 180
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "codex": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "claude": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "antigravity": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "copilot": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "copilot-cli": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "windsurf": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "opencode": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "gemini": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "zed": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "cline": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "continue": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "kiro": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "kilocode": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "aider": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "kimi": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "preview": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*$"
+    },
+    "mandatoryGates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 180
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "gates": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "command"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9:_-]{1,80}$"
+          },
+          "command": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          },
+          "cwd": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]+(?:/[a-zA-Z0-9._-]+)*$"
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 600000
+          }
+        }
+      }
+    },
+    "benchmarks": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "command"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9:_-]{1,80}$"
+          },
+          "command": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          },
+          "runs": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 50
+          },
+          "warmups": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "hypothesis": {
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      }
+    },
+    "loadTests": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9:_-]{1,80}$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^http://(?:127\\.0\\.0\\.1|localhost)(?::[0-9]{1,5})?(?:/[^\\s]*)?$"
+          },
+          "requests": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "concurrency": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "rate": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        }
+      }
+    },
+    "regressionPercent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "snapshotRetention": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "localMcp": {
+      "type": "boolean"
+    },
+    "localMcpWrite": {
+      "type": "boolean"
+    },
+    "generatedSkills": {
+      "type": "boolean"
+    },
+    "subagents": {
+      "type": "boolean"
+    },
+    "agentHooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "enrich",
+            "nudge",
+            "consult-unlock",
+            "deny"
+          ]
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "codex",
+              "claude",
+              "antigravity",
+              "copilot",
+              "copilot-cli",
+              "cursor",
+              "windsurf",
+              "opencode",
+              "gemini",
+              "zed",
+              "cline",
+              "continue",
+              "kiro",
+              "kilocode",
+              "aider",
+              "kimi"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxFanOut": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "layers": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "paths"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "paths": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 32,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                }
+              },
+              "allow": {
+                "type": "array",
+                "maxItems": 32,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "deny": {
+                "type": "array",
+                "maxItems": 32,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              }
+            }
+          }
+        },
+        "denyCallersOutside": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "paths",
+              "allowedCallers"
+            ],
+            "properties": {
+              "paths": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 32,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                }
+              },
+              "allowedCallers": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 32,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          }
+        }
+      }
+    },
+    "externalProviders": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowLocal": {
+          "type": "boolean"
+        },
+        "graphEngine": {
+          "enum": [
+            "native",
+            "codebase-memory"
+          ]
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Compliance, privacy, and accessibility scope. Frameworks listed here are authoritative; scans suggest but never add frameworks.",
+      "properties": {
+        "frameworks": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,39}$"
+          }
+        },
+        "accessibility": {
+          "type": "string",
+          "enum": [
+            "wcag20",
+            "wcag21",
+            "wcag22"
+          ]
+        },
+        "gate": {
+          "type": "boolean"
+        },
+        "failOn": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "suppressions": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "reason",
+              "expires"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 400,
+                "pattern": "\\p{L}{2,}[^\\p{L}]+\\p{L}{2,}",
+                "description": "Why the finding is accepted, in at least two words; filler such as '........' is rejected."
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "expires": {
+                "type": "string",
+                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$",
+                "description": "Last day the suppression applies (YYYY-MM-DD, local project time, inclusive). Must be a real calendar date no more than one year ahead; scans enforce both and list the entry as invalid otherwise."
+              }
+            }
+          }
+        }
+      }
+    },
+    "hygiene": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Codebase hygiene scope: native dead-code, dependency, duplication, migration, and debt checks. Read-only; removals happen only through reviewed hygiene-cleanup plans.",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "dead-code",
+              "dependencies",
+              "duplicates",
+              "migrations",
+              "debt"
+            ]
+          }
+        },
+        "gate": {
+          "type": "boolean"
+        },
+        "failOn": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          }
+        },
+        "ignore": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          }
+        },
+        "ignoreDependencies": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 214
+          }
+        },
+        "duplicates": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "minTokens": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 1000
+            },
+            "minLines": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 500
+            },
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "migrations": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dialect": {
+              "type": "string",
+              "enum": [
+                "postgres",
+                "mysql",
+                "sqlite",
+                "sqlserver"
+              ]
+            },
+            "paths": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 180
+              }
+            }
+          }
+        },
+        "suppressions": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "reason",
+              "expires"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 400
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "expires": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "approvals": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional SSH-signed human approvals for design, architecture, and critical tasks. With signing ssh, workflows approve signs a canonical payload with ssh-keygen -Y sign into a committed file, and workflows complete and workflows verify-approvals verify it against the committed allowed-signers file.",
+      "properties": {
+        "signing": {
+          "type": "string",
+          "enum": [
+            "off",
+            "ssh"
+          ]
+        },
+        "allowedSigners": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^(?!/)(?!\\.backstage(?:/|$))(?!.*(?:^|/)\\.\\.?(?:/|$))[A-Za-z0-9._/-]+$"
+        },
+        "directory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^(?!/)(?!\\.backstage(?:/|$))(?!.*(?:^|/)\\.\\.?(?:/|$))[A-Za-z0-9._/-]+$"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[^\\r\\n\\u0000]+$"
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 254,
+          "pattern": "^[^\\s\"',*?!]+$"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Spec-driven development: which layout to read (Backstage specs/, OpenSpec openspec/, or Spec Kit .specify/ + specs/NNN-feature), checks, gate, and suppressions. Read-only except reviewed spec new, init, and archive.",
+      "properties": {
+        "layout": {
+          "type": "string",
+          "enum": [
+            "backstage",
+            "openspec",
+            "spec-kit"
+          ]
+        },
+        "root": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))[A-Za-z0-9._/-]+$"
+        },
+        "checks": {
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "structure",
+              "consistency"
+            ]
+          }
+        },
+        "gate": {
+          "type": "boolean"
+        },
+        "failOn": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "strict": {
+          "type": "boolean"
+        },
+        "vagueTerms": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          }
+        },
+        "suppressions": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "reason",
+              "expires"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string",
+                "pattern": "^spec/[a-z0-9][a-z0-9-]{1,63}$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 400
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "expires": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "readme": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "README quality: structure, accuracy against manifests, badges and icon rows, media, links, and prose checks; generation templates and managed-block sync. Read-only except reviewed readme new and readme sync.",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "structure",
+              "accuracy",
+              "badges",
+              "media",
+              "links",
+              "content"
+            ]
+          }
+        },
+        "gate": {
+          "type": "boolean"
+        },
+        "failOn": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "files": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))[A-Za-z0-9._/@ -]+$"
+          }
+        },
+        "workspaces": {
+          "type": "boolean"
+        },
+        "maxBadges": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "maxLines": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 20000
+        },
+        "requiredSections": {
+          "type": "array",
+          "maxItems": 30,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        },
+        "badgeStyle": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "flat-square",
+            "plastic",
+            "for-the-badge",
+            "social"
+          ]
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "minimal",
+            "standard",
+            "full"
+          ]
+        },
+        "stack": {
+          "type": "string",
+          "enum": [
+            "icons",
+            "badges",
+            "none"
+          ]
+        },
+        "suppressions": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule",
+              "reason",
+              "expires"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string",
+                "pattern": "^readme/[a-z0-9][a-z0-9-]{1,63}$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 400
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "expires": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

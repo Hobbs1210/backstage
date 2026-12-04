@@ -1,0 +1,729 @@
+[
+  {
+    "id": "backstage-setup",
+    "group": "core",
+    "title": "Initialize a repository",
+    "upstream": "ripgrep"
+  },
+  {
+    "id": "backstage-cli",
+    "group": "core",
+    "title": "Zero-schema CLI retrieval and intelligence",
+    "upstream": "ripgrep"
+  },
+  {
+    "id": "backstage-task",
+    "group": "core",
+    "title": "Route an engineering request",
+    "upstream": "addy"
+  },
+  {
+    "id": "backstage-plan",
+    "group": "core",
+    "title": "Plan implementation work",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-resume",
+    "group": "core",
+    "title": "Resume a paused task",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-doctor",
+    "group": "core",
+    "title": "Diagnose setup problems"
+  },
+  {
+    "id": "backstage-update",
+    "group": "core",
+    "title": "Update managed integrations",
+    "upstream": "skills"
+  },
+  {
+    "id": "backstage-feature",
+    "group": "engineering",
+    "title": "Implement a feature",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-fix",
+    "group": "engineering",
+    "title": "Correct a defect",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-debug",
+    "group": "engineering",
+    "title": "Investigate unexpected behavior",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-refactor",
+    "group": "engineering",
+    "title": "Restructure code while preserving behavior",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-architecture",
+    "group": "engineering",
+    "title": "Change a system boundary",
+    "upstream": "egm",
+    "mode": "architecture"
+  },
+  {
+    "id": "backstage-optimize",
+    "group": "engineering",
+    "title": "Improve measured performance",
+    "upstream": "hyperfine"
+  },
+  {
+    "id": "backstage-review",
+    "group": "engineering",
+    "title": "Review a change",
+    "upstream": "addy"
+  },
+  {
+    "id": "backstage-test",
+    "group": "engineering",
+    "title": "Find and run relevant tests",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-modernize",
+    "group": "engineering",
+    "title": "Modernize an existing system",
+    "upstream": "addy"
+  },
+  {
+    "id": "backstage-migrate",
+    "group": "engineering",
+    "title": "Plan and verify a migration",
+    "upstream": "egm"
+  },
+  {
+    "id": "backstage-performance",
+    "group": "performance",
+    "title": "Route a performance investigation",
+    "upstream": "hyperfine"
+  },
+  {
+    "id": "backstage-benchmark",
+    "group": "performance",
+    "title": "Measure command runtime",
+    "upstream": "hyperfine"
+  },
+  {
+    "id": "backstage-load-test",
+    "group": "performance",
+    "title": "Measure an isolated HTTP service",
+    "upstream": "oha"
+  },
+  {
+    "id": "backstage-web-quality",
+    "group": "performance",
+    "title": "Assess browser performance",
+    "upstream": "web-quality"
+  },
+  {
+    "id": "backstage-dotnet-performance",
+    "group": "performance",
+    "title": "Profile .NET workloads",
+    "upstream": "dotnet-performance"
+  },
+  {
+    "id": "backstage-bun-benchmark",
+    "group": "performance",
+    "title": "Measure Bun workloads",
+    "upstream": "bun-benchmark"
+  },
+  {
+    "id": "backstage-sql-performance",
+    "group": "performance",
+    "title": "Diagnose SQL Server performance",
+    "upstream": "mssql-performance"
+  },
+  {
+    "id": "backstage-performance-regression",
+    "group": "performance",
+    "title": "Evaluate a performance regression",
+    "upstream": "hyperfine"
+  },
+  {
+    "id": "backstage-inspect",
+    "group": "search",
+    "title": "Inspect an unfamiliar repository",
+    "upstream": "ripgrep"
+  },
+  {
+    "id": "backstage-find-tests",
+    "group": "search",
+    "title": "Find tests for a symbol",
+    "upstream": "ripgrep"
+  },
+  {
+    "id": "backstage-index",
+    "group": "search",
+    "title": "Refresh local source discovery",
+    "upstream": "cocoindex"
+  },
+  {
+    "id": "backstage-search",
+    "group": "search",
+    "title": "Find a reusable implementation",
+    "upstream": "cocoindex"
+  },
+  {
+    "id": "backstage-context",
+    "group": "search",
+    "title": "Assemble a narrow evidence set",
+    "upstream": "ripgrep"
+  },
+  {
+    "id": "backstage-explore",
+    "group": "search",
+    "title": "Explore an application boundary",
+    "upstream": "codebase-memory"
+  },
+  {
+    "id": "backstage-impact",
+    "group": "search",
+    "title": "Assess change impact",
+    "upstream": "codebase-memory"
+  },
+  {
+    "id": "backstage-trace",
+    "group": "search",
+    "title": "Trace execution",
+    "upstream": "codebase-memory"
+  },
+  {
+    "id": "backstage-map",
+    "group": "search",
+    "title": "Map system architecture",
+    "upstream": "codebase-memory"
+  },
+  {
+    "id": "backstage-find-duplicates",
+    "group": "search",
+    "title": "Investigate duplicate behavior",
+    "upstream": "ast-grep"
+  },
+  {
+    "id": "backstage-profile",
+    "group": "search",
+    "title": "Choose project guidance",
+    "upstream": "addy"
+  },
+  {
+    "id": "backstage-database",
+    "group": "search",
+    "title": "Inspect a data change",
+    "upstream": "mssql-performance"
+  },
+  {
+    "id": "backstage-design",
+    "group": "design",
+    "title": "Propose a material interface change",
+    "upstream": "hallmark"
+  },
+  {
+    "id": "backstage-brand-identity",
+    "group": "design",
+    "title": "Create or review a brand identity",
+    "upstream": "brand-identity"
+  },
+  {
+    "id": "backstage-ui-audit",
+    "group": "design",
+    "title": "Audit an existing interface",
+    "upstream": "impeccable"
+  },
+  {
+    "id": "backstage-component",
+    "group": "design",
+    "title": "Design a shared component",
+    "upstream": "astryx"
+  },
+  {
+    "id": "backstage-frontend",
+    "group": "design",
+    "title": "Implement an approved screen",
+    "upstream": "vercel"
+  },
+  {
+    "id": "backstage-accessibility",
+    "group": "accessibility",
+    "title": "Route an accessibility review",
+    "upstream": "accessibility-agents"
+  },
+  {
+    "id": "backstage-accessibility-keyboard",
+    "group": "accessibility",
+    "title": "Verify keyboard and focus behavior",
+    "upstream": "accessibility-agents"
+  },
+  {
+    "id": "backstage-accessibility-semantics",
+    "group": "accessibility",
+    "title": "Fix names, roles, and ARIA",
+    "upstream": "accessibility-agents"
+  },
+  {
+    "id": "backstage-accessibility-forms",
+    "group": "accessibility",
+    "title": "Make forms and authentication accessible",
+    "upstream": "accessibility-agents"
+  },
+  {
+    "id": "backstage-accessibility-visual",
+    "group": "accessibility",
+    "title": "Check contrast, reflow, and motion",
+    "upstream": "accessibility-agents"
+  },
+  {
+    "id": "backstage-accessibility-content",
+    "group": "accessibility",
+    "title": "Review text alternatives, links, and media",
+    "upstream": "accessibility-agents"
+  },
+  {
+    "id": "backstage-accessibility-documents",
+    "group": "accessibility",
+    "title": "Audit document accessibility",
+    "upstream": "accessibility-agents"
+  },
+  {
+    "id": "backstage-accessibility-mobile",
+    "group": "accessibility",
+    "title": "Audit native mobile accessibility",
+    "upstream": "accessibility-agents"
+  },
+  {
+    "id": "backstage-accessibility-testing",
+    "group": "accessibility",
+    "title": "Add accessibility regression tests",
+    "upstream": "accessibility-agents"
+  },
+  {
+    "id": "backstage-accessibility-conformance",
+    "group": "accessibility",
+    "title": "Prepare an accessibility conformance report",
+    "upstream": "accessibility-agents",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-document",
+    "group": "docs",
+    "title": "Document a verified behavior"
+  },
+  {
+    "id": "backstage-document-feature",
+    "group": "docs",
+    "title": "Explain a feature"
+  },
+  {
+    "id": "backstage-document-api",
+    "group": "docs",
+    "title": "Describe an API contract",
+    "upstream": "addy"
+  },
+  {
+    "id": "backstage-document-architecture",
+    "group": "docs",
+    "title": "Explain system architecture",
+    "upstream": "egm"
+  },
+  {
+    "id": "backstage-document-user",
+    "group": "docs",
+    "title": "Write a user tutorial"
+  },
+  {
+    "id": "backstage-document-runbook",
+    "group": "docs",
+    "title": "Write an operational runbook"
+  },
+  {
+    "id": "backstage-document-review",
+    "group": "docs",
+    "title": "Review technical writing"
+  },
+  {
+    "id": "backstage-document-sync",
+    "group": "docs",
+    "title": "Check documentation drift",
+    "upstream": "addy"
+  },
+  {
+    "id": "backstage-document-audit",
+    "group": "docs",
+    "title": "Audit a documentation set"
+  },
+  {
+    "id": "backstage-document-export",
+    "group": "docs",
+    "title": "Export canonical Markdown",
+    "upstream": "pandoc"
+  },
+  {
+    "id": "backstage-diagram",
+    "group": "docs",
+    "title": "Render a technical diagram",
+    "upstream": "mermaid"
+  },
+  {
+    "id": "backstage-adr",
+    "group": "docs",
+    "title": "Record an architecture decision",
+    "upstream": "egm"
+  },
+  {
+    "id": "backstage-readme",
+    "group": "readme",
+    "title": "Route README work"
+  },
+  {
+    "id": "backstage-readme-create",
+    "group": "readme",
+    "title": "Draft a README from verified facts"
+  },
+  {
+    "id": "backstage-readme-audit",
+    "group": "readme",
+    "title": "Audit a README"
+  },
+  {
+    "id": "backstage-readme-modernize",
+    "group": "readme",
+    "title": "Modernize a stale README"
+  },
+  {
+    "id": "backstage-readme-badges",
+    "group": "readme",
+    "title": "Build and maintain README badges"
+  },
+  {
+    "id": "backstage-readme-visuals",
+    "group": "readme",
+    "title": "Add README visuals"
+  },
+  {
+    "id": "backstage-readme-sync",
+    "group": "readme",
+    "title": "Keep a README in sync"
+  },
+  {
+    "id": "backstage-readme-monorepo",
+    "group": "readme",
+    "title": "Structure monorepo READMEs"
+  },
+  {
+    "id": "backstage-readme-community",
+    "group": "readme",
+    "title": "Add community health files"
+  },
+  {
+    "id": "backstage-readme-profile",
+    "group": "readme",
+    "title": "Write a profile README"
+  },
+  {
+    "id": "backstage-security",
+    "group": "ops",
+    "title": "Review defensive controls",
+    "upstream": "security-audit",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-observability",
+    "group": "ops",
+    "title": "Improve operational diagnostics",
+    "upstream": "addy"
+  },
+  {
+    "id": "backstage-devops",
+    "group": "ops",
+    "title": "Inspect delivery infrastructure",
+    "upstream": "addy"
+  },
+  {
+    "id": "backstage-release",
+    "group": "ops",
+    "title": "Prepare a release",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-privacy",
+    "group": "privacy",
+    "title": "Review personal-data handling",
+    "upstream": "privacy-compliance",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-privacy-map",
+    "group": "privacy",
+    "title": "Map personal data and processors",
+    "upstream": "privacy-compliance",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-privacy-impact",
+    "group": "privacy",
+    "title": "Assess privacy impact",
+    "upstream": "jpeetz-skills",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-privacy-rights",
+    "group": "privacy",
+    "title": "Verify data subject rights",
+    "upstream": "jpeetz-skills",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-privacy-retention",
+    "group": "privacy",
+    "title": "Enforce retention and deletion",
+    "upstream": "privacy-compliance",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-privacy-consent",
+    "group": "privacy",
+    "title": "Audit consent and tracking",
+    "upstream": "site-risk-check",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-privacy-notice",
+    "group": "privacy",
+    "title": "Reconcile privacy notices with code",
+    "upstream": "compliance-auditor",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-compliance",
+    "group": "compliance",
+    "title": "Route a compliance review",
+    "upstream": "privacy-compliance",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-compliance-audit",
+    "group": "compliance",
+    "title": "Map evidence to control frameworks",
+    "upstream": "jpeetz-skills",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-compliance-health",
+    "group": "compliance",
+    "title": "Protect health information",
+    "upstream": "jpeetz-skills",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-compliance-payments",
+    "group": "compliance",
+    "title": "Reduce payment card scope",
+    "upstream": "jpeetz-skills",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-compliance-children",
+    "group": "compliance",
+    "title": "Protect children's data",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-compliance-licenses",
+    "group": "compliance",
+    "title": "Audit open-source licenses",
+    "upstream": "jpeetz-skills",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-compliance-ai",
+    "group": "compliance",
+    "title": "Govern an AI feature",
+    "upstream": "jpeetz-skills",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-compliance-breach",
+    "group": "compliance",
+    "title": "Prepare breach response",
+    "upstream": "privacy-compliance",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-hygiene",
+    "group": "hygiene",
+    "title": "Route a codebase hygiene review",
+    "upstream": "fallow"
+  },
+  {
+    "id": "backstage-hygiene-dead-code",
+    "group": "hygiene",
+    "title": "Find unused files, exports, and members",
+    "upstream": "knip"
+  },
+  {
+    "id": "backstage-hygiene-dependencies",
+    "group": "hygiene",
+    "title": "Audit unused, unlisted, and misplaced dependencies",
+    "upstream": "rusticstack-skills"
+  },
+  {
+    "id": "backstage-hygiene-duplication",
+    "group": "hygiene",
+    "title": "Measure and consolidate duplicated code",
+    "upstream": "jscpd"
+  },
+  {
+    "id": "backstage-hygiene-schema",
+    "group": "hygiene",
+    "title": "Lint migrations and schema changes",
+    "upstream": "atlas"
+  },
+  {
+    "id": "backstage-hygiene-dotnet",
+    "group": "hygiene",
+    "title": "Find unused .NET code and packages",
+    "upstream": "dotnet-unused"
+  },
+  {
+    "id": "backstage-hygiene-python",
+    "group": "hygiene",
+    "title": "Find dead Python code and dependency drift",
+    "upstream": "vulture"
+  },
+  {
+    "id": "backstage-hygiene-go",
+    "group": "hygiene",
+    "title": "Find dead Go code",
+    "upstream": "staticcheck"
+  },
+  {
+    "id": "backstage-hygiene-rust",
+    "group": "hygiene",
+    "title": "Find dead Rust code and dependency drift",
+    "upstream": "cargo-machete"
+  },
+  {
+    "id": "backstage-hygiene-jvm",
+    "group": "hygiene",
+    "title": "Find dead Java and Kotlin code"
+  },
+  {
+    "id": "backstage-hygiene-debt",
+    "group": "hygiene",
+    "title": "Triage leftover debt and test hygiene",
+    "upstream": "dead-code-cleanup"
+  },
+  {
+    "id": "backstage-hygiene-cleanup",
+    "group": "hygiene",
+    "title": "Remove verified dead code in reviewed batches",
+    "upstream": "codebase-hygiene-skills",
+    "mode": "critical"
+  },
+  {
+    "id": "backstage-spec",
+    "group": "spec",
+    "title": "Route spec-driven work",
+    "upstream": "openspec"
+  },
+  {
+    "id": "backstage-spec-interview",
+    "group": "spec",
+    "title": "Interview the owner to a shared understanding",
+    "upstream": "interview-me"
+  },
+  {
+    "id": "backstage-spec-brainstorm",
+    "group": "spec",
+    "title": "Compare approaches before committing to a design",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-spec-constitution",
+    "group": "spec",
+    "title": "Establish project principles and gates",
+    "upstream": "spec-kit"
+  },
+  {
+    "id": "backstage-spec-glossary",
+    "group": "spec",
+    "title": "Maintain the project's ubiquitous language",
+    "upstream": "mattpocock-skills"
+  },
+  {
+    "id": "backstage-spec-prd",
+    "group": "spec",
+    "title": "Write a product brief and requirements",
+    "upstream": "bmad-method"
+  },
+  {
+    "id": "backstage-spec-propose",
+    "group": "spec",
+    "title": "Propose a change with spec deltas",
+    "upstream": "openspec"
+  },
+  {
+    "id": "backstage-spec-clarify",
+    "group": "spec",
+    "title": "Resolve ambiguity and clarification markers",
+    "upstream": "spec-kit"
+  },
+  {
+    "id": "backstage-spec-design",
+    "group": "spec",
+    "title": "Write the technical design for a spec change",
+    "upstream": "spec-kit"
+  },
+  {
+    "id": "backstage-spec-tasks",
+    "group": "spec",
+    "title": "Break a spec into ordered, verifiable tasks",
+    "upstream": "mattpocock-skills"
+  },
+  {
+    "id": "backstage-spec-analyze",
+    "group": "spec",
+    "title": "Check cross-artifact consistency and readiness",
+    "upstream": "spec-kit"
+  },
+  {
+    "id": "backstage-spec-implement",
+    "group": "spec",
+    "title": "Implement spec tasks test-first",
+    "upstream": "superpowers"
+  },
+  {
+    "id": "backstage-spec-verify",
+    "group": "spec",
+    "title": "Verify an implementation against its spec",
+    "upstream": "openspec"
+  },
+  {
+    "id": "backstage-spec-correct-course",
+    "group": "spec",
+    "title": "Re-plan after a mid-flight scope change",
+    "upstream": "bmad-method"
+  },
+  {
+    "id": "backstage-spec-baseline",
+    "group": "spec",
+    "title": "Capture existing behavior as baseline specs",
+    "upstream": "openspec"
+  },
+  {
+    "id": "backstage-spec-archive",
+    "group": "spec",
+    "title": "Merge accepted deltas into the specs of record",
+    "upstream": "openspec",
+    "mode": "architecture"
+  }
+]
