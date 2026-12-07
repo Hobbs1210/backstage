@@ -1,0 +1,917 @@
+{
+  "schema": "backstage.baseline/v1",
+  "generatedAt": "2026-12-07T16:23:56.146Z",
+  "repository": {
+    "commit": "03f2351f3a7048494499dbea1050fc76b0277724",
+    "branch": "backstage-2",
+    "workingTree": "52 changed paths"
+  },
+  "toolchain": {
+    "bun": "1.4.4",
+    "enginesFloor": ">=1.3.14",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "typescript": "5.9.3",
+    "biome": "2.3.13",
+    "platform": "darwin/arm64"
+  },
+  "inventory": {
+    "counts": {
+      "skills": 123,
+      "workflows": 123,
+      "presets": 14,
+      "profiles": 51,
+      "sources": 68,
+      "clients": 16,
+      "clientAdapters": 16,
+      "documentedClientAdapters": 8,
+      "mcpReadTools": 19,
+      "mcpWriteTools": 4,
+      "mcpToolsListBytes": 8175,
+      "cliTopCommands": 67,
+      "engines": 27,
+      "hookModes": 7,
+      "hookEvents": 4,
+      "daemonEndpoints": 15,
+      "storeSchemaVersion": 4,
+      "testFiles": 29
+    },
+    "clients": {
+      "all": [
+        "codex",
+        "claude",
+        "antigravity",
+        "copilot",
+        "copilot-cli",
+        "cursor",
+        "windsurf",
+        "opencode",
+        "gemini",
+        "zed",
+        "cline",
+        "continue",
+        "kiro",
+        "kilocode",
+        "aider",
+        "kimi"
+      ],
+      "primary": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "adapters": [
+        "codex",
+        "claude",
+        "antigravity",
+        "copilot",
+        "copilot-cli",
+        "cursor",
+        "windsurf",
+        "opencode",
+        "gemini",
+        "zed",
+        "cline",
+        "continue",
+        "kiro",
+        "kilocode",
+        "aider",
+        "kimi"
+      ]
+    },
+    "hookModes": [
+      "off",
+      "enrich",
+      "nudge",
+      "consult-unlock",
+      "workflow-required",
+      "strict",
+      "deny"
+    ],
+    "daemonEndpoints": [
+      "/",
+      "/mcp",
+      "/v1/events",
+      "/v1/health",
+      "/v1/graph",
+      "/v1/search",
+      "/v1/context",
+      "/v1/trace",
+      "/v1/impact",
+      "/v1/flow",
+      "/v1/taint",
+      "/v1/concurrency",
+      "/v1/contracts",
+      "/v1/review",
+      "/v1/simulate"
+    ],
+    "testFiles": [
+      "spec-review.test.ts",
+      "agents.test.ts",
+      "backstage.test.ts",
+      "hygiene.test.ts",
+      "security-assessment.test.ts",
+      "intelligence-review.test.ts",
+      "studio.test.ts",
+      "simulation.test.ts",
+      "intelligence.test.ts",
+      "core-review.test.ts",
+      "parity-fences.test.ts",
+      "orchestration.test.ts",
+      "approval-signing.test.ts",
+      "research.test.ts",
+      "readme.test.ts",
+      "discovery.test.ts",
+      "extraction-parity.test.ts",
+      "compliance-review.test.ts",
+      "registry-v2.test.ts",
+      "advanced-capabilities.test.ts",
+      "recovery.test.ts",
+      "hygiene-review.test.ts",
+      "gateway.test.ts",
+      "backstage2-review.test.ts",
+      "hygiene-languages.test.ts",
+      "compliance.test.ts",
+      "hybrid-bounded.test.ts",
+      "workflows-review.test.ts",
+      "spec.test.ts"
+    ],
+    "engineRegistry": {
+      "valid": true,
+      "count": 27,
+      "errors": []
+    },
+    "sources": [
+      {
+        "id": "egm",
+        "kind": "Upstream plugin/workflow",
+        "revision": "41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "superpowers",
+        "kind": "Plugin/skills",
+        "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "license": "MIT"
+      },
+      {
+        "id": "addy",
+        "kind": "Skill collection",
+        "revision": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+        "license": "MIT"
+      },
+      {
+        "id": "dotnet",
+        "kind": "Plugin/skills",
+        "revision": "7d18ed3d98a274e9e414fed877cbd8e1d18699ef",
+        "license": "MIT"
+      },
+      {
+        "id": "vercel",
+        "kind": "Skills",
+        "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+        "license": null
+      },
+      {
+        "id": "astryx",
+        "kind": "Plugin/design skill",
+        "revision": "3b877dbb2b27edc833f55b76d69f14596bfbf712",
+        "license": "MIT"
+      },
+      {
+        "id": "hairline",
+        "kind": "Skill/tool",
+        "revision": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+        "license": "MIT"
+      },
+      {
+        "id": "unslop",
+        "kind": "Skill",
+        "revision": "620163eedb3529d9cd23a3994ed8d287d06f760d",
+        "license": "CC-BY-4.0"
+      },
+      {
+        "id": "impeccable",
+        "kind": "Skill/collection",
+        "revision": "1b869a1e565a7e7961b5b1f7698a85e11700f84e",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "hallmark",
+        "kind": "Skill",
+        "revision": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+        "license": "MIT"
+      },
+      {
+        "id": "brand-identity",
+        "kind": "Skill bundle",
+        "revision": "f58b2a497c8486ef841402ac71169d5972631ff2",
+        "license": "MIT"
+      },
+      {
+        "id": "dimensional-drawing",
+        "kind": "Skill",
+        "revision": "5c457437c8c83524308aad3b7443e81adcc13153",
+        "license": "MIT"
+      },
+      {
+        "id": "agent-browser",
+        "kind": "CLI + skill",
+        "revision": "6b86f23e8e453a7a4cc1a773824f32f628812881",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "playwright-cli",
+        "kind": "CLI + skill",
+        "revision": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "security-audit",
+        "kind": "Security workflow",
+        "revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+        "license": "MIT"
+      },
+      {
+        "id": "grounded-docs",
+        "kind": "MCP",
+        "revision": "1c4eb115de9b5723dbc6a167a294f645f610bfd6",
+        "license": "MIT"
+      },
+      {
+        "id": "ms-learn",
+        "kind": "MCP",
+        "revision": "f0a9478a954c9b3a7c6525a5183466902ca60731",
+        "license": "CC-BY-4.0"
+      },
+      {
+        "id": "mermaid",
+        "kind": "CLI",
+        "revision": "1423a0d7967d275a9d360ba0617f569550827c8b",
+        "license": "MIT"
+      },
+      {
+        "id": "cspell",
+        "kind": "CLI",
+        "revision": "8fa4358f0a9140bd340f627e342c0e4a7428d49d",
+        "license": "MIT"
+      },
+      {
+        "id": "markdownlint",
+        "kind": "CLI",
+        "revision": "d4df4cec471ce155946474590d7b95920f623ccb",
+        "license": "MIT"
+      },
+      {
+        "id": "lychee",
+        "kind": "CLI",
+        "revision": "f10ac2774dac100dfdbf014647487520a8ffe08d",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "pandoc",
+        "kind": "CLI",
+        "revision": "4347b787954ab6371458f6801af663f2ea54ea26",
+        "license": "GPL-2.0"
+      },
+      {
+        "id": "cocoindex",
+        "kind": "CLI + `ccc` skill + optional MCP",
+        "revision": "e1c6636a046cb7cd1ff697ea72eb336043a4a4a6",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "codebase-memory",
+        "kind": "CLI/MCP",
+        "revision": "3b2f1f15d2d75965f73461ea2f17121f75b62122",
+        "license": "MIT"
+      },
+      {
+        "id": "ast-grep",
+        "kind": "CLI",
+        "revision": "6af5cdc473fa838039a23a4b43819eaa9a610074",
+        "license": "MIT"
+      },
+      {
+        "id": "ripgrep",
+        "kind": "CLI",
+        "revision": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+        "license": "Unlicense"
+      },
+      {
+        "id": "oha",
+        "kind": "HTTP load-testing CLI",
+        "revision": "cfb610ac2c5070633a7442c614d18b0bba789917",
+        "license": "MIT"
+      },
+      {
+        "id": "hyperfine",
+        "kind": "CLI benchmark runner",
+        "revision": "c5161524980522320c7d3425e714cc0965a869a5",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "web-quality",
+        "kind": "Skill collection",
+        "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+        "license": "MIT"
+      },
+      {
+        "id": "dotnet-performance",
+        "kind": "Modular .NET skill",
+        "revision": "cef013dc2cadc48f29457172c6f5a5daf6cd0791",
+        "license": "MIT"
+      },
+      {
+        "id": "bun-benchmark",
+        "kind": "Targeted Bun skill",
+        "revision": "f3601051c277d3d08be8619b2a80529e29ea1789",
+        "license": "MIT"
+      },
+      {
+        "id": "mssql-performance",
+        "kind": "SQL Server skill collection",
+        "revision": "850dbb86fec77ae2610c36ff31b16657e4c60d37",
+        "license": "MIT"
+      },
+      {
+        "id": "skills",
+        "kind": "Installation infrastructure",
+        "revision": "48b26c69ffee94fe2208b77230204f5200d76a80",
+        "license": "MIT"
+      },
+      {
+        "id": "accessibility-agents",
+        "kind": "Upstream plugin/skills",
+        "revision": "44594ff1f61b8c8ff3fd1a26dd6744655a9204dd",
+        "license": "MIT"
+      },
+      {
+        "id": "privacy-compliance",
+        "kind": "Skills",
+        "revision": "16fac7878fed0446b99da7cd52878309ed7f39e4",
+        "license": "MIT"
+      },
+      {
+        "id": "jpeetz-skills",
+        "kind": "Skills",
+        "revision": "de425b41b0fd234b0909a565a1d4c3023223aedc",
+        "license": "MIT"
+      },
+      {
+        "id": "site-risk-check",
+        "kind": "Skill",
+        "revision": "7ac0ce9d4d520bf0387d3da3646a1a4c0a792ee0",
+        "license": "MIT"
+      },
+      {
+        "id": "compliance-auditor",
+        "kind": "Skill",
+        "revision": "1ae483b2aa6a53111078eccfe8c9b1a786d70099",
+        "license": "NOASSERTION"
+      },
+      {
+        "id": "knip",
+        "kind": "CLI",
+        "revision": "2e9ee8c63c3d3b66801bdff9ee65e3fcc805d8f9",
+        "license": "ISC"
+      },
+      {
+        "id": "fallow",
+        "kind": "CLI + skill",
+        "revision": "c9913631b013684f7cded00de1db069d3effb1a7",
+        "license": "MIT"
+      },
+      {
+        "id": "jscpd",
+        "kind": "CLI + skills",
+        "revision": "45390947bd3c77ed2c0a9a5863852197505a6821",
+        "license": "MIT"
+      },
+      {
+        "id": "atlas",
+        "kind": "CLI + plugin/skills",
+        "revision": "ebac23a152204aef7b769e7239a27e4fb53e9026",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "dotnet-unused",
+        "kind": ".NET tool",
+        "revision": "607530859237e2b98b5fd525889b59fe49717a1e",
+        "license": "MIT"
+      },
+      {
+        "id": "dead-code-cleanup",
+        "kind": "Skill",
+        "revision": "96adafb91de313b6b7324baf8203cf5f3c6b6ed0",
+        "license": "MIT"
+      },
+      {
+        "id": "codebase-hygiene-skills",
+        "kind": "Plugin/skills",
+        "revision": "389c74d61a3e8119a3b5bd22fd85d0dc1e86588b",
+        "license": "MIT"
+      },
+      {
+        "id": "rusticstack-skills",
+        "kind": "Plugin/skills",
+        "revision": "a67c23eb342bdbc5f93788d06a612cf78eb5f372",
+        "license": "MIT"
+      },
+      {
+        "id": "vulture",
+        "kind": "CLI",
+        "revision": "5a68d467e78b35c57258e09a06db9573f6440938",
+        "license": "MIT"
+      },
+      {
+        "id": "deptry",
+        "kind": "CLI",
+        "revision": "258e669be6b6ae05825ef63cb31f6df4b1bd14df",
+        "license": "MIT"
+      },
+      {
+        "id": "staticcheck",
+        "kind": "CLI",
+        "revision": "8371db75e9daf10073dc2ba684c2a24a1d6ead95",
+        "license": "MIT"
+      },
+      {
+        "id": "cargo-machete",
+        "kind": "CLI",
+        "revision": "0d7b0dba9fa90eff25b0af9b787bd31f1062e10a",
+        "license": "MIT"
+      },
+      {
+        "id": "openspec",
+        "kind": "CLI + skills",
+        "revision": "7413e4142d8e1639f03dd718f654b771cc2b874d",
+        "license": "MIT"
+      },
+      {
+        "id": "spec-kit",
+        "kind": "CLI + command templates",
+        "revision": "2a559c5e4517902884f021ca1b0d2cbfd6226c09",
+        "license": "MIT"
+      },
+      {
+        "id": "bmad-method",
+        "kind": "Skill modules",
+        "revision": "c978bf8542c3f13f734dc70356266d40514c3a94",
+        "license": "MIT"
+      },
+      {
+        "id": "mattpocock-skills",
+        "kind": "Plugin/skills",
+        "revision": "e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1",
+        "license": "MIT"
+      },
+      {
+        "id": "interview-me",
+        "kind": "Plugin/skill",
+        "revision": "ad9e1a886396095989d05381519bc479df01db87",
+        "license": "MIT"
+      },
+      {
+        "id": "agent-reach",
+        "kind": "CLI + skill",
+        "revision": "8d9ecc1f5521fe7d223cde782aaa4005695e2671",
+        "license": "MIT"
+      },
+      {
+        "id": "mirofish",
+        "kind": "Simulation service (reference)",
+        "revision": "7657031ac01184afe2cb220f5ee3545573b5e843",
+        "license": "AGPL-3.0"
+      },
+      {
+        "id": "mirofish-local",
+        "kind": "Simulation service (reference)",
+        "revision": "a4c47d3e3b3427b59fffe18781f84be45f346819",
+        "license": "AGPL-3.0"
+      },
+      {
+        "id": "go-mirofish",
+        "kind": "Simulation service (reference)",
+        "revision": "320922acb0b104753695daa0eb0c12d985b45b90",
+        "license": "AGPL-3.0"
+      },
+      {
+        "id": "emil-skills",
+        "kind": "Skills",
+        "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+        "license": "MIT"
+      },
+      {
+        "id": "strix",
+        "kind": "CLI + skills",
+        "revision": "a5156209d2534d7e330177f55a56d8864ff251ab",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "godot",
+        "kind": "Game engine",
+        "revision": "83b4640d39f92f31af215bef3cf850d5cbf4a364",
+        "license": "MIT"
+      },
+      {
+        "id": "jolt-physics",
+        "kind": "Physics library",
+        "revision": "879106b09be5a88bc68a6316ee5acabd5d28934b",
+        "license": "MIT"
+      },
+      {
+        "id": "terrain3d",
+        "kind": "Godot GDExtension",
+        "revision": "69699ff0e3b629230dd1a0d7e6e7dda84cca2d26",
+        "license": "MIT"
+      },
+      {
+        "id": "godot-voxel",
+        "kind": "Godot module/GDExtension",
+        "revision": "44ef4bf1e9914fed7c02b5577c494ff11342d2d2",
+        "license": "MIT"
+      },
+      {
+        "id": "effekseer",
+        "kind": "VFX tool and runtime",
+        "revision": "b5700082b49bc5f919610880dafddc90211a9a4e",
+        "license": "MIT"
+      },
+      {
+        "id": "effekseer-godot4",
+        "kind": "Godot plugin",
+        "revision": "8706d2917c2487efac3a4943c16a10dfcfc5b127",
+        "license": "MIT"
+      },
+      {
+        "id": "lemo-opuscar",
+        "kind": "Claude plugin/skill",
+        "revision": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+        "license": "NOASSERTION"
+      }
+    ]
+  },
+  "reconciliation": {
+    "inconsistent": [],
+    "checked": 34,
+    "note": "README documents 8 primary client adapters with tables; ALL_CLIENTS accepts 16 client ids. Counts in docs must match the code-derived values above."
+  },
+  "capabilities": [
+    {
+      "capability": "Transactions, journal, rollback, recover",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/core/transaction.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/recovery.test.ts",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "capability": "Digest-bound human approvals (design/architecture/critical)",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/workflows/tasks.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/approval-signing.test.ts",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "capability": "SQLite/FTS5 index, hybrid search, impact",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/storage/db.ts",
+          "exists": true
+        },
+        {
+          "path": "src/intelligence/graph.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/intelligence.test.ts",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "capability": "Local MCP server (read-only default)",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/agents/mcp.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/parity-fences.test.ts",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "capability": "Agent lifecycle hooks",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/workflows/agent-hooks.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/agents.test.ts",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "capability": "Intent router and risk classifier",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/orchestration/router.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/orchestration.test.ts",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "capability": "Shared lifecycle DAG, checkpoints, resume",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/orchestration/lifecycle.ts",
+          "exists": true
+        },
+        {
+          "path": "src/orchestration/run.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/orchestration.test.ts",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "capability": "27-engine declarative registry",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "registry/engines.json",
+          "exists": true
+        },
+        {
+          "path": "src/orchestration/engines.ts",
+          "exists": true
+        }
+      ],
+      "note": "2 pilot engines executed end to end in tests; 25 are recipes (routed and composed)"
+    },
+    {
+      "capability": "Elephant-Goldfish review resolution protocol",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/orchestration/review.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/orchestration.test.ts",
+          "exists": true
+        }
+      ],
+      "note": "fresh-context isolation is recorded from client evidence; no real-client fresh review observed in this increment"
+    },
+    {
+      "capability": "Elephant-Goldfish upstream plugin",
+      "status": "implemented-unverified",
+      "evidence": [
+        {
+          "path": "registry/sources.json",
+          "exists": true
+        }
+      ],
+      "note": "pinned; Codex plugin plan observed earlier; pin is 14 commits behind upstream HEAD"
+    },
+    {
+      "capability": "Agent Reach research provider",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/orchestration/research.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/research.test.ts",
+          "exists": true
+        }
+      ],
+      "note": "fixture provider tested; the agent-reach CLI was not installed or run"
+    },
+    {
+      "capability": "MiroFish simulation provider",
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "src/orchestration/simulation.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/simulation.test.ts",
+          "exists": true
+        }
+      ],
+      "note": "interface, policy and fixture provider tested; no MiroFish provider installed, started or verified"
+    },
+    {
+      "capability": "Universal tool gateway",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/orchestration/gateway.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/gateway.test.ts",
+          "exists": true
+        }
+      ],
+      "note": "built-in tools and read-only CLI probes; external MCP server proxying not implemented"
+    },
+    {
+      "capability": "Code Mode (pipeline broker)",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/orchestration/codemode.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/gateway.test.ts",
+          "exists": true
+        }
+      ],
+      "note": "declarative pipelines only; model-written code fails closed (no verified isolation)"
+    },
+    {
+      "capability": "Strix authorized assessment",
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "src/security/assessment.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/security-assessment.test.ts",
+          "exists": true
+        }
+      ],
+      "note": "authorization, planning and SARIF import tested; Strix never executed"
+    },
+    {
+      "capability": "Motion skills (emil-design-eng, improve-animations, review-animations)",
+      "status": "implemented-unverified",
+      "evidence": [
+        {
+          "path": "registry/sources.json",
+          "exists": true
+        }
+      ],
+      "note": "pinned and routed; not staged or run in a client"
+    },
+    {
+      "capability": "Godot game providers",
+      "status": "implemented-unverified",
+      "evidence": [
+        {
+          "path": "registry/sources.json",
+          "exists": true
+        },
+        {
+          "path": "skills/backstage-game/SKILL.md",
+          "exists": true
+        }
+      ],
+      "note": "pinned references and routing; no Godot project built or exported"
+    },
+    {
+      "capability": "Lemo Opuscar creative media",
+      "status": "implemented-unverified",
+      "evidence": [
+        {
+          "path": "registry/sources.json",
+          "exists": true
+        },
+        {
+          "path": "skills/backstage-creative-media/SKILL.md",
+          "exists": true
+        }
+      ],
+      "note": "pinned reference; not installed or rendered"
+    },
+    {
+      "capability": "Client capability matrix and doctor",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/agents/capabilities.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/agents.test.ts",
+          "exists": true
+        }
+      ],
+      "note": "MCP handshake is real; authenticated client sessions not exercised"
+    },
+    {
+      "capability": "Consultation receipts and policy modes",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/orchestration/receipts.ts",
+          "exists": true
+        },
+        {
+          "path": "src/workflows/agent-hooks.ts",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "capability": "Skill readiness tracking",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "src/orchestration/skills.ts",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "capability": "Unified Studio (read-only pilot)",
+      "status": "partial",
+      "evidence": [
+        {
+          "path": "src/studio/server.ts",
+          "exists": true
+        },
+        {
+          "path": "tests/studio.test.ts",
+          "exists": true
+        }
+      ],
+      "note": "P1 pilot: read-only modules; P2 portfolio modules absent"
+    },
+    {
+      "capability": "Routing benchmark",
+      "status": "implemented-tested",
+      "evidence": [
+        {
+          "path": "benchmarks/fixtures/routing.json",
+          "exists": true
+        },
+        {
+          "path": "src/orchestration/benchmark.ts",
+          "exists": true
+        }
+      ],
+      "note": "implementer-labeled fixtures"
+    },
+    {
+      "capability": "Real-client acceptance (Codex, Claude Code, Antigravity)",
+      "status": "absent",
+      "evidence": [],
+      "note": "requires authenticated client sessions"
+    },
+    {
+      "capability": "Execution-mode benchmarks A-H across clients",
+      "status": "absent",
+      "evidence": [],
+      "note": "requires real clients and models"
+    },
+    {
+      "capability": "Stageshow / Product Showcase Engine",
+      "status": "absent",
+      "evidence": [],
+      "note": "explicitly excluded by the plan"
+    }
+  ],
+  "tests": {
+    "exit": 0,
+    "pass": 495,
+    "fail": 0,
+    "skip": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "backstage-tool-playwright-cli",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@playwright/cli": "0.1.25"
+  }
+}

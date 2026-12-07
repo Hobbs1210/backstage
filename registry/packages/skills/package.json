@@ -1,0 +1,8 @@
+{
+  "name": "backstage-tool-skills",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "skills": "1.10.0"
+  }
+}
