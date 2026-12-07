@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import {
   basename,
   dirname,
@@ -6,6 +6,7 @@ import {
   join,
   posix,
   relative,
+  resolve,
 } from "node:path";
 import { files, source } from "../core/files";
 import { run } from "../core/process";
@@ -119,17 +120,15 @@ export function workspacePackageManager(
   return undefined;
 }
 function workspaceTop(root: string) {
-  const top = run("git", ["rev-parse", "--show-toplevel"], root, 4000);
-  if (top.status !== "pass") return root;
-  try {
-    // Compare real paths on both sides, without the Windows extended-length prefix.
-    const real = (p: string) => realpathSync(p).replace(/^\\\\\?\\/, "");
-    const t = real(top.out.trim());
-    const rel = relative(t, real(root));
-    return rel.startsWith("..") || isAbsolute(rel) ? root : t;
-  } catch {
-    return root;
-  }
+  // Ask Git for the climb ("../../") instead of an absolute top level. Comparing
+  // absolute paths breaks on Windows, where Git reports long names while temp
+  // and junction paths may use 8.3 short names or the \\?\ prefix.
+  const cdup = run("git", ["rev-parse", "--show-cdup"], root, 4000);
+  if (cdup.status !== "pass") return root;
+  const up = cdup.out.trim();
+  if (!up) return root;
+  if (!/^(?:\.\.[\\/])*\.\.[\\/]?$/.test(up)) return root;
+  return resolve(root, up);
 }
 const esc = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /**

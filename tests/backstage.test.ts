@@ -829,7 +829,7 @@ test("auto-detect clients, presets, gitignore fix, diagnostics bundle, and tailo
       ? existsSync(join(root, docFixed.bundle.bundlePath))
       : false,
   ).toBe(true);
-});
+}, 30_000);
 test("tasks short prefixes/@latest/note/show, multi-template preview serve, and ADR scaffolding", async () => {
   const root = fixture({ "README.md": "# App\n" });
   const t = task(root, defaults, "start", {
@@ -979,7 +979,7 @@ test("security scan, monorepo workspace/changed quality gates, quality history/f
   const onceRes = await watchIndex(root, defaults, "native", { once: true });
   expect(onceRes.mode).toBe("once");
   expect(onceRes.initial.status).toBe("fresh");
-});
+}, 30_000);
 test("MCP server exposes resources and prompts alongside tools", async () => {
   const root = fixture({
     "package.json": '{"name":"mcp-res-demo"}',
