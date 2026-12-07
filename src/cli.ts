@@ -21,6 +21,7 @@ import {
 import { formatHuman } from "./cli/format";
 import { confirmAtTerminal, type HumanConfirm } from "./cli/human";
 import { confirmDigest, runInitWizard } from "./cli/interactive";
+import { NOT_HANDLED, orchestrationCommand } from "./cli/orchestration";
 import {
   accessibilityCriteria,
   accessibilityScan,
@@ -148,6 +149,7 @@ import {
   specStatus,
 } from "./spec/report";
 import { specRuleIds } from "./spec/rules";
+import { startStudio, stopStudio, studioStatus } from "./studio/server";
 import { adrCreate, adrList } from "./workflows/adr";
 import {
   agentHooksInit,
@@ -189,6 +191,19 @@ const help = `Backstage ${VERSION} · local engineering workflows
   backstage profiles list|detect|inspect|enable|disable [name]
   backstage workflows list|list-tasks|inspect|start|resume|status|show|note|approve|complete|cancel
   backstage workflows verify-approvals [--task ID]
+  backstage route <request> [--explain] [--apply (issue a consultation receipt)] [--session ID] [--engine ID] [--execution micro|quick|standard|advanced|comprehensive] [--path FILE]
+  backstage engines list|inspect <id>|validate
+  backstage workflows plan|run <request> [--engine ID] [--execution P] [--simulate] [--task ID] [--apply] | explain <engine> | runs
+  backstage workflows status|show|resume|cancel run-ID | advance run-ID --stage S [--artifact F] [--evidence F] [--outcome start|verified|failed|blocked] [--confirm-write]
+  backstage review record run-ID --stage S --artifact F [--findings F.json] [--reviewer-profile P] [--provider X] [--session ID --isolation TEXT] | resolve run-ID <finding> --resolution R --note T | findings|gate run-ID
+  backstage skills status|explain|doctor|verify [origin:skill] | skills plan-install <origin:skill> [--from CHECKOUT]
+  backstage benchmark routing
+  backstage agents status|capabilities|doctor|verify [--all]|repair
+  backstage tools list [query] | describe NAME | health | execute NAME [--args JSON] [--permissions read:source,...]
+  backstage codemode run --file pipeline.json [--permissions ...] | isolation
+  backstage research plan|run <question> [--provider agent-reach|fixture --file F] [--domains a,b] [--authenticated] | sources | cache clear
+  backstage simulation providers | plan|run --file request.json [--provider ID] | status|cancel|report <id> | compare <id> <id>
+  backstage studio serve|status|stop [--port 0]   (read-only local pilot on 127.0.0.1)
   backstage tasks list|show|note [--stage planned|approved|complete|cancelled]
   backstage preview create|serve [--task ID|@latest] [--title TITLE] [--template form|dashboard|component|landing] [--port 0] [--apply]
   backstage index build|refresh|status|doctor|watch|enrich|prune|clear [--engine native|semantic|graph] [--once] [--rounds N] [--all]
@@ -207,14 +222,15 @@ const help = `Backstage ${VERSION} · local engineering workflows
   backstage docs validate|audit|index|search|export|diagram [input] [--format html|docx|pdf] [--limit 30]
   backstage quality plan|run|report [--workspace DIR] [--changed] [--history] [--approve DIGEST]
   backstage security scan [--workspace DIR] [--limit 200]
+  backstage security authorize --file auth.json [--apply] | authorizations | assess plan|run [--authorization ID] [--target URL] [--approve DIGEST] | import FILE --format sarif|gitleaks | register
   backstage compliance frameworks|inspect <id>|scan|inventory|evidence [--framework gdpr,ccpa] [--workspace DIR] [--changed]
   backstage accessibility scan|criteria [--standard wcag20|wcag21|wcag22] [--workspace DIR] [--changed]
   backstage hygiene scan|plan|rules|tools|evidence [--check dead-code,dependencies,duplicates,migrations,debt] [--workspace DIR] [--changed]
   backstage spec status|validate|analyze|rules|init|new|archive|recover|evidence [change] [--capability CAP] [--strict] [--apply --approve DIGEST]
   backstage readme scan|facts|rules|badges|icons|toc|new|sync|evidence [path] [--check structure,accuracy,badges,media,links,content] [--workspace DIR] [--template minimal|standard|full] [--style flat-square] [--apply --approve DIGEST]
   backstage adr list | adr new <title> [--task ID|@latest] [--apply]
-  backstage hooks init|agent-init|agent-rollback [--hook pre-commit,pre-push] [--mode enrich|nudge|consult-unlock|deny] [--apply --approve DIGEST]
-  backstage hook-dispatch --event PreToolUse|PostToolUse|SessionStart|Stop [--mode enrich|nudge|consult-unlock|deny]
+  backstage hooks init|agent-init|agent-rollback [--hook pre-commit,pre-push] [--mode off|enrich|nudge|consult-unlock|workflow-required|strict|deny] [--apply --approve DIGEST]
+  backstage hook-dispatch --event PreToolUse|PostToolUse|SessionStart|Stop [--mode off|enrich|nudge|consult-unlock|workflow-required|strict|deny]
   backstage performance plan|baseline|compare|report [--scenario NAME] [--approve DIGEST]
   backstage benchmark list|run [--scenario NAME] | load-test plan|run|report [--scenario NAME]
   backstage completions bash|zsh|fish|pwsh
@@ -278,6 +294,23 @@ const stringOptions: Record<string, { type: "string"; short?: string }> = {
   symbol: { type: "string" },
   vote: { type: "string" },
   client: { type: "string" },
+  execution: { type: "string" },
+  outcome: { type: "string" },
+  artifact: { type: "string" },
+  findings: { type: "string" },
+  "reviewer-profile": { type: "string" },
+  provider: { type: "string" },
+  session: { type: "string" },
+  isolation: { type: "string" },
+  "author-session": { type: "string" },
+  resolution: { type: "string" },
+  "idempotency-key": { type: "string" },
+  domains: { type: "string" },
+  authorization: { type: "string" },
+  permissions: { type: "string" },
+  runtime: { type: "string" },
+  target: { type: "string" },
+  args: { type: "string" },
 };
 const flagOptions: Record<string, { type: "boolean"; short?: string }> = {
   help: { type: "boolean", short: "h" },
@@ -297,6 +330,11 @@ const flagOptions: Record<string, { type: "boolean"; short?: string }> = {
   strict: { type: "boolean" },
   watch: { type: "boolean" },
   verify: { type: "boolean" },
+  explain: { type: "boolean" },
+  simulate: { type: "boolean" },
+  "confirm-write": { type: "boolean" },
+  authenticated: { type: "boolean" },
+  refresh: { type: "boolean" },
 };
 const cliOptions = {
   ...stringOptions,
@@ -466,7 +504,18 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
     return help;
   }
   if (!cmd) return help;
-  if (cmd !== "adr" && cmd !== "tasks" && cmd !== "workflows" && extra.length)
+  if (
+    ![
+      "adr",
+      "tasks",
+      "workflows",
+      "route",
+      "review",
+      "research",
+      "simulation",
+    ].includes(cmd) &&
+    extra.length
+  )
     throw Error("Too many positional arguments");
   enforceShape(cmd, sub, positionals, values as Record<string, unknown>);
 
@@ -583,6 +632,20 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
       applied: write && current !== body,
     };
   }
+  const orchestrated = orchestrationCommand({
+    root,
+    cfg,
+    cmd,
+    sub,
+    positionals,
+    v,
+    flag: (k) => Boolean(values[k]),
+    apply,
+    dry,
+    confirm: canPrompt ? (io.confirmHuman ?? confirmAtTerminal) : undefined,
+    nonInteractive: !canPrompt,
+  });
+  if (orchestrated !== NOT_HANDLED) return orchestrated;
   switch (cmd) {
     case "mcp":
       if (sub === "serve") {
@@ -590,6 +653,41 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
         return MCP_STREAM;
       }
       break;
+    case "studio": {
+      if (sub === "status") return studioStatus(root);
+      if (sub === "stop") return await stopStudio(root);
+      if (sub === "serve") {
+        const port =
+          parseIntOption(v("port"), "port", 0, 65535) ??
+          cfg.orchestration?.studio?.port ??
+          0;
+        const handle = startStudio(root, cfg, {
+          port,
+          host: v("host") ?? "127.0.0.1",
+          persistState: !dry,
+        });
+        if (dry) {
+          const info = { url: handle.url, port: handle.port, dryRun: true };
+          handle.stop();
+          return info;
+        }
+        console.log(
+          values.json
+            ? JSON.stringify({ url: handle.url, port: handle.port })
+            : `Backstage Studio (read-only pilot) at ${handle.url}\nApprovals happen only in the terminal. Press Ctrl+C to stop.`,
+        );
+        await new Promise<void>((res) => {
+          const stop = () => {
+            handle.stop();
+            res();
+          };
+          process.once("SIGINT", stop);
+          process.once("SIGTERM", stop);
+        });
+        return MCP_STREAM;
+      }
+      throw Error("Usage: backstage studio serve|status|stop [--port N]");
+    }
     case "ci":
       if (sub === "init")
         return ciInit(root, apply, {

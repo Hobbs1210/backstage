@@ -2,7 +2,7 @@
 
 # Skills, Presets & Profiles Catalog
 
-Backstage ships **121 portable first-party skills** (`skills/backstage-*/SKILL.md`), **12 curated presets** (`registry/presets.json`), and **50 stack & capability profiles** (`registry/profiles.json`). All skills are MIT licensed and sync identically across every configured AI client.
+Backstage ships **121 portable first-party skills** (`skills/backstage-*/SKILL.md`), **14 curated presets** (`registry/presets.json`), and **50 stack & capability profiles** (`registry/profiles.json`). All skills are MIT licensed and sync identically across every configured AI client.
 
 ```sh
 backstage skills presets
@@ -12,7 +12,7 @@ backstage sync --apply
 
 ---
 
-## Curated Presets (12)
+## Curated Presets (14)
 
 | Preset | Skills | Focus | Included Skills |
 | --- | :---: | --- | --- |
@@ -28,10 +28,12 @@ backstage sync --apply
 | `hygiene` | 15 | Dead code, dependencies, duplication, migration safety, and debt across JS/TS, Python, Go, Rust, .NET, and Java/Kotlin, with reviewed removal batches | `backstage-hygiene`, `backstage-hygiene-dead-code`, `backstage-hygiene-dependencies`, `backstage-hygiene-duplication`, `backstage-hygiene-schema`, `backstage-hygiene-dotnet`, `backstage-hygiene-python`, `backstage-hygiene-go`, `backstage-hygiene-rust`, `backstage-hygiene-jvm`, `backstage-hygiene-debt`, `backstage-hygiene-cleanup`, `backstage-find-duplicates`, `backstage-refactor`, `backstage-test` |
 | `spec` | 18 | Spec-driven development from interview to reviewed archive, reading Backstage, OpenSpec, and Spec Kit layouts | `backstage-spec`, `backstage-spec-interview`, `backstage-spec-brainstorm`, `backstage-spec-constitution`, `backstage-spec-glossary`, `backstage-spec-prd`, `backstage-spec-propose`, `backstage-spec-clarify`, `backstage-spec-design`, `backstage-spec-tasks`, `backstage-spec-analyze`, `backstage-spec-implement`, `backstage-spec-verify`, `backstage-spec-correct-course`, `backstage-spec-baseline`, `backstage-spec-archive`, `backstage-review`, `backstage-adr` |
 | `readme` | 14 | README drafting from verified facts, audits, modernization, badges, visuals and tech-stack icons, monorepo indexes, community files, profile READMEs, and managed-block sync | `backstage-readme`, `backstage-readme-create`, `backstage-readme-audit`, `backstage-readme-modernize`, `backstage-readme-badges`, `backstage-readme-visuals`, `backstage-readme-sync`, `backstage-readme-monorepo`, `backstage-readme-community`, `backstage-readme-profile`, `backstage-document`, `backstage-document-review`, `backstage-diagram`, `backstage-brand-identity` |
+| `game` | 4 | Godot-first game development: design document, provider selection, playable vertical slice, engine measurements, tests, and export validation | `backstage-game`, `backstage-performance`, `backstage-test`, `backstage-design` |
+| `creative-media` | 3 | Code-driven creative media: brief, storyboard, independent review, approved draft, and final render with playback and license checks | `backstage-creative-media`, `backstage-design`, `backstage-brand-identity` |
 
 ---
 
-## Built-In Skills (121 across 13 Domains)
+## Built-In Skills (123 across 15 Domains)
 
 Each skill routes work to project-local Backstage commands and verification gates, and, where one exists, references an optional pinned upstream source (`backstage registry inspect <upstream>`). Skills marked Built-in carry their own standards and have no upstream.
 
@@ -233,9 +235,25 @@ README workflows run the native `backstage readme` engine: evidence-backed proje
 | `backstage-readme-community` | Add community health files | Built-in |
 | `backstage-readme-profile` | Write a profile README | Built-in |
 
+### Game (1)
+
+Godot-first game development under the shared lifecycle: game design document, provider selection, playable vertical slice approved in a design task, engine measurements, headless tests, and export validation. Providers (Godot, Jolt, Terrain3D, Voxel Tools, Effekseer, EffekseerForGodot4) are pinned references installed by the operator. See [Orchestration](orchestration.md#engines).
+
+| Skill ID | Procedure | Pinned Upstream Reference |
+| --- | --- | --- |
+| `backstage-game` | Build a Godot game feature from design document to verified export | `godot` |
+
+### Creative Media (1)
+
+Code-driven motion graphics, explainers and trailers with a storyboard approved in a design task, an independent creative review, a draft render, and a final render with playback, synchronization and license checks. Lemo Opuscar is Claude-first; other clients are labeled as untested for style fidelity.
+
+| Skill ID | Procedure | Pinned Upstream Reference |
+| --- | --- | --- |
+| `backstage-creative-media` | Produce a reviewed, license-checked creative render | `lemo-opuscar` |
+
 ---
 
-## Detection & Guidance Profiles (50)
+## Detection & Guidance Profiles (51)
 
 Backstage auto-detects profiles during `backstage scan` and composes them with explicit `profiles` / `disableProfiles` settings in `backstage.yaml`.
 
@@ -248,6 +266,7 @@ Backstage auto-detects profiles during `backstage scan` and composes them with e
 | **.NET & Data** | `dotnet`, `aspnet`, `blazor`, `mudblazor`, `ef-core`, `sql-server`, `azure` |
 | **Compliance & Accessibility (opt-in)** | `privacy`, `compliance`, `accessibility` |
 | **Hygiene & Migrations** | `hygiene` (opt-in), `migrations` (detected from `atlas.hcl`, `atlas.sum`, `flyway.conf`, `flyway.toml`) |
+| **Game** | `godot` (detected from `project.godot` or `*.gd`; game plugins stay on demand and never load for web or API projects) |
 | **Spec-Driven Development** | `spec` (detected from any spec layout, or opt-in), `openspec` (detected from `openspec/`), `spec-kit` (detected from `.specify/` or `specs/NNN-feature/spec.md`) |
 
 Inspect any profile's mapped dependencies with `backstage profiles inspect <name>` or see what applies to your repository with `backstage profiles detect`.

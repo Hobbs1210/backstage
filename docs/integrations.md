@@ -2,7 +2,7 @@
 
 # Clients & Upstream Dependencies
 
-Use `backstage registry inspect <id>` to inspect any entry's pinned source URL, recorded license, upstream skill paths, and native manifests. The 55-entry registry resolves against primary repository metadata and skill manifests. Because a source commit and an independently released package version describe different artifacts, always inspect the npm shrinkwrap for package integrity and review the license at the pinned path before commercial or redistribution use.
+Use `backstage registry inspect <id>` to inspect any entry's pinned source URL, recorded license, upstream skill paths, and native manifests. The 68-entry registry resolves against primary repository metadata and skill manifests. Because a source commit and an independently released package version describe different artifacts, always inspect the npm shrinkwrap for package integrity and review the license at the pinned path before commercial or redistribution use.
 
 ---
 
@@ -31,7 +31,7 @@ Use `backstage registry inspect <id>` to inspect any entry's pinned source URL, 
 
 Set `localMcp: true` in trusted project config, preview `backstage sync`, and apply to opt into Backstage's read-only stdio MCP server (`2025-03-26` / `2024-11-05`) or start the loopback-only HTTP daemon (`backstage daemon start`, serving Streamable HTTP `/mcp`, `/v1/*` JSON/BCX REST, `/v1/events` SSE, and the offline Graph Explorer Web UI at `/`):
 
-- **18 read-only tools (default)**: `smart_context`, `search_source`, `search_docs`, `project_scan`, `trace_symbol`, `impact_analysis`, `map_architecture`, `workflow_status`, `quality_report`, `registry_inspect`, `audit_config`, `compliance_scan`, `hygiene_scan`, `spec_status`, `readme_audit`, `recall_memory`, `response_slice`, and `analyze` (with 4 operator-opt-in local write tools: `store_memory`, `refresh_index`, `record_feedback`, `lsp_enrich`).
+- **19 read-only tools (default)**: `smart_context`, `search_source`, `search_docs`, `project_scan`, `trace_symbol`, `impact_analysis`, `map_architecture`, `workflow_status`, `route_task`, `quality_report`, `registry_inspect`, `audit_config`, `compliance_scan`, `hygiene_scan`, `spec_status`, `readme_audit`, `recall_memory`, `response_slice`, and `analyze` (with 4 operator-opt-in local write tools: `store_memory`, `refresh_index`, `record_feedback`, `lsp_enrich`).
 - **MCP resources**: `backstage://config`, `backstage://scan`, `backstage://tasks`, `backstage://quality`, and the `backstage://skills/{name}` template.
 - **MCP prompts**: all 121 `backstage-*` workflows with an optional `scope` argument.
 - **Generated repo skills & sub-agents**: Enable `generatedSkills: true` (emits per-boundary repo `SKILL.md` files, canonical `AGENTS.md` routing table, and `@AGENTS.md` in `CLAUDE.md`) and `subagents: true` (emits scoped read-only `backstage-explore`, `backstage-impact`, `backstage-privacy-reviewer`, `backstage-accessibility-reviewer`, `backstage-hygiene-reviewer`, `backstage-spec-reviewer`, and `backstage-readme-reviewer` sub-agents for Claude, Copilot, and strict 4-key Codex TOML).
@@ -152,3 +152,27 @@ Six pinned references back the `spec`, `openspec`, and `spec-kit` profiles and t
 | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7) | MIT | Native plugin across hosts; its session-start hook injects the bootstrap skill. |
 
 `backstage scan` detects the `openspec` and `spec-kit` profiles from their layouts, and `selected()` pins the matching reference. Enable all six with `backstage profiles enable spec`. Host activation of these plugins has not been verified. See [Spec-Driven Development](spec-driven.md).
+
+---
+
+## Backstage 2 Provider References
+
+These 13 sources were added for [Orchestration](orchestration.md). Pins, licenses, license files, manifests and skill paths were confirmed on 2026-12-07 by `git ls-remote` and shallow clones of the pinned commits (nothing was executed); the full record is in [`backstage-2/upstream-inventory.json`](backstage-2/upstream-inventory.json). None of them has been installed or run by Backstage. Inspect any entry with `backstage registry inspect <id>`.
+
+| ID | Role | License | Staging | Cautions |
+| --- | --- | --- | --- | --- |
+| `agent-reach` | Shared research provider (`agent-reach` CLI) | MIT | No | Install pinned with `uv tool install git+https://github.com/Panniantong/Agent-Reach@<revision>`; the PyPI package of the same name is a different project. Login channels copy browser cookies, so they are operator opt-in. Web search uses Exa's hosted MCP |
+| `mirofish` | Simulation provider candidate | AGPL-3.0 | No | Needs an OpenAI-compatible LLM API and Zep Cloud; Python 3.11–3.12 backend, Vue frontend |
+| `mirofish-local` | Simulation provider candidate | AGPL-3.0 | No | Default branch is a feature branch; inactive since 2026-03; "local" Graphiti mode still calls remote LLM and embedding APIs by default |
+| `go-mirofish` | Simulation provider candidate | AGPL-3.0 | No | Go gateway fork; Docker; LLM and Zep keys on the default path, Ollama documented |
+| `emil-skills` | Motion skills: `emil-design-eng`, `improve-animations`, `review-animations` only | MIT | Yes (the three skills) | The other 18 upstream skills are intentionally not registered |
+| `strix` | Authorized security assessment (`strix` CLI) | Apache-2.0 | No | Needs running Docker and an LLM key; telemetry is on by default upstream (Backstage forces `STRIX_TELEMETRY=0`); authorized targets only; its offensive skills are not exposed |
+| `godot` | Game engine | MIT | No | Built-in Jolt since 4.4; verify the editor and export-template version |
+| `jolt-physics` | Physics reference | MIT | No | Prefer Godot's built-in Jolt; no duplicate plugin by default |
+| `terrain3d` | Heightmap terrain (GDExtension) | MIT | No | Requires Godot 4.6 or later |
+| `godot-voxel` | Voxel worlds | MIT | No | Primary edition is a custom engine build; the GDExtension edition is newer and less tested |
+| `effekseer` | VFX tooling | MIT | No | Upstream says master is a development branch; the pin is a reference, not a production build |
+| `effekseer-godot4` | Effekseer runtime for Godot 4 | MIT | No | Effekseer core is a submodule; a build pin needs its revision too |
+| `lemo-opuscar` | Creative media (Claude plugin) | NOASSERTION (code MIT, docs and prompts CC-BY-NC-4.0, films CC-BY-4.0) | No | "Built for Claude… Other models may not reproduce the styles well"; the plugin's setup fetches upstream `main` at runtime, so the pin does not control what runs; needs Node 20+, ffmpeg 7+, Python 3.11+ |
+
+The `egm` pin (`41e31c5`) is 14 commits behind upstream (`ca1b27a`, which changes every skill and adds `egm-in-chat`). It is kept until the newer revision is verified, because the registry revision and its integration evidence must change together.

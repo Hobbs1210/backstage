@@ -8,7 +8,10 @@ import {
   rebuildIndex,
 } from "../intelligence/graph";
 import { queryMemories } from "../memory/store";
+import { validReceipt } from "../orchestration/receipts";
+import { listRuns } from "../orchestration/run";
 import { checkArchitecture } from "../quality/architecture";
+import { listTasks } from "./tasks";
 
 export type AgentHookEvent =
   | "PreToolUse"
@@ -22,9 +25,19 @@ export const AGENT_HOOK_EVENTS: AgentHookEvent[] = [
   "Stop",
 ];
 export const AGENT_HOOK_MODES: AgentHookMode[] = [
+  "off",
   "enrich",
   "nudge",
   "consult-unlock",
+  "workflow-required",
+  "strict",
+  "deny",
+];
+/** Modes whose PreToolUse decision can block tools other than human-approval commands. */
+export const BLOCKING_HOOK_MODES: AgentHookMode[] = [
+  "consult-unlock",
+  "workflow-required",
+  "strict",
   "deny",
 ];
 /** Rejects any mode outside the AgentHookMode enum (from flags or configuration). */
@@ -90,15 +103,177 @@ export function markConsulted(root: string, sessionId: string): void {
   } catch {}
 }
 
-/** Backstage commands that count as consulting its code intelligence. */
+/** Backstage commands that count as consulting its code intelligence or router. */
 const consultCommand =
-  /(?:^|[\s;&|(])(?:(?:bunx?|npx)\s+(?:x\s+)?)?(?:\S*\/)?backstage\s+(?:context|search|impact|trace|map|contracts|memory|docs\s+search)\b/;
+  /(?:^|[\s;&|(])(?:(?:bunx?|npx)\s+(?:x\s+)?)?(?:\S*\/)?backstage\s+(?:context|search|impact|trace|map|contracts|memory|route|docs\s+search)\b/;
 /** Approval must come from a human at their own terminal, never from an agent tool call. */
 const approvalCommand =
   /\bbackstage\b[^\n;&|]*?\s(?:workflows|tasks)\s+approve\b/;
+/**
+ * Approval attempts hidden by quoting, escaping, variables or piping: after removing
+ * quotes and backslashes, any command that mentions backstage (or expands a variable
+ * or pipes into xargs) and contains an `approve` token is refused. Approvals are
+ * given by a human in their own terminal, never through an agent tool call.
+ */
+function looksLikeApproval(command: string) {
+  if (approvalCommand.test(command)) return true;
+  const flat = command.replace(/\\(.)/g, "$1").replace(/['"]/g, "");
+  if (!/\bapprove\b/i.test(flat)) return false;
+  return /backstage|\$\{?[A-Za-z_]|\bxargs\b|\beval\b/i.test(flat);
+}
 /** Shell commands that are raw code discovery (gated in deny and consult-unlock modes). */
 const rawShellDiscovery =
   /^\s*(?:sudo\s+)?(?:rg|grep|egrep|fgrep|ag|ack|find|fd|git\s+grep|cat|head|tail|less|more|sed\s+-n)\b/;
+
+/** A shell segment that runs Backstage itself (always allowed: it has its own gates). */
+const backstageSegment =
+  /^(?:(?:bunx?|npx)\s+(?:x\s+)?)?(?:\S*\/)?backstage(?:\s|$)/;
+/** Leading programs that change files, the repository, or installed dependencies. */
+const mutatingHead =
+  /^(?:rm|rmdir|mv|cp|mkdir|touch|chmod|chown|chgrp|ln|unlink|truncate|shred|dd|tee|patch|install|rsync)$/;
+const mutatingGit =
+  /^git\s+(?:(?:-C\s+\S+|-c\s+\S+|--git-dir(?:=|\s+)\S+|--work-tree(?:=|\s+)\S+|--no-pager|--bare|--literal-pathspecs)\s+)*(?:add|am|apply|checkout|cherry-pick|clean|commit|merge|mv|pull|push|rebase|reset|restore|revert|rm|stash|switch|tag|worktree|submodule|init|clone|fetch|gc|prune|update-ref|config)\b/;
+const mutatingPackage =
+  /^(?:npm|pnpm|yarn|bun|pip3?|uv|cargo|go|gem|composer|dotnet)\s+(?:i|ci|add|install|uninstall|remove|rm|update|upgrade|link|unlink|publish|get|mod\s+tidy)\b/;
+
+/** Removes quoted strings so `->` or `>` inside literals is not read as a redirect. */
+function unquote(command: string) {
+  return command.replace(/'[^']*'/g, "''").replace(/"(?:\\.|[^"\\])*"/g, '""');
+}
+/**
+ * Splits a shell command into simple-command segments with leading `sudo`, `env`
+ * and variable assignments removed. Heuristic, not a shell parser.
+ */
+function shellSegments(command: string) {
+  return unquote(command)
+    .split(/&&|\|\||[;|\n]|\$\(|`/)
+    .map((s) =>
+      s
+        .trim()
+        .replace(/^\(+\s*/, "")
+        .replace(/^(?:(?:sudo|env|command|exec|nohup|time)\s+)+/, "")
+        .replace(/^(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)+/, "")
+        .trim(),
+    )
+    .filter(Boolean);
+}
+/**
+ * True when a shell command appears to modify files, the repository or installed
+ * dependencies. Read-only commands (`git status/diff/log`, `ls`, `cat`, test runners)
+ * and Backstage's own commands are not mutating. This is a cooperative heuristic:
+ * an unrestricted shell can always bypass it (eval, scripts, interpreters).
+ */
+export function isMutatingShell(command: string) {
+  const flat = unquote(command)
+    .replace(/\d?>{1,2}\s*\/dev\/null/g, "")
+    .replace(/&>\s*\/dev\/null/g, "")
+    .replace(/\d?>&\d/g, "");
+  if (/>/.test(flat.replace(/<<-?\s*\S+/g, ""))) return true;
+  for (const seg of shellSegments(command)) {
+    if (backstageSegment.test(seg)) continue;
+    const head = seg.split(/\s+/)[0] ?? "";
+    if (mutatingHead.test(head)) return true;
+    if (/^(?:sed|perl)$/.test(head) && /\s-[a-zA-Z]*i/.test(seg)) return true;
+    if (mutatingGit.test(seg) || mutatingPackage.test(seg)) return true;
+    // find -delete / -exec rm, and formatters or fixers that rewrite files in place.
+    if (
+      head === "find" &&
+      /\s-(?:delete|exec\s+(?:rm|mv|sed\s+-i))\b/.test(seg)
+    )
+      return true;
+    if (
+      /\s(?:--write|--fix|-w)\b/.test(seg) &&
+      /^(?:npx|bunx|pnpm|yarn|prettier|eslint|biome|black|ruff|gofmt|rustfmt|dotnet)$/.test(
+        head,
+      )
+    )
+      return true;
+  }
+  return false;
+}
+
+/** Whether a planned/approved Backstage task or an active run exists. Never throws. */
+export function hasActiveWork(root: string) {
+  try {
+    if (
+      listTasks(root).some(
+        (t) => t.stage === "planned" || t.stage === "approved",
+      )
+    )
+      return true;
+  } catch {}
+  try {
+    if (listRuns(root).some((r) => r?.status === "active")) return true;
+  } catch {}
+  return false;
+}
+function hasReceipt(root: string, cfg: Config, sessionId: string) {
+  try {
+    return validReceipt(root, cfg, sessionId) !== null;
+  } catch {
+    return false;
+  }
+}
+
+const EDIT_TOOL =
+  /^(?:Edit|Write|MultiEdit|NotebookEdit|edit|write|multiedit|patch|apply_patch)$/;
+const DISCOVERY_TOOL = /^(?:Grep|Glob|Read|Search|grep|glob|read_file|list)$/i;
+
+/**
+ * PreToolUse policy for `workflow-required` and `strict`. Edits and mutating shell
+ * commands need a valid consultation receipt, a planned/approved Backstage task, or an
+ * active run. `strict` additionally gates raw discovery behind a receipt or a prior
+ * consultation in this session. Backstage commands, `git status/diff/log` and other
+ * read-only commands always stay available so recovery is never blocked. Receipts are
+ * enforced here, at the hook boundary, and only for clients that run this hook.
+ */
+function workflowDecision(
+  root: string,
+  cfg: Config,
+  mode: "workflow-required" | "strict",
+  sessionId: string,
+  toolName: string,
+  command: string,
+): HookDecision {
+  const event: AgentHookEvent = "PreToolUse";
+  const isMcp = toolName.startsWith("mcp__backstage");
+  // Consultation is recorded first, but a consult chained with a mutation
+  // (`backstage route … && rm …`) is still judged as a mutation below.
+  if (isMcp || (command !== "" && consultCommand.test(command)))
+    markConsulted(root, sessionId);
+  if (isMcp) return { event, mode, decision: "allow" };
+  const mutating =
+    EDIT_TOOL.test(toolName) || (command !== "" && isMutatingShell(command));
+  if (mutating) {
+    if (hasReceipt(root, cfg, sessionId) || hasActiveWork(root))
+      return { event, mode, decision: "allow" };
+    return {
+      event,
+      mode,
+      decision: "deny",
+      reason: `Backstage ${mode} mode: edits and mutating shell commands need a consultation first. Run \`backstage route "<what you are about to do>" --apply\` to issue a task-scoped receipt (or start a Backstage task with \`backstage workflows start <name>\`), then retry. Read-only commands, git status/diff/log and backstage commands stay available.`,
+    };
+  }
+  const discovery =
+    DISCOVERY_TOOL.test(toolName) ||
+    (command !== "" &&
+      rawShellDiscovery.test(command) &&
+      !consultCommand.test(command));
+  if (
+    mode === "strict" &&
+    discovery &&
+    !hasReceipt(root, cfg, sessionId) &&
+    !hasConsulted(root, sessionId)
+  )
+    return {
+      event,
+      mode,
+      decision: "deny",
+      reason:
+        'Backstage strict mode: consult Backstage before raw discovery. Run `backstage route "<request>" --apply`, `backstage context <query>`, or MCP `smart_context`, then retry.',
+    };
+  return { event, mode, decision: "allow" };
+}
 
 export function dispatchAgentHook(
   root: string,
@@ -120,7 +295,13 @@ export function dispatchAgentHook(
       toolName === "Bash" && typeof input.command === "string"
         ? input.command
         : "";
-    if (command && approvalCommand.test(command))
+    // Case-insensitive shell detection (OpenCode names its tool `bash`) is used for
+    // the approval block and the newer modes; older modes keep their exact matching.
+    const anyCommand =
+      /^bash$/i.test(toolName) && typeof input.command === "string"
+        ? input.command
+        : "";
+    if (anyCommand && looksLikeApproval(anyCommand))
       return {
         event,
         mode,
@@ -128,6 +309,10 @@ export function dispatchAgentHook(
         reason:
           "Backstage approvals must be given by a human in their own terminal. Ask the user to run `backstage workflows approve <id>` themselves.",
       };
+    // `off`: no gating and no enrichment (the approval block above still applies).
+    if (mode === "off") return { event, mode, decision: "allow" };
+    if (mode === "workflow-required" || mode === "strict")
+      return workflowDecision(root, cfg, mode, sessionId, toolName, anyCommand);
     const isBackstageTool =
       toolName.startsWith("mcp__backstage") ||
       (command !== "" && consultCommand.test(command));
@@ -143,7 +328,8 @@ export function dispatchAgentHook(
     const isEdit = /^(Edit|Write|MultiEdit|NotebookEdit)$/.test(toolName);
 
     if (mode === "consult-unlock" && (isRawDiscovery || isEdit)) {
-      if (!hasConsulted(root, sessionId))
+      // A valid task-scoped consultation receipt also counts as consulting.
+      if (!hasConsulted(root, sessionId) && !hasReceipt(root, cfg, sessionId))
         return {
           event,
           mode,
@@ -205,6 +391,8 @@ export function dispatchAgentHook(
     }
     return { event, mode, decision: "allow" };
   }
+
+  if (mode === "off") return { event, mode, decision: "allow" };
 
   if (event === "PostToolUse") {
     const editedPath = String(input.file_path ?? input.path ?? "").trim();

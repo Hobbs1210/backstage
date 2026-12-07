@@ -59,6 +59,9 @@ export const bins: Record<string, string> = {
   deptry: "deptry",
   staticcheck: "staticcheck",
   "cargo-machete": "cargo-machete",
+  "agent-reach": "agent-reach",
+  strix: "strix",
+  godot: "godot",
 };
 const web = [
   "react",

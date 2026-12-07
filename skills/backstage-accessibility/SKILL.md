@@ -25,6 +25,10 @@ Reviewing or changing any user interface, validating keyboard and screen-reader 
 6. Run rendered checks in a real browser (axe-core or pa11y through operator-approved, pinned tooling, or `backstage-web-quality`) and record keyboard and screen-reader tests with tester, assistive technology, browser, and date.
 7. Fix confirmed issues native-HTML first, add regression tests, and complete with the scan output plus the manual test record.
 
+## Motion
+
+For changes that affect motion, run `review-animations` (`backstage registry inspect emil-skills`) with `backstage-accessibility-visual`. Give auto-playing or looping motion a pause control and avoid flashing (WCAG 2.2.2 and 2.3.1, Level A). Honoring `prefers-reduced-motion` is a Backstage requirement for every animation; report it against WCAG 2.3.3 only as a Level AAA criterion, never as an AA failure. Motion must never block input or keyboard focus, and must be interruptible. Verify with reduced-motion emulation, keyboard and touch input, and rapid interruption, and record the result in the manual test record.
+
 ## Gates and approvals
 
 Never claim conformance from automated checks; they cover a minority of criteria. Material visual redesigns go through `backstage-design` preview approval. Conformance claims go through `backstage-accessibility-conformance` (critical mode).
@@ -36,4 +40,5 @@ Automated findings with criterion, file:line, and fix; the coverage matrix (find
 ## Upstream and local fallback
 
 - Pinned upstream reference: `backstage registry inspect accessibility-agents` (upstream content stays in its source repository).
+- Motion skills: `backstage registry inspect emil-skills` (`emil-design-eng`, `improve-animations`, `review-animations`; upstream content stays in its source repository).
 - Local fallback: `backstage accessibility scan` and `backstage accessibility criteria` run offline over HTML, JSX, Vue, Svelte, Angular, Razor, and CSS.

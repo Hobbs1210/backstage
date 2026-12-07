@@ -61,6 +61,8 @@ import {
   queryMemories,
   storeMemory,
 } from "../memory/store";
+import { composePlan, topoOrder } from "../orchestration/lifecycle";
+import { route } from "../orchestration/router";
 import { checkArchitecture } from "../quality/architecture";
 import { quality } from "../quality/gates";
 import { readmeFacts } from "../readme/facts";
@@ -181,8 +183,7 @@ function readSkillDoc(name: string): string | null {
 const READ_TOOLS: McpToolDef[] = [
   {
     name: "smart_context",
-    description:
-      "Graded context (focus code, signatures, outline, blast radius, memories)",
+    description: "Graded context: focus code, outline, blast radius, memories",
     effectClass: "read",
     annotations: READ_ANNOTATIONS,
     inputSchema: {
@@ -277,7 +278,7 @@ const READ_TOOLS: McpToolDef[] = [
   },
   {
     name: "impact_analysis",
-    description: "Blast-radius score, transitive reach, and test targets",
+    description: "Blast radius, transitive reach, test targets",
     effectClass: "read",
     annotations: READ_ANNOTATIONS,
     inputSchema: {
@@ -294,7 +295,7 @@ const READ_TOOLS: McpToolDef[] = [
   },
   {
     name: "map_architecture",
-    description: "Architecture boundaries, contracts, and rule check",
+    description: "Boundaries, contracts, and rule check",
     effectClass: "read",
     annotations: READ_ANNOTATIONS,
     inputSchema: {
@@ -320,6 +321,18 @@ const READ_TOOLS: McpToolDef[] = [
           enum: ["planned", "approved", "complete", "cancelled"],
         },
       },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "route_task",
+    description: "Route a request to engines, skills, gates",
+    effectClass: "read",
+    annotations: READ_ANNOTATIONS,
+    inputSchema: {
+      type: "object",
+      properties: { request: { type: "string" } },
+      required: ["request"],
       additionalProperties: false,
     },
   },
@@ -351,7 +364,7 @@ const READ_TOOLS: McpToolDef[] = [
   },
   {
     name: "audit_config",
-    description: "Audit agent rules, skills, sub-agents, and hooks",
+    description: "Audit rules, skills, sub-agents, hooks",
     effectClass: "read",
     annotations: READ_ANNOTATIONS,
     inputSchema: {
@@ -362,7 +375,7 @@ const READ_TOOLS: McpToolDef[] = [
   },
   {
     name: "compliance_scan",
-    description: "Privacy/WCAG findings, data inventory, or framework controls",
+    description: "Privacy/WCAG findings, inventory, or controls",
     effectClass: "read",
     annotations: READ_ANNOTATIONS,
     inputSchema: {
@@ -382,7 +395,7 @@ const READ_TOOLS: McpToolDef[] = [
   },
   {
     name: "hygiene_scan",
-    description: "Codebase hygiene scan, removal plan, rules, or tool status",
+    description: "Hygiene scan, removal plan, rules, or tools",
     effectClass: "read",
     annotations: READ_ANNOTATIONS,
     inputSchema: {
@@ -398,7 +411,7 @@ const READ_TOOLS: McpToolDef[] = [
   },
   {
     name: "spec_status",
-    description: "Spec changes, tasks, validation, analysis, or rule catalog",
+    description: "Spec changes, tasks, validation, analysis, rules",
     effectClass: "read",
     annotations: READ_ANNOTATIONS,
     inputSchema: {
@@ -432,7 +445,7 @@ const READ_TOOLS: McpToolDef[] = [
   },
   {
     name: "recall_memory",
-    description: "Query durable symbol/file-linked memories and team notebook",
+    description: "Query memories and team notebook",
     effectClass: "read",
     annotations: READ_ANNOTATIONS,
     inputSchema: {
@@ -448,7 +461,7 @@ const READ_TOOLS: McpToolDef[] = [
   {
     name: "analyze",
     description:
-      "Dataflow, taint, concurrency, contract check, shadow simulate, review, verify, LSP diagnostics, or feedback",
+      "Dataflow, taint, concurrency, contracts, simulate, review, verify, LSP, feedback",
     effectClass: "read",
     annotations: READ_ANNOTATIONS,
     inputSchema: {
@@ -1162,6 +1175,31 @@ export function createMcpSession(
               payload = taskId
                 ? task(root, cfg, "status", { id: taskId })
                 : listTasks(root, stage);
+              break;
+            }
+            case "route_task": {
+              checkKeys(args, ["request"]);
+              const request = checkString(args.request, "request", 2000);
+              if (cfg.orchestration?.routing === "off") {
+                payload = {
+                  status: "skipped",
+                  reason: "orchestration.routing is off in configuration",
+                };
+                break;
+              }
+              if (!request?.trim())
+                throw new RpcError(-32602, "request is required");
+              const decision = route({
+                request,
+                stack: scan(root, cfg.exclude, cfg.spec).profiles,
+                simulationPolicy: {
+                  enabled: cfg.orchestration?.simulation?.enabled === true,
+                },
+              });
+              payload = {
+                ...decision,
+                stages: topoOrder(composePlan(decision).nodes),
+              };
               break;
             }
             case "quality_report": {

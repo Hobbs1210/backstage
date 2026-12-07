@@ -205,5 +205,22 @@
       "backstage-diagram",
       "backstage-brand-identity"
     ]
+  },
+  "game": {
+    "description": "Godot-first game development: design document, provider selection, playable vertical slice, engine measurements, tests and export validation",
+    "skills": [
+      "backstage-game",
+      "backstage-performance",
+      "backstage-test",
+      "backstage-design"
+    ]
+  },
+  "creative-media": {
+    "description": "Code-driven creative media: brief, storyboard, independent review, approved draft and final render with playback and license checks",
+    "skills": [
+      "backstage-creative-media",
+      "backstage-design",
+      "backstage-brand-identity"
+    ]
   }
 }

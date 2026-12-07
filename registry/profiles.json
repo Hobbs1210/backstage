@@ -240,5 +240,9 @@
   "spec-kit": {
     "description": "Spec Kit layout detected (.specify/ and specs/NNN-feature)",
     "dependencies": ["spec-kit"]
+  },
+  "godot": {
+    "description": "Godot project detected (project.godot or GDScript); game plugins (Jolt, Terrain3D, Voxel Tools, Effekseer) stay on demand",
+    "dependencies": ["godot"]
   }
 }

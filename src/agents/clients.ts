@@ -10,6 +10,7 @@ import { dirname, join } from "node:path";
 import type { Client, Config } from "../core/config";
 import { digest, json, kit, VERSION } from "../core/io";
 import { run } from "../core/process";
+import { estimateTokens } from "../core/tokens";
 import type { Desired } from "../core/transaction";
 import { scan } from "../detection/scan";
 import { discoverCommunities } from "../intelligence/graph";
@@ -318,6 +319,7 @@ export function desired(root: string, cfg: Config): Desired {
     (scripts.join(", ") || "none") +
     "." +
     (modelPrefs ? `\nPreferred models (client-selected): ${modelPrefs}.` : "") +
+    '\nBefore broad search or edits on a non-trivial request, run backstage route "<request>" (or MCP route_task) and follow its engines, skills and gates; skip it for trivial reads.' +
     "\nUse backstage workflows inspect <name> for the relevant procedure. Search locally, confirm matches in source, and run the project checks. For material UI changes, review a standalone HTML preview and record approval of its digest before editing the application. Record unavailable evidence." +
     complianceLine(cfg) +
     hygieneLine(cfg) +
@@ -524,5 +526,41 @@ export function syncUserMcp(
       path,
       action,
     })),
+  };
+}
+
+/**
+ * Renders the managed instruction text each configured client loads at startup (its
+ * own rules section plus the AGENTS.md section it reads or imports) and measures it
+ * with the offline `estimateTokens` heuristic. Read-only. The numbers are estimates,
+ * not a model tokenizer's count.
+ */
+export function bootstrapTokens(root: string, cfg: Config) {
+  const d = desired(root, cfg);
+  const agents = d["AGENTS.md"]?.value ?? "";
+  const target = cfg.orchestration?.context?.bootstrapTokens ?? 500;
+  return {
+    source: "estimate" as const,
+    method:
+      "estimateTokens heuristic (characters and words), not a model tokenizer",
+    target,
+    clients: cfg.agents.map((id) => {
+      const rules = clients[id].rules;
+      const own = rules === "AGENTS.md" ? "" : (d[rules]?.value ?? "");
+      const readsAgents = rules === "AGENTS.md" || own.includes("AGENTS.md");
+      const text = own + (readsAgents ? agents : "");
+      const tokens = estimateTokens(text);
+      return {
+        client: id,
+        files: [
+          ...(rules === "AGENTS.md" ? [] : [rules]),
+          ...(readsAgents ? ["AGENTS.md"] : []),
+        ],
+        chars: text.length,
+        tokens,
+        withinTarget: tokens <= target,
+        source: "estimate" as const,
+      };
+    }),
   };
 }

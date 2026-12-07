@@ -1,0 +1,2433 @@
+{
+  "version": 1,
+  "lifecycle": "shared-workflow-v2",
+  "defaults": {
+    "inherits": "shared-workflow-v2",
+    "profiles": [
+      "micro",
+      "quick",
+      "standard",
+      "advanced",
+      "comprehensive"
+    ],
+    "permissions": [
+      "workspace.read"
+    ],
+    "budget": {
+      "mode": "adaptive"
+    },
+    "simulation": "off-by-default",
+    "fallback": "Route to backstage-task with the shared lifecycle and report the missing domain capability."
+  },
+  "engines": [
+    {
+      "id": "design-preview",
+      "title": "Advanced Design & Preview",
+      "priority": "P0",
+      "status": "recipe",
+      "triggers": [
+        "redesign",
+        "new page",
+        "new screen",
+        "ui change",
+        "user interface",
+        "layout",
+        "landing page",
+        "dashboard ui",
+        "visual design",
+        "design system",
+        "dark mode",
+        "responsive",
+        "css",
+        "styling",
+        "animation",
+        "motion",
+        "transition",
+        "hover state",
+        "component library",
+        "mockup",
+        "login page",
+        "settings page",
+        "new ui",
+        "with animations"
+      ],
+      "keywords": [
+        "ui",
+        "ux",
+        "design",
+        "css",
+        "theme",
+        "button",
+        "modal",
+        "dialog",
+        "menu",
+        "navbar",
+        "tailwind",
+        "spacing",
+        "typography",
+        "color",
+        "animate",
+        "animations",
+        "frontend",
+        "page",
+        "screen",
+        "animations",
+        "styles"
+      ],
+      "pathHints": [
+        "\\.(css|scss|sass|less|vue|svelte|tsx|jsx|razor|html)$"
+      ],
+      "skills": {
+        "required": [
+          "backstage-design"
+        ],
+        "conditional": {
+          "frontend": [
+            "backstage-frontend",
+            "backstage-component"
+          ],
+          "audit": [
+            "backstage-ui-audit",
+            "backstage-web-quality"
+          ],
+          "brand": [
+            "backstage-brand-identity"
+          ],
+          "accessibility": [
+            "backstage-accessibility"
+          ],
+          "motion-new": [
+            "emil-skills:emil-design-eng"
+          ],
+          "motion-existing": [
+            "emil-skills:improve-animations"
+          ],
+          "motion-review": [
+            "emil-skills:review-animations"
+          ]
+        }
+      },
+      "providers": [
+        "hallmark",
+        "impeccable",
+        "unslop",
+        "astryx",
+        "brand-identity",
+        "vercel",
+        "agent-browser",
+        "playwright-cli",
+        "emil-skills"
+      ],
+      "stages": [
+        {
+          "id": "design-baseline",
+          "phase": "context",
+          "action": "design.captureBaseline"
+        },
+        {
+          "id": "design-tokens",
+          "phase": "requirements",
+          "action": "design.extractTokens",
+          "dependsOn": [
+            "design-baseline"
+          ]
+        },
+        {
+          "id": "design-concepts",
+          "phase": "proposal",
+          "action": "design.generateConcepts",
+          "dependsOn": [
+            "design-tokens"
+          ]
+        },
+        {
+          "id": "design-browser-evidence",
+          "phase": "checks",
+          "action": "design.captureBrowserEvidence"
+        },
+        {
+          "id": "motion-verification",
+          "phase": "checks",
+          "action": "design.verifyMotion",
+          "when": "motion"
+        }
+      ],
+      "artifacts": [
+        "baseline-snapshots",
+        "concepts",
+        "preview",
+        "design-tokens.json",
+        "interaction-spec.md",
+        "accessibility-motion-report.md",
+        "browser-evidence",
+        "approved-version-hash",
+        "visual-regression-report"
+      ],
+      "reviewProfiles": [
+        "ui-design",
+        "ux",
+        "accessibility"
+      ],
+      "qualityGates": [
+        "approved-preview-digest",
+        "browser-evidence",
+        "reduced-motion"
+      ],
+      "approval": "design",
+      "simulation": "offered",
+      "inputs": [
+        "requested outcome",
+        "affected routes/components"
+      ],
+      "outputs": [
+        "approved preview",
+        "implementation diff",
+        "browser evidence"
+      ],
+      "prerequisites": [
+        "a browser runner (agent-browser or Playwright) for rendered evidence"
+      ],
+      "fixtures": [
+        "route:redesign-settings-page",
+        "route:small-css-fix"
+      ]
+    },
+    {
+      "id": "requirements",
+      "title": "Requirements & Discovery",
+      "priority": "P0",
+      "status": "recipe",
+      "triggers": [
+        "requirements",
+        "user stories",
+        "acceptance criteria",
+        "scope this",
+        "write a spec",
+        "prd",
+        "product requirements",
+        "clarify requirements",
+        "what should we build",
+        "interview me"
+      ],
+      "keywords": [
+        "requirement",
+        "requirements",
+        "spec",
+        "specification",
+        "stakeholder",
+        "stakeholders",
+        "scope",
+        "acceptance"
+      ],
+      "skills": {
+        "required": [
+          "backstage-spec",
+          "backstage-spec-interview"
+        ],
+        "conditional": {
+          "prd": [
+            "backstage-spec-prd"
+          ],
+          "clarify": [
+            "backstage-spec-clarify"
+          ]
+        }
+      },
+      "providers": [
+        "openspec",
+        "spec-kit",
+        "superpowers",
+        "addy",
+        "interview-me"
+      ],
+      "stages": [
+        {
+          "id": "requirements-interview",
+          "phase": "requirements",
+          "action": "requirements.interview"
+        },
+        {
+          "id": "requirements-matrix",
+          "phase": "plan",
+          "action": "requirements.acceptanceMatrix",
+          "dependsOn": [
+            "requirements-interview"
+          ]
+        }
+      ],
+      "artifacts": [
+        "requirements.md",
+        "decision-register.md",
+        "acceptance-matrix.json",
+        "unresolved-questions.md"
+      ],
+      "reviewProfiles": [
+        "requirements",
+        "completeness"
+      ],
+      "qualityGates": [
+        "no-critical-unresolved-requirements"
+      ],
+      "simulation": "offered",
+      "inputs": [
+        "outcome",
+        "user groups",
+        "constraints"
+      ],
+      "outputs": [
+        "requirements with IDs and acceptance criteria"
+      ],
+      "fixtures": [
+        "route:write-requirements"
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "Feature Engineering",
+      "priority": "P0",
+      "status": "pilot",
+      "triggers": [
+        "add a feature",
+        "new feature",
+        "implement",
+        "add support for",
+        "add an endpoint",
+        "new endpoint",
+        "add a page",
+        "allow users to",
+        "let users",
+        "integrate"
+      ],
+      "keywords": [
+        "feature",
+        "add",
+        "implement",
+        "build",
+        "support",
+        "create",
+        "endpoint",
+        "capability"
+      ],
+      "skills": {
+        "required": [
+          "backstage-feature"
+        ],
+        "conditional": {
+          "tests": [
+            "backstage-test"
+          ],
+          "impact": [
+            "backstage-impact"
+          ]
+        }
+      },
+      "providers": [
+        "superpowers",
+        "addy"
+      ],
+      "stages": [
+        {
+          "id": "feature-inventory",
+          "phase": "context",
+          "action": "feature.inventory"
+        },
+        {
+          "id": "feature-impact",
+          "phase": "plan",
+          "action": "feature.impactMap",
+          "dependsOn": [
+            "feature-inventory"
+          ]
+        },
+        {
+          "id": "feature-slices",
+          "phase": "plan",
+          "action": "feature.verticalSlices",
+          "dependsOn": [
+            "feature-impact"
+          ]
+        },
+        {
+          "id": "feature-acceptance-evidence",
+          "phase": "checks",
+          "action": "feature.mapAcceptanceToEvidence"
+        }
+      ],
+      "artifacts": [
+        "blueprint.md",
+        "impact-map.json",
+        "contracts",
+        "implementation-plan.md",
+        "regression-evidence",
+        "feature-completeness.json"
+      ],
+      "reviewProfiles": [
+        "correctness",
+        "architecture",
+        "testing"
+      ],
+      "qualityGates": [
+        "acceptance-criteria-evidence",
+        "no-correctness-regression"
+      ],
+      "simulation": "offered",
+      "inputs": [
+        "requirements or acceptance criteria"
+      ],
+      "outputs": [
+        "implemented feature with acceptance evidence"
+      ],
+      "fixtures": [
+        "route:add-endpoint",
+        "pilot:feature-run"
+      ]
+    },
+    {
+      "id": "scaffolding",
+      "title": "Application Scaffolding",
+      "priority": "P0",
+      "status": "recipe",
+      "triggers": [
+        "new app",
+        "new project",
+        "scaffold",
+        "bootstrap a project",
+        "start a new",
+        "from scratch",
+        "greenfield",
+        "create an application",
+        "set up a new repo"
+      ],
+      "keywords": [
+        "scaffold",
+        "scaffolding",
+        "boilerplate",
+        "template",
+        "greenfield",
+        "starter"
+      ],
+      "skills": {
+        "required": [
+          "backstage-plan",
+          "backstage-architecture"
+        ],
+        "conditional": {
+          "adr": [
+            "backstage-adr"
+          ],
+          "design": [
+            "backstage-design"
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "stack-comparison",
+          "phase": "requirements",
+          "action": "scaffold.compareStacks"
+        },
+        {
+          "id": "blueprint",
+          "phase": "plan",
+          "action": "scaffold.blueprint",
+          "dependsOn": [
+            "stack-comparison"
+          ]
+        },
+        {
+          "id": "fresh-clone-check",
+          "phase": "checks",
+          "action": "scaffold.freshCloneReproducibility"
+        }
+      ],
+      "artifacts": [
+        "architecture-diagram.md",
+        "adr",
+        "file-tree.txt",
+        "initial-ui-preview",
+        "scaffold",
+        "smoke-tests",
+        "setup.md"
+      ],
+      "reviewProfiles": [
+        "architecture",
+        "simplicity"
+      ],
+      "qualityGates": [
+        "fresh-clone-reproducible",
+        "approved-stack-direction"
+      ],
+      "approval": "architecture",
+      "simulation": "offered",
+      "inputs": [
+        "product outcome",
+        "stack constraints"
+      ],
+      "outputs": [
+        "reproducible scaffold"
+      ],
+      "fixtures": [
+        "route:new-app"
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture Engineering",
+      "priority": "P0",
+      "status": "recipe",
+      "triggers": [
+        "architecture",
+        "module boundaries",
+        "dependency graph",
+        "coupling",
+        "circular dependency",
+        "system design",
+        "architecture review",
+        "layering",
+        "drift"
+      ],
+      "keywords": [
+        "architecture",
+        "boundaries",
+        "coupling",
+        "cycles",
+        "topology",
+        "layers",
+        "monolith",
+        "microservices"
+      ],
+      "skills": {
+        "required": [
+          "backstage-architecture"
+        ],
+        "conditional": {
+          "map": [
+            "backstage-map"
+          ],
+          "adr": [
+            "backstage-adr"
+          ],
+          "diagram": [
+            "backstage-diagram"
+          ]
+        }
+      },
+      "providers": [
+        "ast-grep",
+        "codebase-memory",
+        "mermaid"
+      ],
+      "stages": [
+        {
+          "id": "topology",
+          "phase": "context",
+          "action": "architecture.extractTopology"
+        },
+        {
+          "id": "boundary-check",
+          "phase": "checks",
+          "action": "architecture.check"
+        }
+      ],
+      "artifacts": [
+        "current-architecture.md",
+        "proposed-architecture.md",
+        "findings.json",
+        "adr",
+        "migration-plan.md",
+        "boundary-tests"
+      ],
+      "reviewProfiles": [
+        "architecture",
+        "simplicity"
+      ],
+      "qualityGates": [
+        "architecture-rules"
+      ],
+      "approval": "architecture",
+      "simulation": "offered",
+      "inputs": [
+        "intended boundaries"
+      ],
+      "outputs": [
+        "findings with source references",
+        "ADRs"
+      ],
+      "fixtures": [
+        "route:architecture-review"
+      ]
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging & Diagnostics",
+      "priority": "P0",
+      "status": "pilot",
+      "triggers": [
+        "fix bug",
+        "fix the bug",
+        "bug",
+        "crash",
+        "error",
+        "exception",
+        "stack trace",
+        "broken",
+        "not working",
+        "fails",
+        "failing",
+        "regression",
+        "debug",
+        "diagnose",
+        "root cause",
+        "500 error",
+        "null reference"
+      ],
+      "keywords": [
+        "bug",
+        "fix",
+        "crash",
+        "error",
+        "exception",
+        "broken",
+        "failing",
+        "debug",
+        "issue",
+        "defect",
+        "regression"
+      ],
+      "skills": {
+        "required": [
+          "backstage-debug"
+        ],
+        "conditional": {
+          "fix": [
+            "backstage-fix"
+          ],
+          "trace": [
+            "backstage-trace"
+          ],
+          "tests": [
+            "backstage-find-tests"
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "reproduce",
+          "phase": "context",
+          "action": "debug.reproduce"
+        },
+        {
+          "id": "hypotheses",
+          "phase": "plan",
+          "action": "debug.rankHypotheses",
+          "dependsOn": [
+            "reproduce"
+          ]
+        },
+        {
+          "id": "regression-test",
+          "phase": "implementation",
+          "action": "debug.failingRegressionTest"
+        },
+        {
+          "id": "verify-fix",
+          "phase": "checks",
+          "action": "debug.rerunAffectedTests"
+        }
+      ],
+      "artifacts": [
+        "reproduction.md",
+        "diagnostic-evidence",
+        "root-cause.md",
+        "patch",
+        "regression-test",
+        "verification"
+      ],
+      "reviewProfiles": [
+        "correctness",
+        "testing"
+      ],
+      "qualityGates": [
+        "reproduced-or-escalated",
+        "regression-test-or-reason"
+      ],
+      "inputs": [
+        "symptom, logs or failing command"
+      ],
+      "outputs": [
+        "root cause, fix and regression evidence"
+      ],
+      "fixtures": [
+        "route:fix-crash",
+        "pilot:debugging-run"
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Performance Engineering",
+      "priority": "P0",
+      "status": "recipe",
+      "triggers": [
+        "improve performance",
+        "speed up",
+        "too slow",
+        "reduce memory",
+        "increase throughput",
+        "latency",
+        "p95",
+        "p99",
+        "bundle size",
+        "startup time",
+        "optimize",
+        "benchmark",
+        "load test",
+        "profiling"
+      ],
+      "keywords": [
+        "performance",
+        "slow",
+        "faster",
+        "latency",
+        "throughput",
+        "memory",
+        "cpu",
+        "optimize",
+        "benchmark",
+        "profile"
+      ],
+      "skills": {
+        "required": [
+          "backstage-performance"
+        ],
+        "conditional": {
+          "frontend": [
+            "backstage-web-quality"
+          ],
+          "benchmark": [
+            "backstage-benchmark"
+          ],
+          "load": [
+            "backstage-load-test"
+          ],
+          "dotnet": [
+            "backstage-dotnet-performance"
+          ],
+          "bun": [
+            "backstage-bun-benchmark"
+          ],
+          "sql": [
+            "backstage-sql-performance"
+          ]
+        }
+      },
+      "providers": [
+        "oha",
+        "hyperfine",
+        "web-quality",
+        "dotnet-performance",
+        "bun-benchmark",
+        "mssql-performance"
+      ],
+      "stages": [
+        {
+          "id": "baseline",
+          "phase": "context",
+          "action": "performance.captureBaseline"
+        },
+        {
+          "id": "profile",
+          "phase": "plan",
+          "action": "performance.profile",
+          "dependsOn": [
+            "baseline"
+          ]
+        },
+        {
+          "id": "compare",
+          "phase": "checks",
+          "action": "performance.compare"
+        }
+      ],
+      "artifacts": [
+        "baseline.json",
+        "profile.json",
+        "proposal.md",
+        "comparison.json"
+      ],
+      "reviewProfiles": [
+        "performance",
+        "correctness"
+      ],
+      "qualityGates": [
+        "reproducible-baseline",
+        "no-correctness-regression"
+      ],
+      "inputs": [
+        "workload",
+        "resource goal"
+      ],
+      "outputs": [
+        "before/after comparison"
+      ],
+      "fixtures": [
+        "route:speed-up-endpoint"
+      ]
+    },
+    {
+      "id": "cleanup",
+      "title": "Codebase Cleanup",
+      "priority": "P0",
+      "status": "recipe",
+      "triggers": [
+        "dead code",
+        "unused code",
+        "unused dependencies",
+        "remove unused",
+        "clean up",
+        "cleanup",
+        "delete unused",
+        "prune"
+      ],
+      "keywords": [
+        "unused",
+        "dead",
+        "cleanup",
+        "prune",
+        "orphan",
+        "obsolete"
+      ],
+      "skills": {
+        "required": [
+          "backstage-hygiene"
+        ],
+        "conditional": {
+          "removal": [
+            "backstage-hygiene-cleanup"
+          ],
+          "dead-code": [
+            "backstage-hygiene-dead-code"
+          ]
+        }
+      },
+      "providers": [
+        "knip",
+        "fallow",
+        "jscpd"
+      ],
+      "stages": [
+        {
+          "id": "inventory",
+          "phase": "context",
+          "action": "hygiene.scan"
+        },
+        {
+          "id": "manifest",
+          "phase": "proposal",
+          "action": "hygiene.plan",
+          "dependsOn": [
+            "inventory"
+          ]
+        }
+      ],
+      "artifacts": [
+        "cleanup-manifest.json",
+        "consumer-evidence.json",
+        "protected-items.json",
+        "rollback.md"
+      ],
+      "reviewProfiles": [
+        "cleanup",
+        "compatibility"
+      ],
+      "qualityGates": [
+        "approved-deletion-manifest"
+      ],
+      "approval": "critical",
+      "inputs": [
+        "cleanup scope"
+      ],
+      "outputs": [
+        "verified deletion list"
+      ],
+      "fixtures": [
+        "route:remove-dead-code"
+      ]
+    },
+    {
+      "id": "refactoring",
+      "title": "Refactoring & Modernization",
+      "priority": "P0",
+      "status": "recipe",
+      "triggers": [
+        "refactor",
+        "restructure",
+        "modernize",
+        "migrate from",
+        "upgrade to",
+        "rewrite",
+        "extract a",
+        "simplify the code",
+        "reduce duplication",
+        "rename"
+      ],
+      "keywords": [
+        "refactor",
+        "refactoring",
+        "modernize",
+        "migrate",
+        "migration",
+        "upgrade",
+        "rewrite",
+        "simplify",
+        "rename"
+      ],
+      "skills": {
+        "required": [
+          "backstage-refactor"
+        ],
+        "conditional": {
+          "modernize": [
+            "backstage-modernize"
+          ],
+          "migrate": [
+            "backstage-migrate"
+          ],
+          "duplicates": [
+            "backstage-find-duplicates"
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "behavior-baseline",
+          "phase": "context",
+          "action": "refactor.baselineContracts"
+        },
+        {
+          "id": "migration-plan",
+          "phase": "plan",
+          "action": "refactor.incrementalPlan",
+          "dependsOn": [
+            "behavior-baseline"
+          ]
+        }
+      ],
+      "artifacts": [
+        "dependency-map.json",
+        "compatibility-baseline",
+        "adr",
+        "migration-plan.md",
+        "regression-tests",
+        "rollback.md"
+      ],
+      "reviewProfiles": [
+        "architecture",
+        "compatibility",
+        "correctness"
+      ],
+      "qualityGates": [
+        "public-api-preserved-or-approved"
+      ],
+      "approval": "architecture",
+      "inputs": [
+        "target structure"
+      ],
+      "outputs": [
+        "behavior-preserving refactor"
+      ],
+      "fixtures": [
+        "route:refactor-module"
+      ]
+    },
+    {
+      "id": "testing",
+      "title": "Testing & Verification",
+      "priority": "P0",
+      "status": "recipe",
+      "triggers": [
+        "write tests",
+        "add tests",
+        "test coverage",
+        "unit tests",
+        "e2e tests",
+        "integration tests",
+        "flaky test",
+        "increase coverage"
+      ],
+      "keywords": [
+        "test",
+        "tests",
+        "coverage",
+        "flaky",
+        "e2e",
+        "assertion",
+        "spec"
+      ],
+      "skills": {
+        "required": [
+          "backstage-test"
+        ],
+        "conditional": {
+          "find": [
+            "backstage-find-tests"
+          ]
+        }
+      },
+      "providers": [
+        "playwright-cli"
+      ],
+      "stages": [
+        {
+          "id": "coverage-map",
+          "phase": "context",
+          "action": "testing.requirementCoverage"
+        },
+        {
+          "id": "run-tests",
+          "phase": "checks",
+          "action": "testing.run"
+        }
+      ],
+      "artifacts": [
+        "requirement-test-matrix.json",
+        "coverage-report",
+        "test-results",
+        "skipped-scopes.md"
+      ],
+      "reviewProfiles": [
+        "testing"
+      ],
+      "qualityGates": [
+        "real-exit-codes"
+      ],
+      "inputs": [
+        "changed code or requirements"
+      ],
+      "outputs": [
+        "tests with recorded results"
+      ],
+      "fixtures": [
+        "route:add-tests"
+      ]
+    },
+    {
+      "id": "database",
+      "title": "Database Engineering",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "database",
+        "schema change",
+        "migration",
+        "query plan",
+        "slow query",
+        "index",
+        "sql",
+        "deadlock",
+        "n+1",
+        "orm"
+      ],
+      "keywords": [
+        "database",
+        "sql",
+        "schema",
+        "table",
+        "column",
+        "query",
+        "index",
+        "postgres",
+        "sqlite",
+        "duckdb",
+        "vertica",
+        "migration"
+      ],
+      "pathHints": [
+        "\\.sql$",
+        "migrations?/"
+      ],
+      "skills": {
+        "required": [
+          "backstage-database"
+        ],
+        "conditional": {
+          "performance": [
+            "backstage-sql-performance"
+          ],
+          "schema": [
+            "backstage-hygiene-schema"
+          ]
+        }
+      },
+      "providers": [
+        "atlas",
+        "mssql-performance"
+      ],
+      "stages": [
+        {
+          "id": "schema-discovery",
+          "phase": "context",
+          "action": "database.readOnlyDiscovery"
+        },
+        {
+          "id": "disposable-dry-run",
+          "phase": "checks",
+          "action": "database.dryRunDisposable"
+        }
+      ],
+      "artifacts": [
+        "schema-diagram.md",
+        "migration-diff.sql",
+        "plan-comparison.json",
+        "integrity-checks",
+        "rollback-evidence"
+      ],
+      "reviewProfiles": [
+        "database",
+        "correctness"
+      ],
+      "qualityGates": [
+        "disposable-dry-run",
+        "rollback-plan"
+      ],
+      "approval": "critical",
+      "inputs": [
+        "target environment (disposable by default)"
+      ],
+      "outputs": [
+        "reviewed migration with rollback"
+      ],
+      "fixtures": [
+        "route:add-column"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security Engineering",
+      "priority": "P0",
+      "status": "recipe",
+      "triggers": [
+        "security",
+        "vulnerability",
+        "pentest",
+        "penetration test",
+        "threat model",
+        "secrets",
+        "auth",
+        "authentication",
+        "authorization",
+        "xss",
+        "sql injection",
+        "csrf",
+        "security audit",
+        "harden",
+        "oauth",
+        "login",
+        "sso",
+        "jwt",
+        "session management",
+        "permissions model"
+      ],
+      "keywords": [
+        "security",
+        "vulnerability",
+        "cve",
+        "exploit",
+        "auth",
+        "authentication",
+        "authorization",
+        "secret",
+        "secrets",
+        "injection",
+        "xss",
+        "csrf",
+        "harden",
+        "oauth",
+        "login",
+        "sso",
+        "jwt"
+      ],
+      "skills": {
+        "required": [
+          "backstage-security"
+        ],
+        "conditional": {
+          "privacy": [
+            "backstage-privacy"
+          ]
+        }
+      },
+      "providers": [
+        "security-audit",
+        "strix"
+      ],
+      "stages": [
+        {
+          "id": "threat-model",
+          "phase": "requirements",
+          "action": "security.threatModel"
+        },
+        {
+          "id": "static-scans",
+          "phase": "checks",
+          "action": "security.staticScan"
+        },
+        {
+          "id": "active-assessment",
+          "phase": "checks",
+          "action": "security.strixAssessment",
+          "dependsOn": [
+            "static-scans"
+          ],
+          "when": "authorized-active-test"
+        },
+        {
+          "id": "revalidation",
+          "phase": "checks",
+          "action": "security.revalidate",
+          "dependsOn": [
+            "static-scans"
+          ]
+        }
+      ],
+      "artifacts": [
+        "authorization-record.json",
+        "threat-model.md",
+        "scan-evidence",
+        "finding-register.json",
+        "remediation-proposal.md",
+        "revalidation-results",
+        "residual-risk.md"
+      ],
+      "reviewProfiles": [
+        "security"
+      ],
+      "qualityGates": [
+        "no-critical-unresolved-security-findings",
+        "static-before-active"
+      ],
+      "approval": "critical",
+      "inputs": [
+        "threat boundary",
+        "authorized target (active tests only)"
+      ],
+      "outputs": [
+        "normalized finding register",
+        "residual risk"
+      ],
+      "fixtures": [
+        "route:security-audit",
+        "route:pentest-production-denied"
+      ]
+    },
+    {
+      "id": "documentation",
+      "title": "Documentation Engineering",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "documentation",
+        "write docs",
+        "update the docs",
+        "readme",
+        "changelog",
+        "api docs",
+        "onboarding guide",
+        "runbook",
+        "document this"
+      ],
+      "keywords": [
+        "docs",
+        "documentation",
+        "readme",
+        "changelog",
+        "guide",
+        "runbook",
+        "document"
+      ],
+      "skills": {
+        "required": [
+          "backstage-document"
+        ],
+        "conditional": {
+          "readme": [
+            "backstage-readme"
+          ],
+          "api": [
+            "backstage-document-api"
+          ],
+          "diagram": [
+            "backstage-diagram"
+          ],
+          "sync": [
+            "backstage-document-sync"
+          ]
+        }
+      },
+      "providers": [
+        "grounded-docs",
+        "ms-learn",
+        "mermaid",
+        "cspell",
+        "markdownlint",
+        "lychee",
+        "pandoc"
+      ],
+      "stages": [
+        {
+          "id": "docs-facts",
+          "phase": "context",
+          "action": "docs.inspectBehavior"
+        },
+        {
+          "id": "docs-validate",
+          "phase": "checks",
+          "action": "docs.validate"
+        }
+      ],
+      "artifacts": [
+        "docs",
+        "diagrams",
+        "link-example-report.json",
+        "drift-findings.json"
+      ],
+      "reviewProfiles": [
+        "documentation"
+      ],
+      "qualityGates": [
+        "docs-validate",
+        "no-invented-commands"
+      ],
+      "simulation": "offered",
+      "inputs": [
+        "audience",
+        "behavior to document"
+      ],
+      "outputs": [
+        "validated docs"
+      ],
+      "fixtures": [
+        "route:write-docs"
+      ]
+    },
+    {
+      "id": "code-review",
+      "title": "Independent Code Review",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "review my code",
+        "code review",
+        "review this pr",
+        "review the diff",
+        "review changes",
+        "audit this change"
+      ],
+      "keywords": [
+        "review",
+        "pr",
+        "diff",
+        "pull request"
+      ],
+      "skills": {
+        "required": [
+          "backstage-review"
+        ]
+      },
+      "providers": [
+        "egm"
+      ],
+      "stages": [
+        {
+          "id": "semantic-diff",
+          "phase": "context",
+          "action": "review.scopeDiff"
+        }
+      ],
+      "artifacts": [
+        "findings.json",
+        "resolution-history.json",
+        "review-evidence"
+      ],
+      "reviewProfiles": [
+        "correctness",
+        "security",
+        "performance",
+        "testing"
+      ],
+      "qualityGates": [
+        "independent-review-provenance"
+      ],
+      "inputs": [
+        "diff or base ref"
+      ],
+      "outputs": [
+        "prioritized findings"
+      ],
+      "fixtures": [
+        "route:review-pr"
+      ]
+    },
+    {
+      "id": "feature-discovery",
+      "title": "Feature Discovery & Innovation",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "feature ideas",
+        "what features",
+        "brainstorm features",
+        "competitor",
+        "roadmap",
+        "innovation",
+        "opportunities",
+        "what should we build next",
+        "product direction",
+        "onboarding approach",
+        "compare concepts",
+        "which approach",
+        "feature alternatives",
+        "which feature"
+      ],
+      "keywords": [
+        "ideas",
+        "brainstorm",
+        "roadmap",
+        "opportunity",
+        "competitors",
+        "innovation",
+        "discovery",
+        "onboarding",
+        "concepts",
+        "alternatives"
+      ],
+      "skills": {
+        "required": [
+          "backstage-spec-brainstorm"
+        ],
+        "conditional": {
+          "explore": [
+            "backstage-explore"
+          ]
+        }
+      },
+      "providers": [
+        "agent-reach"
+      ],
+      "stages": [
+        {
+          "id": "product-inventory",
+          "phase": "context",
+          "action": "discovery.inventory"
+        },
+        {
+          "id": "opportunity-ranking",
+          "phase": "plan",
+          "action": "discovery.rank",
+          "dependsOn": [
+            "product-inventory"
+          ]
+        }
+      ],
+      "artifacts": [
+        "opportunity-backlog.json",
+        "feasibility.md",
+        "roadmap.md",
+        "concepts"
+      ],
+      "reviewProfiles": [
+        "requirements",
+        "completeness"
+      ],
+      "qualityGates": [
+        "cited-research",
+        "assumptions-labeled"
+      ],
+      "research": "recommended",
+      "simulation": "offered",
+      "inputs": [
+        "product area"
+      ],
+      "outputs": [
+        "evidence-based opportunity backlog"
+      ],
+      "fixtures": [
+        "route:feature-ideas",
+        "simulation:feature-discovery-pilot"
+      ]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps & Infrastructure",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "deploy",
+        "deployment",
+        "ci/cd",
+        "pipeline",
+        "docker",
+        "dockerfile",
+        "kubernetes",
+        "helm",
+        "terraform",
+        "infrastructure",
+        "argo cd",
+        "flux",
+        "traefik"
+      ],
+      "keywords": [
+        "deploy",
+        "docker",
+        "kubernetes",
+        "k8s",
+        "helm",
+        "ci",
+        "pipeline",
+        "infrastructure",
+        "terraform",
+        "container"
+      ],
+      "pathHints": [
+        "Dockerfile$",
+        "\\.ya?ml$",
+        "\\.tf$"
+      ],
+      "skills": {
+        "required": [
+          "backstage-devops"
+        ]
+      },
+      "stages": [
+        {
+          "id": "topology-discovery",
+          "phase": "context",
+          "action": "devops.discover"
+        },
+        {
+          "id": "dry-run",
+          "phase": "checks",
+          "action": "devops.dryRun"
+        }
+      ],
+      "artifacts": [
+        "topology.md",
+        "manifest-diff",
+        "resource-estimates.json",
+        "dry-run.log",
+        "rollback-plan.md",
+        "smoke-evidence"
+      ],
+      "reviewProfiles": [
+        "infrastructure",
+        "security"
+      ],
+      "qualityGates": [
+        "dry-run-before-apply"
+      ],
+      "approval": "critical",
+      "inputs": [
+        "target environment"
+      ],
+      "outputs": [
+        "dry-run plan and rollback"
+      ],
+      "fixtures": [
+        "route:deploy-production"
+      ]
+    },
+    {
+      "id": "api",
+      "title": "API Engineering",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "openapi",
+        "api contract",
+        "breaking change",
+        "rest api",
+        "graphql",
+        "grpc",
+        "websocket",
+        "sse",
+        "rate limit",
+        "api versioning",
+        "api design"
+      ],
+      "keywords": [
+        "api",
+        "openapi",
+        "swagger",
+        "graphql",
+        "grpc",
+        "endpoint",
+        "endpoints",
+        "contract",
+        "rest"
+      ],
+      "skills": {
+        "required": [
+          "backstage-feature"
+        ],
+        "conditional": {
+          "docs": [
+            "backstage-document-api"
+          ],
+          "impact": [
+            "backstage-impact"
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "endpoint-inventory",
+          "phase": "context",
+          "action": "api.contracts"
+        },
+        {
+          "id": "breaking-change-diff",
+          "phase": "checks",
+          "action": "api.compatibility"
+        }
+      ],
+      "artifacts": [
+        "openapi-diff.json",
+        "mock-docs",
+        "client",
+        "contract-tests",
+        "compatibility-report.md"
+      ],
+      "reviewProfiles": [
+        "compatibility",
+        "security"
+      ],
+      "qualityGates": [
+        "no-unapproved-breaking-change"
+      ],
+      "approval": "architecture",
+      "simulation": "offered",
+      "inputs": [
+        "endpoint scope"
+      ],
+      "outputs": [
+        "contract diff and tests"
+      ],
+      "fixtures": [
+        "route:api-breaking-change"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility Engineering",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "accessibility",
+        "a11y",
+        "wcag",
+        "screen reader",
+        "keyboard navigation",
+        "contrast",
+        "aria",
+        "focus order"
+      ],
+      "keywords": [
+        "accessibility",
+        "a11y",
+        "wcag",
+        "aria",
+        "contrast",
+        "keyboard",
+        "screenreader"
+      ],
+      "skills": {
+        "required": [
+          "backstage-accessibility"
+        ],
+        "conditional": {
+          "motion-review": [
+            "emil-skills:review-animations"
+          ],
+          "testing": [
+            "backstage-accessibility-testing"
+          ]
+        }
+      },
+      "providers": [
+        "accessibility-agents",
+        "agent-browser"
+      ],
+      "stages": [
+        {
+          "id": "a11y-scan",
+          "phase": "context",
+          "action": "accessibility.scan"
+        },
+        {
+          "id": "rendered-checks",
+          "phase": "checks",
+          "action": "accessibility.renderedStates"
+        }
+      ],
+      "artifacts": [
+        "issue-report.json",
+        "fixes",
+        "browser-evidence",
+        "manual-checks.md"
+      ],
+      "reviewProfiles": [
+        "accessibility"
+      ],
+      "qualityGates": [
+        "rendered-evidence",
+        "manual-checks-listed"
+      ],
+      "simulation": "offered",
+      "inputs": [
+        "pages or components"
+      ],
+      "outputs": [
+        "issue report with remaining manual checks"
+      ],
+      "fixtures": [
+        "route:a11y-audit"
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependency Management",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "upgrade dependencies",
+        "update packages",
+        "dependency update",
+        "outdated packages",
+        "npm audit",
+        "vulnerable dependency",
+        "lockfile",
+        "bump version of"
+      ],
+      "keywords": [
+        "dependency",
+        "dependencies",
+        "package",
+        "packages",
+        "lockfile",
+        "upgrade",
+        "outdated",
+        "bump"
+      ],
+      "skills": {
+        "required": [
+          "backstage-hygiene-dependencies"
+        ],
+        "conditional": {
+          "licenses": [
+            "backstage-compliance-licenses"
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "dependency-inventory",
+          "phase": "context",
+          "action": "dependencies.inventory"
+        },
+        {
+          "id": "lockfile-diff",
+          "phase": "checks",
+          "action": "dependencies.lockfileDiff"
+        }
+      ],
+      "artifacts": [
+        "dependency-manifest.json",
+        "update-plan.md",
+        "lockfile-diff",
+        "vulnerability-license-report.json",
+        "compatibility-tests"
+      ],
+      "reviewProfiles": [
+        "compatibility",
+        "security"
+      ],
+      "qualityGates": [
+        "no-unapproved-install",
+        "lifecycle-scripts-controlled"
+      ],
+      "approval": "critical",
+      "inputs": [
+        "packages in scope"
+      ],
+      "outputs": [
+        "minimal update plan"
+      ],
+      "fixtures": [
+        "route:upgrade-deps"
+      ]
+    },
+    {
+      "id": "privacy-compliance",
+      "title": "Privacy & Compliance",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "gdpr",
+        "ccpa",
+        "hipaa",
+        "pci",
+        "privacy",
+        "personal data",
+        "data retention",
+        "consent",
+        "compliance",
+        "soc 2",
+        "data subject"
+      ],
+      "keywords": [
+        "privacy",
+        "compliance",
+        "gdpr",
+        "ccpa",
+        "hipaa",
+        "consent",
+        "retention",
+        "pii",
+        "regulation"
+      ],
+      "skills": {
+        "required": [
+          "backstage-privacy",
+          "backstage-compliance"
+        ],
+        "conditional": {
+          "map": [
+            "backstage-privacy-map"
+          ]
+        }
+      },
+      "providers": [
+        "privacy-compliance",
+        "compliance-auditor"
+      ],
+      "stages": [
+        {
+          "id": "data-inventory",
+          "phase": "context",
+          "action": "compliance.inventory"
+        },
+        {
+          "id": "evidence-checklist",
+          "phase": "checks",
+          "action": "compliance.evidence"
+        }
+      ],
+      "artifacts": [
+        "data-inventory.json",
+        "privacy-risk-register.json",
+        "source-backed-requirements.md",
+        "remediation.md",
+        "residual-uncertainty.md"
+      ],
+      "reviewProfiles": [
+        "compliance",
+        "security"
+      ],
+      "qualityGates": [
+        "no-compliance-claims",
+        "legal-review-required"
+      ],
+      "approval": "critical",
+      "simulation": "offered",
+      "inputs": [
+        "confirmed frameworks"
+      ],
+      "outputs": [
+        "evidence toward controls"
+      ],
+      "fixtures": [
+        "route:gdpr-review"
+      ]
+    },
+    {
+      "id": "reliability",
+      "title": "Reliability & Resilience",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "reliability",
+        "resilience",
+        "retry",
+        "circuit breaker",
+        "timeout handling",
+        "graceful shutdown",
+        "failover",
+        "slo",
+        "error budget",
+        "chaos",
+        "fault injection",
+        "outage"
+      ],
+      "keywords": [
+        "reliability",
+        "resilience",
+        "retry",
+        "retries",
+        "timeout",
+        "failover",
+        "slo",
+        "outage",
+        "idempotency"
+      ],
+      "skills": {
+        "required": [
+          "backstage-observability"
+        ],
+        "conditional": {
+          "load": [
+            "backstage-load-test"
+          ],
+          "debug": [
+            "backstage-debug"
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "failure-modes",
+          "phase": "context",
+          "action": "reliability.failureModes"
+        },
+        {
+          "id": "fault-tests",
+          "phase": "checks",
+          "action": "reliability.disposableFaultTests"
+        }
+      ],
+      "artifacts": [
+        "failure-mode-matrix.json",
+        "recovery-plan.md",
+        "fault-test-results",
+        "limitations.md"
+      ],
+      "reviewProfiles": [
+        "infrastructure",
+        "correctness"
+      ],
+      "qualityGates": [
+        "disposable-environment-only"
+      ],
+      "simulation": "offered",
+      "inputs": [
+        "critical dependencies"
+      ],
+      "outputs": [
+        "failure-mode matrix and measured recovery"
+      ],
+      "fixtures": [
+        "route:add-retries"
+      ]
+    },
+    {
+      "id": "release",
+      "title": "Release Engineering",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "release",
+        "publish",
+        "cut a release",
+        "version bump",
+        "ship it",
+        "release notes",
+        "tag a release"
+      ],
+      "keywords": [
+        "release",
+        "publish",
+        "version",
+        "changelog",
+        "tag",
+        "ship"
+      ],
+      "skills": {
+        "required": [
+          "backstage-release"
+        ]
+      },
+      "stages": [
+        {
+          "id": "readiness",
+          "phase": "checks",
+          "action": "release.readinessManifest"
+        }
+      ],
+      "artifacts": [
+        "release-readiness.json",
+        "artifact-hashes.json",
+        "approvals",
+        "change-notes.md",
+        "rollback.md"
+      ],
+      "reviewProfiles": [
+        "final-verification",
+        "security"
+      ],
+      "qualityGates": [
+        "authorized-publish",
+        "no-critical-unresolved-findings"
+      ],
+      "approval": "critical",
+      "simulation": "offered",
+      "inputs": [
+        "release scope"
+      ],
+      "outputs": [
+        "readiness manifest"
+      ],
+      "fixtures": [
+        "route:publish-release"
+      ]
+    },
+    {
+      "id": "observability",
+      "title": "Observability Engineering",
+      "priority": "P2",
+      "status": "recipe",
+      "triggers": [
+        "observability",
+        "logging",
+        "metrics",
+        "tracing",
+        "opentelemetry",
+        "alerts",
+        "dashboards",
+        "correlation id"
+      ],
+      "keywords": [
+        "observability",
+        "logs",
+        "logging",
+        "metrics",
+        "tracing",
+        "telemetry",
+        "otel",
+        "alerting"
+      ],
+      "skills": {
+        "required": [
+          "backstage-observability"
+        ]
+      },
+      "stages": [
+        {
+          "id": "signal-inventory",
+          "phase": "context",
+          "action": "observability.inventory"
+        },
+        {
+          "id": "fixture-events",
+          "phase": "checks",
+          "action": "observability.fixtureEvents"
+        }
+      ],
+      "artifacts": [
+        "instrumentation-coverage.json",
+        "dashboard-alert-config",
+        "sample-trace",
+        "overhead-baseline.json"
+      ],
+      "reviewProfiles": [
+        "infrastructure",
+        "performance"
+      ],
+      "qualityGates": [
+        "fixture-signal-emitted"
+      ],
+      "inputs": [
+        "services in scope"
+      ],
+      "outputs": [
+        "instrumentation coverage"
+      ],
+      "fixtures": [
+        "route:add-tracing"
+      ]
+    },
+    {
+      "id": "cost",
+      "title": "Cost & Resource Optimization",
+      "priority": "P2",
+      "status": "recipe",
+      "triggers": [
+        "reduce cost",
+        "cloud cost",
+        "rightsizing",
+        "resource usage",
+        "cut spend",
+        "cheaper hosting",
+        "quota"
+      ],
+      "keywords": [
+        "cost",
+        "costs",
+        "spend",
+        "rightsizing",
+        "billing",
+        "quota",
+        "resources"
+      ],
+      "skills": {
+        "required": [
+          "backstage-performance"
+        ],
+        "conditional": {
+          "profile": [
+            "backstage-profile"
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "resource-baseline",
+          "phase": "context",
+          "action": "cost.resourceBaseline"
+        },
+        {
+          "id": "measured-comparison",
+          "phase": "checks",
+          "action": "cost.compare"
+        }
+      ],
+      "artifacts": [
+        "resource-baseline.json",
+        "scenario-analysis.md",
+        "optimization-plan.md",
+        "measured-comparison.json"
+      ],
+      "reviewProfiles": [
+        "performance",
+        "infrastructure"
+      ],
+      "qualityGates": [
+        "no-unmeasured-savings-claims"
+      ],
+      "inputs": [
+        "current resources and approved pricing"
+      ],
+      "outputs": [
+        "scenario analysis"
+      ],
+      "fixtures": [
+        "route:reduce-cost"
+      ]
+    },
+    {
+      "id": "i18n",
+      "title": "Internationalization",
+      "priority": "P2",
+      "status": "recipe",
+      "triggers": [
+        "internationalization",
+        "i18n",
+        "localization",
+        "l10n",
+        "translate the app",
+        "rtl",
+        "locale",
+        "pluralization",
+        "time zones"
+      ],
+      "keywords": [
+        "i18n",
+        "l10n",
+        "locale",
+        "locales",
+        "translation",
+        "translations",
+        "rtl",
+        "localize"
+      ],
+      "skills": {
+        "required": [
+          "backstage-frontend"
+        ],
+        "conditional": {
+          "content": [
+            "backstage-accessibility-content"
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "string-inventory",
+          "phase": "context",
+          "action": "i18n.hardcodedStrings"
+        },
+        {
+          "id": "locale-tests",
+          "phase": "checks",
+          "action": "i18n.representativeLocales"
+        }
+      ],
+      "artifacts": [
+        "locale-coverage.json",
+        "translation-changes",
+        "rtl-screenshots",
+        "formatting-tests"
+      ],
+      "reviewProfiles": [
+        "ux",
+        "accessibility"
+      ],
+      "qualityGates": [
+        "human-review-for-uncertain-translations"
+      ],
+      "inputs": [
+        "target locales"
+      ],
+      "outputs": [
+        "locale coverage"
+      ],
+      "fixtures": [
+        "route:add-i18n"
+      ]
+    },
+    {
+      "id": "game",
+      "title": "Game Development",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "game",
+        "godot",
+        "gameplay",
+        "player controller",
+        "level design",
+        "terrain",
+        "voxel",
+        "physics",
+        "particles",
+        "vfx",
+        "game ui",
+        "hud",
+        "npc",
+        "multiplayer game",
+        "game economy",
+        "playtest"
+      ],
+      "keywords": [
+        "game",
+        "godot",
+        "gdscript",
+        "gameplay",
+        "player",
+        "terrain",
+        "voxel",
+        "jolt",
+        "effekseer",
+        "sprite",
+        "scene",
+        "npc",
+        "level"
+      ],
+      "pathHints": [
+        "project\\.godot$",
+        "\\.gd$",
+        "\\.tscn$",
+        "\\.tres$"
+      ],
+      "stacks": [
+        "godot"
+      ],
+      "skills": {
+        "required": [
+          "backstage-game"
+        ],
+        "conditional": {
+          "performance": [
+            "backstage-performance"
+          ],
+          "game-ui-motion": [
+            "emil-skills:emil-design-eng"
+          ]
+        }
+      },
+      "providers": [
+        "godot",
+        "jolt-physics",
+        "terrain3d",
+        "godot-voxel",
+        "effekseer",
+        "effekseer-godot4",
+        "lemo-opuscar"
+      ],
+      "stages": [
+        {
+          "id": "game-design-document",
+          "phase": "requirements",
+          "action": "game.designDocument"
+        },
+        {
+          "id": "provider-selection",
+          "phase": "plan",
+          "action": "game.selectProviders",
+          "dependsOn": [
+            "game-design-document"
+          ]
+        },
+        {
+          "id": "vertical-slice",
+          "phase": "proposal",
+          "action": "game.playableVerticalSlice",
+          "dependsOn": [
+            "provider-selection"
+          ]
+        },
+        {
+          "id": "engine-measurements",
+          "phase": "checks",
+          "action": "game.headlessTestsAndProfile"
+        },
+        {
+          "id": "export-validation",
+          "phase": "checks",
+          "action": "game.exportValidation",
+          "dependsOn": [
+            "engine-measurements"
+          ]
+        }
+      ],
+      "artifacts": [
+        "game-design-document.md",
+        "plugin-lock.json",
+        "approved-prototype",
+        "scene-asset-graph.json",
+        "license-manifest.json",
+        "gameplay-tests",
+        "resource-benchmark.json",
+        "export-evidence"
+      ],
+      "reviewProfiles": [
+        "game-design",
+        "game-performance"
+      ],
+      "qualityGates": [
+        "playable-preview-approved",
+        "export-validated"
+      ],
+      "approval": "design",
+      "simulation": "offered",
+      "inputs": [
+        "genre, platform, performance budget"
+      ],
+      "outputs": [
+        "playable vertical slice with engine measurements"
+      ],
+      "prerequisites": [
+        "Godot editor/headless binary with matching export templates"
+      ],
+      "fixtures": [
+        "route:godot-terrain",
+        "route:web-app-not-game"
+      ]
+    },
+    {
+      "id": "creative-media",
+      "title": "Creative Media & Animation",
+      "priority": "P1",
+      "status": "recipe",
+      "triggers": [
+        "trailer",
+        "intro video",
+        "explainer video",
+        "motion graphics",
+        "animated video",
+        "cinematic",
+        "storyboard",
+        "promo video",
+        "render a video",
+        "title sequence"
+      ],
+      "keywords": [
+        "video",
+        "trailer",
+        "cinematic",
+        "storyboard",
+        "explainer",
+        "render",
+        "film",
+        "promo"
+      ],
+      "skills": {
+        "required": [
+          "backstage-creative-media"
+        ]
+      },
+      "providers": [
+        "lemo-opuscar"
+      ],
+      "stages": [
+        {
+          "id": "creative-brief",
+          "phase": "requirements",
+          "action": "media.brief"
+        },
+        {
+          "id": "storyboard",
+          "phase": "proposal",
+          "action": "media.storyboard",
+          "dependsOn": [
+            "creative-brief"
+          ]
+        },
+        {
+          "id": "draft-render",
+          "phase": "proposal",
+          "action": "media.draftRender",
+          "dependsOn": [
+            "storyboard"
+          ]
+        },
+        {
+          "id": "playback-check",
+          "phase": "checks",
+          "action": "media.verifyRender"
+        }
+      ],
+      "artifacts": [
+        "creative-brief.md",
+        "style-reference",
+        "storyboard.md",
+        "draft",
+        "approved-render-hash",
+        "source",
+        "final-asset",
+        "playback-check.json",
+        "licensing-manifest.json"
+      ],
+      "reviewProfiles": [
+        "ui-design",
+        "compliance"
+      ],
+      "qualityGates": [
+        "storyboard-approved",
+        "render-verified",
+        "asset-licenses-recorded"
+      ],
+      "approval": "design",
+      "simulation": "offered",
+      "inputs": [
+        "brief, audience, duration, output size"
+      ],
+      "outputs": [
+        "approved render with source and license manifest"
+      ],
+      "prerequisites": [
+        "style-specific render tools such as FFmpeg, installed on demand"
+      ],
+      "fixtures": [
+        "route:make-trailer"
+      ]
+    }
+  ]
+}

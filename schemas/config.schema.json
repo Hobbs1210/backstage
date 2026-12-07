@@ -323,9 +323,12 @@
       "properties": {
         "mode": {
           "enum": [
+            "off",
             "enrich",
             "nudge",
             "consult-unlock",
+            "workflow-required",
+            "strict",
             "deny"
           ]
         },
@@ -955,6 +958,428 @@
                 "type": "string",
                 "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
               }
+            }
+          }
+        }
+      }
+    },
+    "orchestration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "routing": {
+          "enum": [
+            "adaptive",
+            "off"
+          ]
+        },
+        "autoActivateSkills": {
+          "type": "boolean"
+        },
+        "progressiveDisclosure": {
+          "type": "boolean"
+        },
+        "consultationTtlMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        },
+        "elephantGoldfish": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maxRounds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "freshContext": {
+              "enum": [
+                "required",
+                "preferred"
+              ]
+            },
+            "isolationUnavailable": {
+              "enum": [
+                "report-and-block-when-required",
+                "report"
+              ]
+            },
+            "incrementalReview": {
+              "type": "boolean"
+            }
+          }
+        },
+        "research": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "provider": {
+              "enum": [
+                "agent-reach",
+                "none"
+              ]
+            },
+            "activation": {
+              "enum": [
+                "adaptive",
+                "off"
+              ]
+            },
+            "authenticatedSources": {
+              "enum": [
+                "deny",
+                "opt-in"
+              ]
+            },
+            "allowedDomains": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "cacheHours": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 720
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        },
+        "simulation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "provider": {
+              "enum": [
+                "mirofish",
+                "mirofish-local",
+                "go-mirofish",
+                "fixture"
+              ]
+            },
+            "activation": {
+              "enum": [
+                "adaptive",
+                "off"
+              ]
+            },
+            "externalFallback": {
+              "enum": [
+                "require-approval",
+                "deny"
+              ]
+            },
+            "approvedEndpoints": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "idleTimeoutSeconds": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 3600
+            },
+            "profiles": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "micro": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxAgents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "maxRounds": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30
+                    },
+                    "requireApproval": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "lightweight": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxAgents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "maxRounds": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30
+                    },
+                    "requireApproval": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "standard": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxAgents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "maxRounds": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30
+                    },
+                    "requireApproval": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "advanced": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxAgents": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "maxRounds": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30
+                    },
+                    "requireApproval": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "budget": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "maxTokens": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "maxCostUsd": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "maxWallSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 86400
+                },
+                "maxConcurrency": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 64
+                },
+                "maxMemoryMb": {
+                  "type": "integer",
+                  "minimum": 64,
+                  "maximum": 262144
+                },
+                "maxDiskMb": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1048576
+                }
+              }
+            }
+          }
+        },
+        "gateway": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "idleTimeoutSeconds": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 3600
+            },
+            "maxOutputBytes": {
+              "type": "integer",
+              "minimum": 1024,
+              "maximum": 10000000
+            }
+          }
+        },
+        "codeMode": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "runtime": {
+              "enum": [
+                "isolated",
+                "off"
+              ]
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 600
+            },
+            "memoryLimitMb": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 4096
+            },
+            "maxParallelOperations": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            "maxToolCalls": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "maxOutputBytes": {
+              "type": "integer",
+              "minimum": 1024,
+              "maximum": 10000000
+            }
+          }
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "bootstrapTokens": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 4000
+            },
+            "discoveryTokens": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 20000
+            },
+            "toolResponseTokens": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 50000
+            }
+          }
+        },
+        "security": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "strix": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "budgetMinutes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1440
+                },
+                "maxCostUsd": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "design": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "motion": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "activation": {
+                  "enum": [
+                    "adaptive",
+                    "off"
+                  ]
+                },
+                "reducedMotion": {
+                  "enum": [
+                    "required"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "game": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defaultEngine": {
+              "enum": [
+                "godot"
+              ]
+            },
+            "targetFps": {
+              "type": "integer",
+              "minimum": 15,
+              "maximum": 240
+            }
+          }
+        },
+        "creativeMedia": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "provider": {
+              "enum": [
+                "lemo-opuscar",
+                "none"
+              ]
+            }
+          }
+        },
+        "studio": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
             }
           }
         }

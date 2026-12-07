@@ -218,7 +218,7 @@ test("mixed framework packages retain separate declarations and resolved npm ver
   );
 });
 test("registry pins, qualified IDs and performance routing", () => {
-  expect(catalog).toHaveLength(55);
+  expect(catalog).toHaveLength(68);
   for (const e of catalog) {
     expect(e.revision).toMatch(/^[0-9a-f]{40}$/);
     expect(e.source).toStartWith("https://github.com/");
@@ -423,7 +423,7 @@ test("MCP protocol exposes 9 read-only tools, negotiates protocol and validates 
     .map((l) => JSON.parse(l));
   expect(res[0].result.protocolVersion).toBe("2025-03-26");
   expect(res[0].result.serverInfo.version).toBe(VERSION);
-  expect(res[1].result.tools).toHaveLength(18);
+  expect(res[1].result.tools).toHaveLength(19);
   expect(res[2].result.content[0].text).toContain("file.ts");
   expect(res[3].error.code).toBe(-32602);
   expect(res[4].result.content[0].text).toContain('"boundaries"');

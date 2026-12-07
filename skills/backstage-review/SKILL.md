@@ -18,6 +18,10 @@ Reviewing a diff, branch, or pull request for bugs, regressions, security issues
 5. Report confirmed findings with severity, file path, line number, concrete consequence, and reproduction/evidence.
 6. Label unverified suspicions separately from confirmed defects; record independent review only when actually observed.
 
+## Motion
+
+When the diff adds or changes animation or transitions, review it with `review-animations` (`backstage registry inspect emil-skills`). Check durations against the project's motion tokens (starting points: 80–120 ms press, 100–180 ms hover, 150–200 ms simple controls, 200–350 ms overlays, 250–400 ms page transitions), native-first implementation (CSS, Web Animations API, View Transitions), `prefers-reduced-motion` support, interruptibility, no input blocking, compositor-friendly properties, and cleanup of timers, animations, and listeners. Ask for reduced-motion, interruption, and frame-trace evidence instead of accepting "looks smooth".
+
 ## Gates and approvals
 
 Code review is read-only. Do not modify code during review unless explicitly asked to fix findings.
@@ -29,4 +33,5 @@ Structured review summary distinguishing verified findings, residual risks, and 
 ## Upstream and local fallback
 
 - Pinned upstream reference: `backstage registry inspect addy` (upstream content stays in its source repository).
+- Motion skills: `backstage registry inspect emil-skills` (`emil-design-eng`, `improve-animations`, `review-animations`; upstream content stays in its source repository).
 - Local fallback: Uses local `git diff`, `backstage validate`, and native search without external review services.

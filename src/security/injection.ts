@@ -57,6 +57,25 @@ function visibleCodepoints(text: string) {
     .join(" ");
 }
 
+/**
+ * Rule matches regardless of the MCP output toggle. Policy decisions (routing) must
+ * not depend on an environment variable an agent can set on its own command line.
+ */
+export function detectInjection(text: string): InjectionFinding[] {
+  const findings: InjectionFinding[] = [];
+  for (const rule of RULES) {
+    rule.pattern.lastIndex = 0;
+    for (const m of [...text.matchAll(rule.pattern)].slice(0, 6))
+      findings.push({
+        rule: rule.id,
+        severity: rule.severity,
+        excerpt: String(m[0]).slice(0, 120),
+      });
+    rule.pattern.lastIndex = 0;
+  }
+  return findings;
+}
+
 export function isSanitizeEnabled(): boolean {
   return process.env.BACKSTAGE_MCP_SANITIZE !== "0";
 }

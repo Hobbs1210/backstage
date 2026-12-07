@@ -115,13 +115,13 @@ Without `key`, Backstage uses Git's SSH signing key (`gpg.format=ssh` and `user.
 
 | Command | Summary |
 | --- | --- |
-| `backstage skills list\|presets\|inspect <name>` | Browse all 121 built-in skills (including `backstage-cli`), inspect a skill, or view the 12 curated presets |
+| `backstage skills list\|presets\|inspect <name>` | Browse all 123 built-in skills (including `backstage-cli`), inspect a skill, or view the 14 curated presets |
 | `backstage skills enable <name>\|--preset <preset> [--apply]` | Enable individual skills or a preset in `backstage.yaml` |
 | `backstage skills disable <name> [--apply]` | Disable a skill in `backstage.yaml` |
 | `backstage skills update [--apply]` | Reconcile enabled skills after a Backstage update |
-| `backstage profiles list\|detect\|inspect <name>` | Inspect all 50 profiles or show profiles auto-detected for the repository |
+| `backstage profiles list\|detect\|inspect <name>` | Inspect all 51 profiles or show profiles auto-detected for the repository |
 | `backstage profiles enable\|disable <name> [--apply]` | Explicitly enable or suppress a profile in `backstage.yaml` |
-| `backstage registry list\|inspect <id>\|check-updates [id]` | Inspect the 55 SHA-pinned upstream sources or opt into checking upstream updates |
+| `backstage registry list\|inspect <id>\|check-updates [id]` | Inspect the 68 SHA-pinned upstream sources or opt into checking upstream updates |
 | `backstage plugins list` | List plugin-capable pinned entries (including `egm`, `superpowers`, `dotnet`, `vercel`, `astryx`, `mattpocock-skills`, and `interview-me`) |
 | `backstage plugins plan\|install <id> --agent CLIENT [--apply --approve DIGEST]` | Inspect native host marketplace plans or install supported plugins (e.g., Codex EGM) |
 | `backstage install [id] [--apply --approve DIGEST]` | Install isolated npm tool recipes (`skills`, `cspell`, `markdownlint`, `playwright-cli`, `mermaid`) with integrity locks |
@@ -222,6 +222,30 @@ Without `key`, Backstage uses Git's SSH signing key (`gpg.format=ssh` and `user.
 | `backstage benchmark list\|run [--scenario NAME] [--approve DIGEST]` | List or run built-in (`synthetic-startup`) or custom `backstage.yaml` benchmarks |
 | `backstage load-test plan\|run\|report [--scenario NAME] [--approve DIGEST]` | Run loopback-only HTTP load tests (`127.0.0.1` / `localhost` only; remote URLs rejected) |
 
+### Orchestration (Backstage 2)
+
+See [Orchestration](orchestration.md) for the model behind these commands.
+
+| Command | Purpose |
+| --- | --- |
+| `backstage route <request> [--explain] [--engine ID] [--execution P] [--path F] [--apply]` | Route a request; `--apply` issues a task-scoped consultation receipt |
+| `backstage engines list \| inspect <id> \| validate` | The 27-engine registry and its validation |
+| `backstage workflows plan <request> [--simulate]` · `workflows explain <engine>` | Composed lifecycle DAG for a request, or an engine across all profiles |
+| `backstage workflows run <request> [--task ID] [--apply]` · `workflows runs` | Create a checkpointed run (dry run without `--apply`); list runs |
+| `backstage workflows status\|show\|resume\|cancel run-ID` | Inspect, resume after an interruption, or cancel a run |
+| `backstage workflows advance run-ID --stage S [--artifact F] [--evidence F] [--outcome start\|verified\|failed\|completed_with_limitations\|blocked] [--confirm-write] [--idempotency-key K]` | Record a stage transition |
+| `backstage review record run-ID --stage S --artifact F [--findings F.json] [--reviewer-profile P] [--provider X] [--session ID --isolation TEXT] [--author-session ID]` | Record a Goldfish review round against the artifact's SHA-256 |
+| `backstage review resolve run-ID <finding> --resolution fixed\|accepted\|rejected\|verified --note TEXT` · `review findings\|gate run-ID [--stage S]` | Resolve findings; inspect the ledger or the gate |
+| `backstage skills status\|explain\|doctor\|verify [origin:skill]` · `skills plan-install <origin:skill> [--from CHECKOUT]` | Skill readiness and composition diagnostics |
+| `backstage agents status\|capabilities\|doctor\|verify [--all]\|repair` | Client capability matrix and diagnostics (repair prints a plan) |
+| `backstage research plan\|run <question> [--provider agent-reach\|fixture --file F] [--domains a,b] [--authenticated] [--refresh]` · `research sources` · `research cache clear [KEY]` | Scoped, cited research |
+| `backstage simulation providers` · `simulation plan\|run --file request.json [--provider ID]` · `simulation status\|cancel\|report <id>` · `simulation compare <id> <id>` | Advisory simulation; `run` needs a human at the terminal |
+| `backstage security authorize --file F [--apply]` · `security authorizations` · `security assess plan\|run [--authorization ID] [--target URL] [--approve DIGEST]` · `security import FILE --format sarif\|gitleaks` · `security register` | Authorized Strix assessment and the finding register |
+| `backstage tools list [query] \| describe NAME \| health \| execute NAME [--args JSON] [--permissions a,b]` | Universal tool gateway (read permissions granted by default) |
+| `backstage codemode run --file pipeline.json [--permissions a,b]` · `codemode isolation` | Declarative pipelines; model-written code is refused |
+| `backstage benchmark routing` | Labeled routing benchmark (accuracy, latency) |
+| `backstage studio serve [--port N] \| status \| stop` | Read-only local Studio pilot on 127.0.0.1 |
+
 ---
 
 ## Agent Hooks
@@ -233,7 +257,7 @@ Without `key`, Backstage uses Git's SSH signing key (`gpg.format=ssh` and `user.
 - **Allow** prints nothing and exits `0`. Backstage never emits `permissionDecision: "allow"`, which would bypass the user's permission prompts.
 - A dispatcher error exits `1` (a visible, non-blocking hook error), so a broken hook never blocks every tool.
 
-The `PreToolUse` matcher is the anchored regex `^(?:Grep|Glob|Read|Bash|Edit|Write|MultiEdit|NotebookEdit|mcp__backstage-local__.*)$`. Claude Code treats any matcher containing characters other than letters, digits, `_`, `-`, spaces, `,` and `|` as an unanchored regex, so without the anchors `Read` would also match `ReadMcpResourceTool`. Each generated hook sets `timeout: 30` (seconds; Claude Code's default is 600). A Backstage MCP call or a `backstage context|search|impact|trace|map|contracts|memory|docs search` shell command records consultation for the session; `consult-unlock` gates `Grep`, `Glob`, `Read`, raw shell discovery (`rg`, `grep`, `find`, `cat` …), and edits until then. `--mode` and `agentHooks.mode` must be one of `enrich`, `nudge`, `consult-unlock`, `deny`, and generated commands are shell-quoted. Output shapes, matcher rules, and the timeout unit were checked against the Claude Code hooks reference (code.claude.com/docs/en/hooks) on 2026-12-04; re-check them after Claude Code upgrades.
+The `PreToolUse` matcher is the anchored regex `^(?:Grep|Glob|Read|Bash|Edit|Write|MultiEdit|NotebookEdit|mcp__backstage-local__.*)$`. Claude Code treats any matcher containing characters other than letters, digits, `_`, `-`, spaces, `,` and `|` as an unanchored regex, so without the anchors `Read` would also match `ReadMcpResourceTool`. Each generated hook sets `timeout: 30` (seconds; Claude Code's default is 600). A Backstage MCP call or a `backstage context|search|impact|trace|map|contracts|memory|docs search` shell command records consultation for the session; `consult-unlock` gates `Grep`, `Glob`, `Read`, raw shell discovery (`rg`, `grep`, `find`, `cat` …), and edits until then. `--mode` and `agentHooks.mode` must be one of `off`, `enrich`, `nudge`, `consult-unlock`, `workflow-required`, `strict`, `deny` (see [Orchestration](orchestration.md#clients-and-policy-modes)); `backstage route` also records consultation, and a valid consultation receipt from `backstage route "<request>" --apply` unlocks `consult-unlock`, `workflow-required`, and `strict`; and generated commands are shell-quoted. Output shapes, matcher rules, and the timeout unit were checked against the Claude Code hooks reference (code.claude.com/docs/en/hooks) on 2026-12-04; re-check them after Claude Code upgrades.
 
 ---
 
@@ -242,9 +266,9 @@ The `PreToolUse` matcher is the anchored regex `^(?:Grep|Glob|Read|Bash|Edit|Wri
 Opt into local MCP by setting `localMcp: true` in `backstage.yaml` and running `backstage sync --apply`. Backstage writes portable client entries pointing to `backstage mcp serve` over stdio.
 
 - **Protocol negotiation**: `2025-03-26` and `2024-11-05` (JSON-RPC 2.0, max request size 64 KiB).
-- **Access model**: Effect-homogeneous by default — 18 read-only tools are exposed out of the box (keeping `tools/list` under 8 KiB); 4 local write tools (`store_memory`, `refresh_index`, `record_feedback`, `lsp_enrich`) require explicit operator opt-in (`BACKSTAGE_ALLOW_MCP_WRITES=1` or `~/.config/backstage/preferences.yaml`). Every tool response supports `max_tokens`, `cursor`, `format` (`json` | `bcx`), `if_none_match` ETag 304 short-circuiting, opt-in push notifications (`notifications/subscribe` or `BACKSTAGE_MCP_NOTIFY=1`), prompt-injection screening (`_meta.backstage_security`, opt-out via `BACKSTAGE_MCP_SANITIZE=0`), and automatic spillover into the session ring buffer (`response_slice`).
+- **Access model**: Effect-homogeneous by default — 19 read-only tools are exposed out of the box (keeping `tools/list` under 8 KiB); 4 local write tools (`store_memory`, `refresh_index`, `record_feedback`, `lsp_enrich`) require explicit operator opt-in (`BACKSTAGE_ALLOW_MCP_WRITES=1` or `~/.config/backstage/preferences.yaml`). Every tool response supports `max_tokens`, `cursor`, `format` (`json` | `bcx`), `if_none_match` ETag 304 short-circuiting, opt-in push notifications (`notifications/subscribe` or `BACKSTAGE_MCP_NOTIFY=1`), prompt-injection screening (`_meta.backstage_security`, opt-out via `BACKSTAGE_MCP_SANITIZE=0`), and automatic spillover into the session ring buffer (`response_slice`).
 
-### MCP Tools (18 Read-Only Default + 4 Operator-Opt-In Writes)
+### MCP Tools (19 Read-Only Default + 4 Operator-Opt-In Writes)
 
 | Tool | Effect Class | Purpose |
 | --- | --- | --- |
@@ -256,6 +280,7 @@ Opt into local MCP by setting `localMcp: true` in `backstage.yaml` and running `
 | `impact_analysis` | `read` | Depth-3 blast radius, `testTargets`, `untestedSymbols`, and linked ADRs |
 | `map_architecture` | `read` | Map architecture boundaries, communities, and graph overview |
 | `workflow_status` | `read` | List local tasks or inspect a task by UUID |
+| `route_task` | `read` | Deterministic route decision for a request (engines, profile, risk, skills, gates, simulation/research offers) plus the composed stage order |
 | `quality_report` | `read` | Inspect the latest quality report or current quality plan |
 | `registry_inspect` | `read` | List pinned registry entries or inspect one entry by ID |
 | `audit_config` | `read` | Live-validate agent configs, paths, scripts, and hooks |

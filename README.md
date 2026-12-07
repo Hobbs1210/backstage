@@ -11,8 +11,8 @@
     <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-%3E%3D1.3.14-0B0E14?style=flat-square&logo=bun&logoColor=F5F6F8" alt="Bun >= 1.3.14" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2563EB?style=flat-square" alt="MIT License" /></a>
     <a href="#supported-ai-coding-clients"><img src="https://img.shields.io/badge/AI%20Clients-8%20Supported-111622?style=flat-square&labelColor=181F30" alt="8 AI Clients Supported" /></a>
-    <a href="docs/skills.md"><img src="https://img.shields.io/badge/Portable%20Skills-121%20Built--in-2563EB?style=flat-square&labelColor=111622" alt="121 Portable Skills" /></a>
-    <a href="docs/integrations.md"><img src="https://img.shields.io/badge/Registry-55%20SHA--Pinned-111622?style=flat-square&labelColor=181F30" alt="55 SHA-Pinned Upstream Sources" /></a>
+    <a href="docs/skills.md"><img src="https://img.shields.io/badge/Portable%20Skills-123%20Built--in-2563EB?style=flat-square&labelColor=111622" alt="123 Portable Skills" /></a>
+    <a href="docs/integrations.md"><img src="https://img.shields.io/badge/Registry-68%20SHA--Pinned-111622?style=flat-square&labelColor=181F30" alt="68 SHA-Pinned Upstream Sources" /></a>
     <a href="docs/verification.md"><img src="https://img.shields.io/badge/OS-macOS%20%7C%20Linux%20%7C%20Windows-111622?style=flat-square&labelColor=181F30" alt="macOS, Linux, Windows" /></a>
   </p>
 
@@ -42,9 +42,9 @@
 | --- | --- |
 | **Plan-first & reversible** | Every write command defaults to a read-only dry-run plan. `--apply` acquires an exclusive writer lock, records a write-ahead journal, replaces files atomically, preserves user edits outside managed markers, and supports `rollback` and `recover`. |
 | **One config, 8 AI clients** | Define agents, profiles, skills, and `localMcp` once in `backstage.yaml`. Sync tailored instruction headers, portable skill directories, and portable `backstage mcp serve` configs for Codex, Claude Code, Antigravity, Copilot, Cursor, Windsurf, OpenCode, and Gemini CLI. |
-| **121 skills & 12 presets** | Enable curated presets (`starter`, `fullstack`, `backend`, `frontend-design`, `docs`, `security-ops`, `privacy`, `compliance`, `accessibility`, `hygiene`, `spec`, `readme`) or individual MIT-licensed `backstage-*` workflows (including zero-schema `backstage-cli`, optional generated per-boundary repo skills, and scoped read-only sub-agents). |
-| **SQLite intelligence & MCP** | Incremental `bun:sqlite` + FTS5 graph store with default-on hybrid search, linked worktree overlays, provenance-tiered tracing, depth-3 blast radius, graded `smart_context`, durable memory/notebook, and 17 read-only MCP tools (+ 2 opt-in writes) with prompt-injection screening, token budgets, ETag caching, and `response_slice` ring buffer. |
-| **Pinned supply chain** | 55 upstream registry sources are pinned to exact Git commits, 5 optional npm tool recipes use transitive integrity shrinkwraps with lifecycle scripts disabled, and `bun run build:binary` + `bun run release:checksums` produce verifiable single-file binaries. |
+| **123 skills & 14 presets** | Enable curated presets (`starter`, `fullstack`, `backend`, `frontend-design`, `docs`, `security-ops`, `privacy`, `compliance`, `accessibility`, `hygiene`, `spec`, `readme`, `game`, `creative-media`) or individual MIT-licensed `backstage-*` workflows (including zero-schema `backstage-cli`, optional generated per-boundary repo skills, and scoped read-only sub-agents). |
+| **SQLite intelligence & MCP** | Incremental `bun:sqlite` + FTS5 graph store with default-on hybrid search, linked worktree overlays, provenance-tiered tracing, depth-3 blast radius, graded `smart_context`, durable memory/notebook, and 19 read-only MCP tools (+ 4 opt-in local writes) with prompt-injection screening, token budgets, ETag caching, and `response_slice` ring buffer. |
+| **Pinned supply chain** | 68 upstream registry sources are pinned to exact Git commits, 5 optional npm tool recipes use transitive integrity shrinkwraps with lifecycle scripts disabled, and `bun run build:binary` + `bun run release:checksums` produce verifiable single-file binaries. |
 | **Scoped approvals, hooks & guards** | Plan-first `--apply --approve` mutations, declarative `architecture:` dependency rules, live `audit-config` validation, AI-client lifecycle hooks (`enrich`/`nudge`/`consult-unlock`/`deny`), operator-vs-repo trust boundaries, and conservative local token-savings accounting under `.backstage/`. |
 
 ---
@@ -113,9 +113,9 @@ your-repo/
 
 ```mermaid
 flowchart LR
-  A["backstage.yaml + Repo Scan"] --> B["Profile & Skill Resolver\n50 profiles · 121 skills · 55 pinned sources"]
+  A["backstage.yaml + Repo Scan"] --> B["Profile & Skill Resolver\n51 profiles · 123 skills · 68 pinned sources"]
   B --> C["Client Adapters\n8 AI coding clients · skills · sub-agents"]
-  B --> D["Local MCP & SQLite Engine\n17 read-only tools · 4 resources · 121 prompts"]
+  B --> D["Local MCP & SQLite Engine\n19 read-only tools · 4 resources · 123 prompts"]
   C --> E["Transaction Engine\nPlan → Writer Lock → Journal → Atomic Rename"]
   E --> F["Committed Workspace Files\nbounded instructions · portable skills"]
   E --> G["Private .backstage/ State\nownership · tasks · quality history · indexes"]
@@ -141,17 +141,24 @@ Backstage emits tailored instruction headers inside bounded managed sections (su
 | **OpenCode** | `AGENTS.md` | `.opencode/skills/` | `opencode.json` (`mcp`) |
 | **Gemini CLI** | `GEMINI.md` | `.gemini/skills/` | `.gemini/settings.json` |
 
+> [!NOTE]
+> These 8 clients have documented, fixture-tested adapters. `--agent` also accepts `copilot-cli`, `zed`, `cline`, `continue`, `kiro`, `kilocode`, `aider`, and `kimi` through the same adapter model with less verification; `backstage agents capabilities` reports what is supported, unsupported, or unknown for each.
+
 ### Built-in Local MCP Server (`backstage mcp serve`)
 
 Enable `localMcp: true` in `backstage.yaml` and sync to give any MCP-capable client read-only stdio access (`2025-03-26` / `2024-11-05`) to:
 
-- **17 read-only tools (default)**: `smart_context`, `search_source`, `search_docs`, `project_scan`, `trace_symbol`, `impact_analysis`, `map_architecture`, `workflow_status`, `quality_report`, `registry_inspect`, `audit_config`, `compliance_scan`, `hygiene_scan`, `spec_status`, `readme_audit`, `recall_memory`, and `response_slice` (plus 2 operator-opt-in local write tools: `store_memory`, `refresh_index`)
+- **19 read-only tools (default)**: `smart_context`, `search_source`, `search_docs`, `project_scan`, `trace_symbol`, `impact_analysis`, `map_architecture`, `workflow_status`, `route_task`, `quality_report`, `registry_inspect`, `audit_config`, `compliance_scan`, `hygiene_scan`, `spec_status`, `readme_audit`, `recall_memory`, `analyze`, and `response_slice` (plus 4 operator-opt-in local write tools: `store_memory`, `refresh_index`, `record_feedback`, `lsp_enrich`)
 - **4 resources + 1 template**: `backstage://config`, `backstage://scan`, `backstage://tasks`, `backstage://quality`, and `backstage://skills/{name}`
-- **121 prompts**: every `backstage-*` workflow exposed with an optional `scope` parameter
+- **123 prompts**: every `backstage-*` workflow exposed with an optional `scope` parameter
 
 See [Clients & Upstream Dependencies](docs/integrations.md) and [CLI & Local MCP Reference](docs/cli.md#local-mcp-server-backstage-mcp-serve) for native plugin plans (`egm`, `superpowers`, `dotnet`, `vercel`, `astryx`) and staging upstream skills.
 
 ---
+
+## Orchestration (Backstage 2)
+
+Describe an outcome and let Backstage route it. `backstage route "<request>" --explain` picks engines from 27 declarative domain engines, an execution profile (`micro` → `comprehensive`), risk flags, skills, and gates without a model call. `backstage workflows run "<request>" --apply` then executes one checkpointed plan built from a shared 14-stage lifecycle that every engine inherits, with fresh-context Elephant-Goldfish review, digest-bound human approval, and evidence at each stage. Agent Reach research, MiroFish simulation (advisory only), and Strix security assessment (authorized targets only) are optional providers. A gateway, a pipeline-only Code Mode, client capability doctoring, consultation receipts, and a read-only local Studio round it out. Two engines are executed end to end in tests; the others are recipes. See [Orchestration](docs/orchestration.md) and the [plan traceability matrix](docs/backstage-2/traceability.md).
 
 ## Skills, Presets, and Profiles
 
@@ -177,9 +184,11 @@ backstage sync --apply
 | `hygiene` | 15 | Dead code, unused and unlisted dependencies, duplication, migration safety, and debt for JS/TS, Python, Go, Rust, .NET, and Java/Kotlin, with reviewed removal batches |
 | `spec` | 18 | Spec-driven development: interviews, principles, PRDs, change proposals with spec deltas, clarification, design, tasks, readiness analysis, test-first implementation, verification, and reviewed archive (reads Backstage, OpenSpec, and Spec Kit layouts) |
 | `readme` | 14 | README drafting from verified facts, audits, modernization, evidence-backed badges, visuals and validated tech-stack icons, monorepo indexes, community health files, profile READMEs, and managed-block sync |
+| `game` | 4 | Godot-first game development: design document, provider selection (Jolt, Terrain3D, Voxel Tools, Effekseer), playable vertical slice, engine measurements, and export validation |
+| `creative-media` | 3 | Code-driven creative media with Lemo Opuscar: brief, storyboard, independent review, approved draft, and final render with playback and license checks |
 
 <details>
-<summary><strong>Browse all 121 built-in portable skills across 13 domains</strong> (or view the full <a href="docs/skills.md">Skills &amp; Profiles Catalog</a>)</summary>
+<summary><strong>Browse all 123 built-in portable skills across 15 domains</strong> (or view the full <a href="docs/skills.md">Skills &amp; Profiles Catalog</a>)</summary>
 
 | Domain | Count | Skill IDs |
 | --- | :---: | --- |
@@ -196,10 +205,12 @@ backstage sync --apply
 | **Hygiene** | 12 | `backstage-hygiene`, `backstage-hygiene-dead-code`, `backstage-hygiene-dependencies`, `backstage-hygiene-duplication`, `backstage-hygiene-schema`, `backstage-hygiene-dotnet`, `backstage-hygiene-python`, `backstage-hygiene-go`, `backstage-hygiene-rust`, `backstage-hygiene-jvm`, `backstage-hygiene-debt`, `backstage-hygiene-cleanup` |
 | **Spec-Driven Development** | 16 | `backstage-spec`, `backstage-spec-interview`, `backstage-spec-brainstorm`, `backstage-spec-constitution`, `backstage-spec-glossary`, `backstage-spec-prd`, `backstage-spec-propose`, `backstage-spec-clarify`, `backstage-spec-design`, `backstage-spec-tasks`, `backstage-spec-analyze`, `backstage-spec-implement`, `backstage-spec-verify`, `backstage-spec-correct-course`, `backstage-spec-baseline`, `backstage-spec-archive` |
 | **README** | 10 | `backstage-readme`, `backstage-readme-create`, `backstage-readme-audit`, `backstage-readme-modernize`, `backstage-readme-badges`, `backstage-readme-visuals`, `backstage-readme-sync`, `backstage-readme-monorepo`, `backstage-readme-community`, `backstage-readme-profile` |
+| **Game** | 1 | `backstage-game` |
+| **Creative Media** | 1 | `backstage-creative-media` |
 
 </details>
 
-### Automatic Stack Discovery (50 Profiles)
+### Automatic Stack Discovery (51 Profiles)
 
 `backstage scan` reads workspace manifests and lockfiles (`npm`, `Bun`, `pnpm`, `Yarn`) to compose relevant guidance automatically:
 
@@ -270,7 +281,7 @@ Browse the [**Documentation Hub**](docs/README.md) or jump straight to any guide
 | [**Setup, Updates & Recovery**](docs/operations.md) | `backstage.yaml` schema, config layering, `sync`/`update`, `doctor`, `rollback`, `uninstall`, and journal recovery |
 | [**Clients & Upstream Dependencies**](docs/integrations.md) | 8 AI client adapters, `localMcp`, full plugin plans, staging portable dependencies, Brand Identity, and Dimensional Drawing |
 | [**CLI & Local MCP Reference**](docs/cli.md) | All 50 commands, flags, exit codes, completions, and `backstage mcp serve` tools/resources/prompts |
-| [**Skills, Presets & Profiles**](docs/skills.md) | Complete catalog of 12 presets, 121 built-in skills, and 50 profiles |
+| [**Skills, Presets & Profiles**](docs/skills.md) | Complete catalog of 14 presets, 123 built-in skills, and 51 profiles |
 | [**Compliance, Privacy & Accessibility**](docs/compliance.md) | 23-framework fact base, scanners, control matrices, evidence packs, suppressions, gates, and the honest-reporting contract |
 | [**Codebase Hygiene**](docs/hygiene.md) | Native dead-code, dependency, duplication, migration-safety, and debt checks for JS/TS, Python, Go, Rust, .NET, and Java/Kotlin; removal plans, evidence packs, and the pinned upstream analyzers (knip, fallow, jscpd, Atlas, dotnet-unused, vulture, deptry, staticcheck, cargo-machete) |
 | [**Spec-Driven Development**](docs/spec-driven.md) | First-party spec engine and 16 skills from interview to archive; Backstage, OpenSpec, and Spec Kit layouts read in place; 39 validation and analysis rules; journaled delta archive with recovery; gate, MCP, and reviewer sub-agent; and the six pinned upstream methods (OpenSpec, Spec Kit, BMad Method, Matt Pocock skills, interview-me, Superpowers) |
@@ -303,5 +314,5 @@ bun scripts/package-smoke.ts
 
 ## License
 
-Backstage's first-party code, CLI, and 121 built-in skills are released under the [MIT License](LICENSE). Pinned upstream dependencies retain their own licensing and attribution; inspect any entry with `backstage registry inspect <id>`.
+Backstage's first-party code, CLI, and 123 built-in skills are released under the [MIT License](LICENSE). Pinned upstream dependencies retain their own licensing and attribution; inspect any entry with `backstage registry inspect <id>`.
 

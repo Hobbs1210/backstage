@@ -18,7 +18,7 @@ Choose a reading path based on what you are trying to do:
 | --- | --- |
 | Install Backstage and configure a repository | [README Quickstart](../README.md#quickstart) → [Setup, Updates & Recovery](operations.md) |
 | Connect Codex, Claude Code, Antigravity, Copilot, Cursor, Windsurf, OpenCode, or Gemini CLI | [Clients & Upstream Dependencies](integrations.md) |
-| Pick a skill preset or browse all 121 built-in skills and 50 profiles | [Skills, Presets & Profiles Catalog](skills.md) |
+| Pick a skill preset or browse all 123 built-in skills and 51 profiles | [Skills, Presets & Profiles Catalog](skills.md) |
 | Look up CLI commands, flags, exit codes, or MCP tools/resources | [CLI & Local MCP Reference](cli.md) |
 | Run feature, design preview, docs, quality, security, or performance flows | [Workflow Walkthroughs](workflows.md) |
 | Review privacy, compliance controls, licenses, or WCAG accessibility | [Compliance, Privacy & Accessibility](compliance.md) |
@@ -26,7 +26,11 @@ Choose a reading path based on what you are trying to do:
 | Interview, write specs and PRDs, propose changes, check readiness, and archive into the specs of record | [Spec-Driven Development](spec-driven.md) |
 | Draft, audit, or refresh a README; build evidence-backed badges and tech-stack icons; keep it in sync with the code | [README Engineering](readme-engineering.md) |
 | Configure local search, semantic embeddings, call-graph tracing, and privacy rules | [Local Retrieval & Privacy](retrieval.md) |
-| Understand the transaction engine, ownership ledger, and ADRs | [Architecture & Decisions](architecture.md) |
+| Route a request, run the shared lifecycle with independent review, and use research, simulation, security assessment, the gateway, or the Studio | [Orchestration (Backstage 2)](orchestration.md) → [Plan Traceability](backstage-2/traceability.md) |
+| Understand the transaction engine, ownership ledger, and ADRs | [Orchestration (Backstage 2)](orchestration.md) | Deterministic router, 27-engine registry, shared lifecycle, durable runs, Elephant-Goldfish review, research, simulation, Strix, gateway, Code Mode, client doctor, policy modes, Studio, configuration, and limits |
+| [Plan Traceability](backstage-2/traceability.md) | Every Backstage 2 plan item with its status and evidence; [baseline](backstage-2/baseline.json) and [upstream inventory](backstage-2/upstream-inventory.json) |
+| [Backstage 2 ADRs](adr/README.md) | ADRs 0006–0013 for orchestration placement, routing, lifecycle, approvals, review independence, providers, Code Mode, and motion scope |
+| [Architecture & Decisions](architecture.md) |
 | Inspect executed checks, browser verification, and known limitations | [Verification Record](verification.md) · [Implementation Record](implementation.md) |
 | Use the Back-Fold Ribbon mark, lockups, and Parallax Cobalt tokens | [Brand Identity & Design System](brand.md) |
 
@@ -38,8 +42,8 @@ Choose a reading path based on what you are trying to do:
 | --- | --- |
 | [Setup, Updates & Recovery](operations.md) | `backstage.yaml` schema, config layering, `init`/`sync`/`update`, `doctor`, `rollback`, `uninstall`, and crash recovery |
 | [Clients & Upstream Dependencies](integrations.md) | All 8 AI client adapters, `localMcp`, native plugin plans, portable skill staging, Brand Identity, and Dimensional Drawing |
-| [CLI & Local MCP Reference](cli.md) | Complete 50-command CLI reference, global/short flags, exit codes, shell completions, and `backstage mcp serve` tools/resources/prompts |
-| [Skills, Presets & Profiles Catalog](skills.md) | All 12 curated presets, 121 portable `backstage-*` skills across 13 groups, and 50 stack/guidance profiles |
+| [CLI & Local MCP Reference](cli.md) | Complete CLI reference, global/short flags, exit codes, shell completions, and `backstage mcp serve` tools/resources/prompts |
+| [Skills, Presets & Profiles Catalog](skills.md) | All 14 curated presets, 121 portable `backstage-*` skills across 15 groups, and 51 stack/guidance profiles |
 | [Compliance, Privacy & Accessibility](compliance.md) | 23-framework fact base, privacy and WCAG scanners, control matrices, evidence packs, suppressions, gates, and limits |
 | [Codebase Hygiene](hygiene.md) | Native dead-code, dependency, duplication, migration-safety, and debt engine; removal plans and evidence packs; pinned upstream analyzers and their cautions |
 | [Spec-Driven Development](spec-driven.md) | First-party spec engine and 16 skills; Backstage, OpenSpec, and Spec Kit layouts; 39 structure and consistency rules; journaled delta archive with recovery; gate, MCP, reviewer sub-agent, and pinned upstream methods |

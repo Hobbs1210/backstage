@@ -58,6 +58,14 @@ export const TOP_COMMANDS = [
   "ci",
   "mcp",
   "completions",
+  "route",
+  "engines",
+  "agents",
+  "research",
+  "simulation",
+  "tools",
+  "codemode",
+  "studio",
 ] as const;
 
 const subcommands: Record<string, string[]> = {
@@ -65,7 +73,19 @@ const subcommands: Record<string, string[]> = {
   registry: ["list", "inspect", "check-updates"],
   plugins: ["list", "plan", "install"],
   dependencies: ["stage"],
-  skills: ["list", "presets", "inspect", "enable", "disable", "update"],
+  skills: [
+    "list",
+    "presets",
+    "inspect",
+    "enable",
+    "disable",
+    "update",
+    "status",
+    "explain",
+    "doctor",
+    "plan-install",
+    "verify",
+  ],
   profiles: ["list", "detect", "inspect", "enable", "disable"],
   workflows: [
     "list",
@@ -80,6 +100,11 @@ const subcommands: Record<string, string[]> = {
     "complete",
     "cancel",
     "verify-approvals",
+    "plan",
+    "run",
+    "runs",
+    "explain",
+    "advance",
   ],
   tasks: ["list", "show", "note"],
   preview: ["create", "serve"],
@@ -103,9 +128,32 @@ const subcommands: Record<string, string[]> = {
   docs: ["validate", "audit", "index", "search", "export", "diagram"],
   quality: ["plan", "run", "report"],
   performance: ["plan", "baseline", "compare", "report"],
-  benchmark: ["list", "run"],
+  benchmark: ["list", "run", "routing"],
   "load-test": ["plan", "run", "report"],
-  security: ["scan"],
+  security: [
+    "scan",
+    "authorize",
+    "authorizations",
+    "assess",
+    "import",
+    "register",
+  ],
+  engines: ["list", "inspect", "validate"],
+  agents: ["status", "capabilities", "doctor", "verify", "repair"],
+  research: ["plan", "run", "sources", "cache"],
+  simulation: [
+    "providers",
+    "plan",
+    "run",
+    "status",
+    "cancel",
+    "report",
+    "compare",
+  ],
+  tools: ["list", "describe", "health", "execute"],
+  codemode: ["run", "isolation"],
+  studio: ["serve", "status", "stop"],
+  review: ["record", "resolve", "findings", "gate"],
   compliance: ["frameworks", "inspect", "scan", "inventory", "evidence"],
   accessibility: ["scan", "criteria"],
   hygiene: ["scan", "plan", "rules", "tools", "evidence"],
@@ -161,7 +209,7 @@ const helpMap: Record<string, string> = {
   Validate backstage.yaml, backstage.lock against lock.schema.json, and confirm zero managed drift.`,
   skills: `backstage skills list | presets | inspect <name> | enable <name> | enable --preset <preset> | disable <name> | update
   Manage first-party Backstage skills or activate curated presets (starter, fullstack, backend, frontend-design, docs, security-ops, privacy, compliance, accessibility, hygiene, spec, readme).`,
-  workflows: `backstage workflows list|list-tasks|inspect|start|show|note|resume|status|approve|complete|cancel
+  workflows: `backstage workflows list|list-tasks|inspect|start|show|note|resume|status|approve|complete|cancel|plan|run|runs|explain|advance
   Manage local tasks in .backstage/tasks/. Supports unique short UUID prefixes and @latest.
   Examples:
     backstage workflows start feature --scope "Parser" --criteria "Handles quotes"
@@ -235,6 +283,10 @@ const helpMap: Record<string, string> = {
   Generate shell tab-completion scripts.`,
 };
 
+helpMap.route = `backstage route <request> [--explain] [--json] [--engine ID] [--execution micro|quick|standard|advanced|comprehensive] [--apply]
+  Deterministic routing: engines, execution profile, risk, skills, gates, simulation/research offers.
+  --apply issues a task-scoped consultation receipt for workflow-required and strict hook modes.
+  Example: backstage route "add an invoices endpoint" --explain`;
 export function commandHelp(cmd: string): string {
   if (helpMap[cmd]) return helpMap[cmd];
   const subs = subcommands[cmd];

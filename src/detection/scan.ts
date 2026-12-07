@@ -72,6 +72,7 @@ const markers: Record<string, string> = {
   "atlas.sum": "migrations",
   "flyway.conf": "migrations",
   "flyway.toml": "migrations",
+  "project.godot": "godot",
 };
 /** compose.yaml, compose.yml, docker-compose.yaml, docker-compose.yml and their .override variants. */
 export const composeFile = /^(?:docker-)?compose(?:\.override)?\.ya?ml$/;
@@ -234,6 +235,8 @@ export function scan(
         if (new RegExp(rx, "i").test(s)) g.profiles.push(id);
     }
     if (/\.razor$/.test(name)) group(path).profiles.push("blazor");
+    // GDScript adds the profile without creating a boundary per script folder.
+    if (/\.gd$/.test(name)) repoProfiles.add("godot");
     if (name !== "package.json") continue;
     const g = group(path);
     const dir = posix.dirname(path);

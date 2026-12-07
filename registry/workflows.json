@@ -725,5 +725,19 @@
     "title": "Merge accepted deltas into the specs of record",
     "upstream": "openspec",
     "mode": "architecture"
+  },
+  {
+    "id": "backstage-game",
+    "group": "game",
+    "title": "Build a Godot game feature from design to export",
+    "upstream": "godot",
+    "mode": "design"
+  },
+  {
+    "id": "backstage-creative-media",
+    "group": "media",
+    "title": "Produce code-driven creative media from an approved storyboard",
+    "upstream": "lemo-opuscar",
+    "mode": "design"
   }
 ]

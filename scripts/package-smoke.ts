@@ -35,7 +35,7 @@ try {
       ),
     );
   }
-  assert.equal(cli(["registry", "list"]).length, 55);
+  assert.equal(cli(["registry", "list"]).length, 68);
   assert.equal(cli(["registry", "inspect", "brand-identity"]).license, "MIT");
   assert.ok(cli(["init", "--dry-run"]).plan.length);
   assert.ok(cli(["init", "--apply"]).applied);

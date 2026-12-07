@@ -2575,5 +2575,407 @@
       "guide": "README.md",
       "verifiedClients": []
     }
+  },
+  {
+    "id": "agent-reach",
+    "name": "Agent Reach",
+    "source": "https://github.com/Panniantong/Agent-Reach",
+    "reference": "https://github.com/Panniantong/Agent-Reach/tree/8d9ecc1f5521fe7d223cde782aaa4005695e2671",
+    "kind": "CLI + skill",
+    "purpose": "Shared sourced research for feature discovery and game research: web search via the Exa hosted MCP (rate limited), page reading via Jina Reader, and channels for GitHub, YouTube, web, V2EX and Bilibili by default. Login channels (Reddit, LinkedIn search, Xiaohongshu, Xueqiu, Boss) and keyed channels (Xiaoyuzhou, YouTube transcription with a Groq or OpenAI key) are opt-in; Twitter, Facebook and Instagram are experimental.",
+    "skills": [
+      {
+        "path": "agent_reach/skill/SKILL.md",
+        "name": "agent-reach"
+      }
+    ],
+    "revision": "8d9ecc1f5521fe7d223cde782aaa4005695e2671",
+    "license": "MIT",
+    "manifests": [
+      "pyproject.toml"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Lazy provider: install only when research is requested, with a pinned `uv tool install git+https://github.com/Panniantong/Agent-Reach@8d9ecc1f5521fe7d223cde782aaa4005695e2671` (the documented install uses releases/latest, which is unpinned, and the PyPI package named agent-reach is NOT this project). Login channels copy cookies and sessions from the user's Chrome, so each one is opt-in and needs explicit consent."
+    },
+    "installation": {
+      "strategy": "Operator-approved pinned `uv tool install git+https://github.com/Panniantong/Agent-Reach@8d9ecc1f5521fe7d223cde782aaa4005695e2671`; never releases/latest or the unrelated PyPI package",
+      "requirements": [
+        "Python >=3.10",
+        "uv",
+        "node and Chrome for OpenCLI-backed channels"
+      ],
+      "guide": "docs/integrations.md",
+      "privacy": "Sends queries to the Exa hosted MCP and Jina Reader; speech-to-text sends audio to Groq or OpenAI; login channels copy browser cookies/sessions from Chrome and stay off unless the user opts in per channel."
+    }
+  },
+  {
+    "id": "mirofish",
+    "name": "MiroFish",
+    "source": "https://github.com/666ghj/MiroFish",
+    "reference": "https://github.com/666ghj/MiroFish/tree/7657031ac01184afe2cb220f5ee3545573b5e843",
+    "kind": "Simulation service (reference)",
+    "purpose": "Shared simulation candidate: multi-agent social simulation on CAMEL-AI OASIS for exploring hypothetical stakeholder, player or audience reactions. Advisory only; simulated outcomes are hypotheses, never evidence.",
+    "skills": [],
+    "revision": "7657031ac01184afe2cb220f5ee3545573b5e843",
+    "license": "AGPL-3.0",
+    "manifests": [
+      "package.json",
+      "frontend/package.json",
+      "backend/pyproject.toml"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Reference/evaluation only. AGPL-3.0: running a modified copy as a network service obliges offering its source, so Backstage only references it and never vendors or redistributes it. Requires an OpenAI-compatible LLM API and Zep Cloud (ZEP_API_KEY), and consumption is high (upstream suggests fewer than 40 rounds first). Run only an operator-managed pinned evaluation with synthetic or approved inputs."
+    },
+    "installation": {
+      "strategy": "Reference/evaluation only: operator-managed pinned checkout in an isolated environment; Backstage never installs or runs it automatically",
+      "requirements": [
+        "Node 18+",
+        "Python 3.11-3.12",
+        "uv (or docker compose with an unpinned :latest image)",
+        "OpenAI-compatible LLM API (default dashscope qwen-plus)",
+        "Zep Cloud (ZEP_API_KEY)"
+      ],
+      "guide": "docs/integrations.md",
+      "privacy": "Sends simulation prompts and seed material to the configured LLM API and to Zep Cloud; consumption is high (try fewer than 40 rounds first)."
+    }
+  },
+  {
+    "id": "mirofish-local",
+    "name": "MiroFish Local",
+    "source": "https://github.com/tt-a1i/MiroFish-local",
+    "reference": "https://github.com/tt-a1i/MiroFish-local/tree/a4c47d3e3b3427b59fffe18781f84be45f346819",
+    "kind": "Simulation service (reference)",
+    "purpose": "Shared simulation candidate (evaluation only): a MiroFish variant that replaces Zep with local Graphiti/Neo4j storage. Its default branch is the feature branch feat/zep-localization-mvp (no main branch) and it has been inactive since 2026-03-17.",
+    "skills": [],
+    "revision": "a4c47d3e3b3427b59fffe18781f84be45f346819",
+    "license": "AGPL-3.0",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Reference/evaluation only. AGPL-3.0: running a modified copy as a network service obliges offering its source, so Backstage only references it and never vendors or redistributes it. Still requires an LLM API, and Graphiti mode calls remote LLM and embedding APIs by default even with local Neo4j instead of Zep. Default branch is feat/zep-localization-mvp and the project is inactive since 2026-03-17, so treat it as an evaluation candidate only."
+    },
+    "installation": {
+      "strategy": "Reference/evaluation only: operator-managed pinned checkout in an isolated environment; Backstage never installs or runs it automatically",
+      "requirements": [
+        "Python 3.11+",
+        "Node 18+",
+        "uv",
+        "optional Docker Neo4j 5.26 + APOC",
+        "LLM API"
+      ],
+      "guide": "docs/integrations.md",
+      "privacy": "Graphiti mode still calls remote LLM and embedding APIs by default."
+    }
+  },
+  {
+    "id": "go-mirofish",
+    "name": "Go-MiroFish",
+    "source": "https://github.com/go-mirofish/go-mirofish",
+    "reference": "https://github.com/go-mirofish/go-mirofish/tree/320922acb0b104753695daa0eb0c12d985b45b90",
+    "kind": "Simulation service (reference)",
+    "purpose": "Shared simulation candidate (evaluation only): a GitHub fork of MiroFish with a Go gateway and no Python in the product path; Ollama is documented for local LLMs.",
+    "skills": [],
+    "revision": "320922acb0b104753695daa0eb0c12d985b45b90",
+    "license": "AGPL-3.0",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Reference/evaluation only. AGPL-3.0: running a modified copy as a network service obliges offering its source, so Backstage only references it and never vendors or redistributes it. The default cloud path requires LLM_API_KEY and ZEP_API_KEY (Ollama is documented for local LLMs). Evaluation candidate only."
+    },
+    "installation": {
+      "strategy": "Reference/evaluation only: operator-managed pinned checkout in an isolated environment; Backstage never installs or runs it automatically",
+      "requirements": [
+        "Docker",
+        "Node 18+",
+        "LLM_API_KEY and ZEP_API_KEY for the default cloud path (Ollama documented for local LLMs)"
+      ],
+      "guide": "docs/integrations.md",
+      "privacy": "The default cloud path sends prompts to the configured LLM API and to Zep; a local Ollama model avoids the LLM call."
+    }
+  },
+  {
+    "id": "emil-skills",
+    "name": "Emil Kowalski Skills",
+    "source": "https://github.com/emilkowalski/skills",
+    "reference": "https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+    "kind": "Skills",
+    "purpose": "Motion and design-engineering skills for the design, accessibility and review workflows. Exactly three skills are integrated: emil-design-eng (new UI), improve-animations (existing UI, animation audits and frontend performance) and review-animations (motion-affecting changes, accessibility and final review). The other 18 upstream skills are intentionally not registered.",
+    "skills": [
+      {
+        "path": "skills/emil-design-eng/SKILL.md",
+        "name": "emil-design-eng"
+      },
+      {
+        "path": "skills/improve-animations/SKILL.md",
+        "name": "improve-animations"
+      },
+      {
+        "path": "skills/review-animations/SKILL.md",
+        "name": "review-animations"
+      }
+    ],
+    "revision": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+    "license": "MIT",
+    "manifests": [
+      ".claude-plugin/plugin.json",
+      ".claude-plugin/marketplace.json"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": true,
+      "reason": "MIT and the three selected skills are self-contained. Staging copies the pinned upstream skill files plus the root LICENSE from a checkout at the registry revision; the content is never vendored into this repository."
+    }
+  },
+  {
+    "id": "strix",
+    "name": "Strix",
+    "source": "https://github.com/usestrix/strix",
+    "reference": "https://github.com/usestrix/strix/tree/a5156209d2534d7e330177f55a56d8864ff251ab",
+    "kind": "CLI + skills",
+    "purpose": "Authorized dynamic application security assessment: autonomous agents test a running target from a Docker sandbox. Backstage drives the CLI only through `backstage security assess` with a recorded authorization, after static checks, and imports its findings; a static scan is never presented as a penetration test.",
+    "skills": [
+      {
+        "path": "skills/api-security-testing/SKILL.md",
+        "name": "api-security-testing"
+      },
+      {
+        "path": "skills/application-security-testing/SKILL.md",
+        "name": "application-security-testing"
+      },
+      {
+        "path": "skills/ci-security-scanning-with-strix/SKILL.md",
+        "name": "ci-security-scanning-with-strix"
+      },
+      {
+        "path": "skills/find-security-vulnerabilities-in-code/SKILL.md",
+        "name": "find-security-vulnerabilities-in-code"
+      },
+      {
+        "path": "skills/fix-security-vulnerabilities-with-strix/SKILL.md",
+        "name": "fix-security-vulnerabilities-with-strix"
+      },
+      {
+        "path": "skills/managed-pentesting-with-strix/SKILL.md",
+        "name": "managed-pentesting-with-strix"
+      },
+      {
+        "path": "skills/owasp-top-10-testing/SKILL.md",
+        "name": "owasp-top-10-testing"
+      },
+      {
+        "path": "skills/penetration-testing-with-strix/SKILL.md",
+        "name": "penetration-testing-with-strix"
+      },
+      {
+        "path": "skills/web-app-penetration-testing/SKILL.md",
+        "name": "web-app-penetration-testing"
+      }
+    ],
+    "revision": "a5156209d2534d7e330177f55a56d8864ff251ab",
+    "license": "Apache-2.0",
+    "manifests": [
+      "pyproject.toml"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "The upstream skills drive offensive testing and are not exposed to clients. Backstage drives the CLI only through authorized assessments (`backstage security authorize`, then `backstage security assess`), with telemetry forced off (STRIX_TELEMETRY=0) and Strix Cloud uploads disabled."
+    },
+    "installation": {
+      "strategy": "Operator-managed pinned install of the Strix CLI; run only through `backstage security assess` against an authorized target",
+      "requirements": [
+        "Docker (running); the first run pulls the sandbox image",
+        "Python >=3.12",
+        "LLM API key via STRIX_LLM and LLM_API_KEY"
+      ],
+      "guide": "docs/integrations.md",
+      "privacy": "Upstream PostHog/Scarf telemetry is on by default; Backstage forces STRIX_TELEMETRY=0. Sends target context to the configured LLM API; optional Strix Cloud uploads to a hosted service and is not used."
+    }
+  },
+  {
+    "id": "godot",
+    "name": "Godot Engine",
+    "source": "https://github.com/godotengine/godot",
+    "reference": "https://github.com/godotengine/godot/tree/83b4640d39f92f31af215bef3cf850d5cbf4a364",
+    "kind": "Game engine",
+    "purpose": "Default game stack: scenes, scripts, rendering, editor, headless tests and export. Built-in Jolt physics since 4.4 (modules/jolt_physics is absent at 4.3-stable and present at 4.4-stable). The pinned master head is a 4.8.0-rc development revision, kept as a source reference; projects pin a released engine version and matching export templates.",
+    "skills": [],
+    "revision": "83b4640d39f92f31af215bef3cf850d5cbf4a364",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE.txt",
+      "COPYRIGHT.txt"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Game provider, loaded only for a detected or requested Godot game workflow and never for normal web/API projects. No skills to stage. Reference only; the operator installs the pinned engine, plugin and export templates after checking the OS/architecture/renderer/export matrix and asset licenses. Verify the engine version and export templates; never promise a web export before verifying it."
+    }
+  },
+  {
+    "id": "jolt-physics",
+    "name": "Jolt Physics",
+    "source": "https://github.com/jrouwe/JoltPhysics",
+    "reference": "https://github.com/jrouwe/JoltPhysics/tree/879106b09be5a88bc68a6316ee5acabd5d28934b",
+    "kind": "Physics library",
+    "purpose": "Rigid-body, collision and 3D simulation reference. Godot 4.4+ vendors Jolt (5.6.0) as a built-in module; prefer it and test capability and joint differences rather than adding a duplicate plugin.",
+    "skills": [],
+    "revision": "879106b09be5a88bc68a6316ee5acabd5d28934b",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "Assets/LICENSE",
+      "Assets/Racetracks/LICENSE.txt"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Game provider, loaded only for a detected or requested Godot game workflow and never for normal web/API projects. No skills to stage. Reference only; the operator installs the pinned engine, plugin and export templates after checking the OS/architecture/renderer/export matrix and asset licenses. Godot >=4.4 has Jolt built in, so no duplicate plugin by default. Assets/Racetracks is LGPL-3.0 test data."
+    }
+  },
+  {
+    "id": "terrain3d",
+    "name": "Terrain3D",
+    "source": "https://github.com/TokisanGames/Terrain3D",
+    "reference": "https://github.com/TokisanGames/Terrain3D/tree/69699ff0e3b629230dd1a0d7e6e7dda84cca2d26",
+    "kind": "Godot GDExtension",
+    "purpose": "Heightmap terrain and large editable landscapes for outdoor heightfield worlds, driving/farming and terrain LOD. A different world representation from Voxel Tools; a hybrid needs a deliberate compatibility spike.",
+    "skills": [],
+    "revision": "69699ff0e3b629230dd1a0d7e6e7dda84cca2d26",
+    "license": "MIT",
+    "manifests": [
+      "project/addons/terrain_3d/plugin.cfg",
+      "project/addons/terrain_3d/terrain.gdextension"
+    ],
+    "licenseFiles": [
+      "LICENSE.txt"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Game provider, loaded only for a detected or requested Godot game workflow and never for normal web/API projects. No skills to stage. Reference only; the operator installs the pinned engine, plugin and export templates after checking the OS/architecture/renderer/export matrix and asset licenses. Needs Godot >=4.6 (GDExtension compatibility_minimum = 4.6). Do not install alongside Voxel Tools without a compatibility spike."
+    }
+  },
+  {
+    "id": "godot-voxel",
+    "name": "Zylann Voxel Tools",
+    "source": "https://github.com/Zylann/godot_voxel",
+    "reference": "https://github.com/Zylann/godot_voxel/tree/44ef4bf1e9914fed7c02b5577c494ff11342d2d2",
+    "kind": "Godot module/GDExtension",
+    "purpose": "Editable volumetric and block worlds: caves, destructible terrain and chunked procedural worlds. A different world representation from Terrain3D; a hybrid needs a deliberate compatibility spike.",
+    "skills": [],
+    "revision": "44ef4bf1e9914fed7c02b5577c494ff11342d2d2",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE.md",
+      "thirdparty/meshoptimizer/LICENSE.md",
+      "thirdparty/lz4/LICENSE",
+      "thirdparty/fast_noise_2/LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Game provider, loaded only for a detected or requested Godot game workflow and never for normal web/API projects. No skills to stage. Reference only; the operator installs the pinned engine, plugin and export templates after checking the OS/architecture/renderer/export matrix and asset licenses. The primary edition is a custom Godot build; the GDExtension edition (Godot 4.4.1+) is newer and less tested. Bundled third-party code (meshoptimizer, lz4, FastNoise2) carries its own licenses."
+    }
+  },
+  {
+    "id": "effekseer",
+    "name": "Effekseer",
+    "source": "https://github.com/effekseer/Effekseer",
+    "reference": "https://github.com/effekseer/Effekseer/tree/b5700082b49bc5f919610880dafddc90211a9a4e",
+    "kind": "VFX tool and runtime",
+    "purpose": "Real-time VFX and particle authoring for complex effects when Godot's built-in particles are insufficient.",
+    "skills": [],
+    "revision": "b5700082b49bc5f919610880dafddc90211a9a4e",
+    "license": "MIT",
+    "manifests": [],
+    "licenseFiles": [
+      "LICENSE",
+      "LICENSE_TOOL",
+      "LICENSE_RUNTIME_DIRECTX",
+      "LICENSE_RUNTIME_VULKAN"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Game provider, loaded only for a detected or requested Godot game workflow and never for normal web/API projects. No skills to stage. Reference only; the operator installs the pinned engine, plugin and export templates after checking the OS/architecture/renderer/export matrix and asset licenses. master is the development branch and upstream says not to use it for production; this pin is a reference, not a production build. Tool and runtime licenses are separate files."
+    }
+  },
+  {
+    "id": "effekseer-godot4",
+    "name": "EffekseerForGodot4",
+    "source": "https://github.com/effekseer/EffekseerForGodot4",
+    "reference": "https://github.com/effekseer/EffekseerForGodot4/tree/8706d2917c2487efac3a4943c16a10dfcfc5b127",
+    "kind": "Godot plugin",
+    "purpose": "Godot 4 integration that plays Effekseer effects in scenes; used with the Effekseer asset pipeline when built-in particles are insufficient.",
+    "skills": [],
+    "revision": "8706d2917c2487efac3a4943c16a10dfcfc5b127",
+    "license": "MIT",
+    "manifests": [
+      ".gitmodules"
+    ],
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Game provider, loaded only for a detected or requested Godot game workflow and never for normal web/API projects. No skills to stage. Reference only; the operator installs the pinned engine, plugin and export templates after checking the OS/architecture/renderer/export matrix and asset licenses. Effekseer core is a git submodule, so a full build pin also needs the submodule revision."
+    }
+  },
+  {
+    "id": "lemo-opuscar",
+    "name": "Lemo Opuscar",
+    "source": "https://github.com/lemomo-ai/lemo-opuscar",
+    "reference": "https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532",
+    "kind": "Claude plugin/skill",
+    "purpose": "Code-driven cinematic media: a catalog of code-generated film styles for intros, trailers, explainers and motion graphics, used by backstage-creative-media. Built for Claude; the README cautions 'Other models may not reproduce the styles well, so use them with care.' Licensing is mixed (REUSE.toml): code MIT; docs and prompts CC-BY-NC-4.0; films CC-BY-4.0. Some styles need an external image generator.",
+    "skills": [
+      {
+        "path": "plugin/skills/lemo-opuscar/SKILL.md",
+        "name": "lemo-opuscar"
+      }
+    ],
+    "revision": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+    "license": "NOASSERTION",
+    "manifests": [
+      ".claude-plugin/marketplace.json",
+      "plugin/.claude-plugin/plugin.json",
+      "package.json"
+    ],
+    "licenseFiles": [
+      "LICENSE",
+      "REUSE.toml"
+    ],
+    "bundlePolicy": {
+      "allowStage": false,
+      "reason": "Native Claude plugin install only. Docs and prompts are CC-BY-NC-4.0 (non-commercial), and the plugin's setup.sh fetches and hard-resets ~/lemo-opuscar to upstream main at runtime, so a SHA pin does not control what runs. Review that behavior before installing; other clients get labelled, unverified quality."
+    },
+    "installation": {
+      "strategy": "Native Claude plugin install by the operator after reviewing setup.sh; lazy-install only the rendering tools a selected style needs",
+      "requirements": [
+        "Node 20+",
+        "ffmpeg 7+",
+        "Python 3.11+ (or uv)",
+        "headless Chromium (playwright-core) and three.js"
+      ],
+      "guide": "docs/integrations.md",
+      "privacy": "Plugin setup fetches upstream main into ~/lemo-opuscar at runtime; rendering runs locally; some styles call an external image generator."
+    }
   }
 ]

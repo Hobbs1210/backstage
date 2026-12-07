@@ -7,7 +7,7 @@ The Backstage CLI validates arguments, resolves layered configuration, and scans
 ```mermaid
 flowchart TD
   CLI["CLI Argument & Schema Validation"] --> Scan["Project Discovery\nmanifests · lockfiles · scripts · signals"]
-  Scan --> Resolve["Registry & Profile Composition\n50 profiles · 121 skills · 55 pinned sources"]
+  Scan --> Resolve["Registry & Profile Composition\n51 profiles · 123 skills · 68 pinned sources"]
   Resolve --> Adapters["Client Adapters (8 AI Clients)\nbounded instructions · skills · sub-agents · optional MCP"]
   Adapters --> Plan["Read-Only Plan\nSHA-256 content diff vs ledger & disk"]
   Plan -->|--apply| Lock["Acquire .backstage/writer.lock"]
