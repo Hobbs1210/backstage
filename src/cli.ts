@@ -63,7 +63,11 @@ import {
   startLocalDaemon,
   stopDaemon,
 } from "./daemon/server";
-import { type SuggestionFacts, suggestPresets } from "./detection/presets";
+import {
+  type SuggestionFacts,
+  suggestPresets,
+  unresolvedPresets,
+} from "./detection/presets";
 import { frameworks, scan } from "./detection/scan";
 import { docs } from "./docs/pipeline";
 import {
@@ -1295,7 +1299,13 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
         status: inspect(root, s.id).availability,
       }));
       const remediation: string[] = [];
+      const openPresets = unresolvedPresets(
+        scan(root, cfg.exclude, cfg.spec, cfg.preview),
+        cfg.skills,
+        cfg.suggestions?.ignorePresets,
+      );
       if (values.fix) {
+        for (const p of openPresets) remediation.push(p.command);
         if (!gitignore.ignored && !apply)
           remediation.push(
             "Add .backstage/ to .gitignore with: backstage doctor --fix --apply",
@@ -1327,6 +1337,7 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
           ? toolChecks
           : toolChecks.filter((t) => t.status === "pass" || t.managedRecipe),
         dependencies: deps,
+        unresolvedPresets: openPresets,
         ...(values.fix ? { remediation } : {}),
       };
       if (values.bundle) {

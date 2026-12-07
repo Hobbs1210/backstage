@@ -257,3 +257,31 @@ export function suggestPresets(
     ...out.filter((s) => s.confidence === "consider"),
   ];
 }
+
+/** A recommended preset nobody has resolved: neither enabled nor listed in `ignorePresets`. */
+export interface UnresolvedPreset {
+  preset: string;
+  because: string[];
+  addsSkills: string[];
+  /** Run this to resolve it; or list the preset under `suggestions.ignorePresets`. */
+  command: string;
+}
+/**
+ * Recommended suggestions that are still open. `suggestPresets` already drops enabled and
+ * ignored presets, so what remains is exactly the set an agent has not acted on.
+ * `consider`-tier hints are heuristics and are never treated as unresolved.
+ */
+export function unresolvedPresets(
+  facts: SuggestionFacts,
+  enabledSkills: string[],
+  ignored: string[] = [],
+): UnresolvedPreset[] {
+  return suggestPresets(facts, enabledSkills, ignored)
+    .filter((s) => s.confidence === "recommended")
+    .map(({ preset, because, addsSkills, command }) => ({
+      preset,
+      because,
+      addsSkills,
+      command,
+    }));
+}

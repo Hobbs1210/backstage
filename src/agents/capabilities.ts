@@ -7,6 +7,7 @@ import {
   ALL_CLIENTS,
   type Client,
   type Config,
+  DEFAULT_HOOK_MODE,
 } from "../core/config";
 import { kit, read, scoped, VERSION } from "../core/io";
 import { run } from "../core/process";
@@ -240,7 +241,7 @@ export function hookInstall(root: string, id: Client): HookInstall {
 }
 
 function hookMode(cfg: Config): AgentHookMode {
-  return cfg.agentHooks?.mode ?? "enrich";
+  return cfg.agentHooks?.mode ?? DEFAULT_HOOK_MODE;
 }
 /** Clients the configuration expects hooks for (explicit list, or hook-capable configured clients). */
 function hooksExpected(cfg: Config, id: Client) {

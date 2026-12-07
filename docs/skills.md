@@ -57,6 +57,8 @@ suggestions:
   ignorePresets: [creative-media, starter]
 ```
 
+A `recommended` suggestion that is neither enabled nor ignored is *unresolved*. `backstage route` (plain, `--explain` and `--apply`) lists unresolved presets as `unresolvedPresets` with the command that enables each one, and `backstage doctor` reports them too (with `--fix` they appear under `remediation`). Route still returns its decision and receipt, so nothing is blocked; the list is there so the preset is enabled or ignored before work starts. `consider`-tier hints are never reported as unresolved.
+
 ---
 
 ## Built-In Skills (123 across 15 Domains)

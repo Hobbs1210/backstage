@@ -293,6 +293,13 @@ function pickProfile(text: string, engineCount: number): ExecutionProfile {
 
 const rank = (p: ExecutionProfile) => EXECUTION_PROFILES.indexOf(p);
 
+/** Nouns that mean the deliverable has a visible interface. */
+const UI_SURFACE =
+  /\b(todo|app|application|website|web\s?site|screen|page|form|dashboard|widget)s?\b/;
+/** Words that mean the deliverable is headless; these suppress the UI escalation. */
+const NON_UI_SURFACE =
+  /\b(api|cli|backend|back-end|server|library|sdk|script|service|endpoint|daemon|worker|migration)s?\b/;
+
 export function taskIdFor(request: string) {
   return `task-${createHash("sha256").update(request).digest("hex").slice(0, 12)}`;
 }
@@ -418,6 +425,26 @@ export function route(input: RouteInput): RouteDecision {
           }),
     });
     if (accepted) profile = p;
+  }
+
+  // Building a user-facing surface is a design task even when the request never says
+  // "UI": a "todo app" or "settings form" must go through the design preview gate.
+  const design = engines.find((e) => e.id === "design-preview");
+  if (
+    design &&
+    chosen.some((e) => e.id === "feature" || e.id === "scaffolding") &&
+    !chosen.some((e) => e.id === design.id) &&
+    UI_SURFACE.test(text) &&
+    !NON_UI_SURFACE.test(text)
+  ) {
+    chosen.push(design);
+    intents = [
+      ...intents,
+      { engine: design.id, score: 2, matched: ["ui-surface"] },
+    ];
+    explanation.push(
+      "escalation: the request builds a user-facing surface, so design-preview (preview + approval gate) was added",
+    );
   }
 
   const required = new Set<string>();

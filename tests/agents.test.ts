@@ -184,8 +184,25 @@ describe("agents doctor, status, verify and repair", () => {
       expect(c.status).not.toBe("pass");
       expect(c.source).not.toBe("observed");
     }
-    expect(report.summary.fail).toBe(0);
+    // Hook enforcement is on by default, so an unsynced hook is the only failure and
+    // it carries an approval-gated fix instead of installing anything silently.
+    const failed = report.checks.filter((c) => c.status === "fail");
+    expect(failed.length).toBe(report.summary.fail);
+    expect(failed.every((c) => c.id === "hook-installed")).toBe(true);
+    expect(failed[0]?.fix).toContain("--approve");
     expect(report.note).toContain("not a sandbox");
+  });
+
+  test("hook enforcement defaults to workflow-required", () => {
+    expect(defaults.agentHooks?.mode).toBe("workflow-required");
+    const root = repo();
+    const { agentHooks: _omit, ...bare } = defaults;
+    const decision = dispatchAgentHook(root, bare as Config, "PreToolUse", {
+      tool_name: "Write",
+      tool_input: { file_path: "x.ts" },
+    });
+    expect(decision.mode).toBe("workflow-required");
+    expect(decision.decision).toBe("deny");
   });
 
   test("a missing client binary is 'not installed'/unavailable, not a Backstage failure", () => {

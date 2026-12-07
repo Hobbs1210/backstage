@@ -86,6 +86,24 @@ const write = (root: string, rel: string, body: string) => {
 };
 const hex = (c: string) => c.repeat(64);
 
+describe("ui surface escalation", () => {
+  test.each([
+    "build a sample todo app for testing",
+    "create a settings form",
+  ])("%s is routed through the design preview gate", (request) => {
+    const d = route({ request });
+    expect(d.engines).toContain("design-preview");
+    expect(d.gates.approvals).toContain("design:design-preview");
+  });
+  test("headless requests are not escalated", () => {
+    for (const request of [
+      "add a retry to the billing api",
+      "create a cli script for exports",
+    ])
+      expect(route({ request }).engines).not.toContain("design-preview");
+  });
+});
+
 describe("engine registry", () => {
   test("27 domain engines, all inheriting the shared lifecycle, validate", () => {
     const v = validateEngines();

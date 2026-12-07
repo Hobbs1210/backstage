@@ -1,5 +1,9 @@
 import { existsSync } from "node:fs";
-import type { AgentHookMode, Config } from "../core/config";
+import {
+  type AgentHookMode,
+  type Config,
+  DEFAULT_HOOK_MODE,
+} from "../core/config";
 import { atomic, digest, json, local, locked, read, scoped } from "../core/io";
 import { smartContext } from "../intelligence/context";
 import {
@@ -285,7 +289,10 @@ export function dispatchAgentHook(
   const mode: AgentHookMode =
     modeOverride !== undefined
       ? assertHookMode(modeOverride)
-      : assertHookMode(cfg.agentHooks?.mode ?? "enrich", "agentHooks.mode");
+      : assertHookMode(
+          cfg.agentHooks?.mode ?? DEFAULT_HOOK_MODE,
+          "agentHooks.mode",
+        );
   const sessionId = payload.session_id ?? "default";
   const toolName = payload.tool_name ?? "";
   const input = payload.tool_input ?? {};
@@ -368,7 +375,7 @@ export function dispatchAgentHook(
       };
     }
 
-    // Default "enrich": never block, attach concise graded context when indexed
+    // "enrich" (no longer the default): never block, attach concise graded context when indexed
     const summary = readIndexSummary(root);
     if (summary.indexed && rawQuery && !command) {
       const ctx = smartContext(root, rawQuery, { tokenBudget: 650 });
@@ -697,7 +704,10 @@ export function openCodePluginInit(
   const mode: AgentHookMode =
     options.mode !== undefined
       ? assertHookMode(options.mode)
-      : assertHookMode(cfg.agentHooks?.mode ?? "enrich", "agentHooks.mode");
+      : assertHookMode(
+          cfg.agentHooks?.mode ?? DEFAULT_HOOK_MODE,
+          "agentHooks.mode",
+        );
   const compute = () => {
     const raw = read(root, OPENCODE_PLUGIN_REL);
     const next = renderOpenCodePlugin(mode);
@@ -818,7 +828,10 @@ export function agentHooksInit(
   const mode: AgentHookMode =
     options.mode !== undefined
       ? assertHookMode(options.mode)
-      : assertHookMode(cfg.agentHooks?.mode ?? "enrich", "agentHooks.mode");
+      : assertHookMode(
+          cfg.agentHooks?.mode ?? DEFAULT_HOOK_MODE,
+          "agentHooks.mode",
+        );
   const compute = () => {
     const raw = read(root, SETTINGS_REL);
     const { next, commands } = planSettings(raw, mode);

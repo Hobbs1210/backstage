@@ -8,6 +8,7 @@ import {
 } from "../agents/capabilities";
 import type { Config } from "../core/config";
 import { digest, scoped } from "../core/io";
+import { unresolvedPresets } from "../detection/presets";
 import { scan } from "../detection/scan";
 import { routingBenchmark } from "../orchestration/benchmark";
 import {
@@ -156,7 +157,7 @@ function readJson<T>(root: string, rel: string): T {
  */
 export function orchestrationCommand(ctx: OrchestrationContext): unknown {
   const { root, cfg, cmd, sub, positionals, v, flag, apply } = ctx;
-  const stack = () => scan(root, cfg.exclude, cfg.spec, cfg.preview).profiles;
+  const facts = () => scan(root, cfg.exclude, cfg.spec, cfg.preview);
 
   if (cmd === "route") {
     if (cfg.orchestration?.routing === "off")
@@ -164,9 +165,24 @@ export function orchestrationCommand(ctx: OrchestrationContext): unknown {
         status: "skipped",
         reason: "orchestration.routing is off in configuration",
       };
+    const scanned = facts();
+    const open = unresolvedPresets(
+      scanned,
+      cfg.skills,
+      cfg.suggestions?.ignorePresets,
+    );
+    // Recommended presets nobody enabled or ignored: surfaced on every route result so
+    // the agent resolves them before starting instead of skipping them silently.
+    const unresolved = open.length
+      ? {
+          unresolvedPresets: open,
+          unresolvedPresetsNote:
+            "Enable each recommended preset with its command, or list it under suggestions.ignorePresets in backstage.yaml, before starting work.",
+        }
+      : {};
     const decision = route({
       request: requestText(positionals.slice(1)),
-      stack: stack(),
+      stack: scanned.profiles,
       paths: v("path") ? [v("path") as string] : undefined,
       overrides: {
         engine: v("engine"),
@@ -186,7 +202,7 @@ export function orchestrationCommand(ctx: OrchestrationContext): unknown {
         decision,
         planDigest: digest(JSON.stringify(composePlan(decision).nodes)),
       });
-      return { route: decision, receipt };
+      return { route: decision, receipt, ...unresolved };
     }
     if (flag("explain"))
       return {
@@ -207,8 +223,9 @@ export function orchestrationCommand(ctx: OrchestrationContext): unknown {
         assumptions: decision.assumptions,
         executionAllowed: decision.executionAllowed,
         stages: topoOrder(composePlan(decision).nodes),
+        ...unresolved,
       };
-    return decision;
+    return { ...decision, ...unresolved };
   }
 
   if (cmd === "research") {

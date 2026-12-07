@@ -121,15 +121,16 @@ All providers are optional, installed only by an operator, and off for routine w
 
 `backstage agents status|capabilities|doctor|verify|repair` reports each client's installed version, managed files, MCP registration, synced skills and hooks. `doctor` performs a real MCP handshake with the local server. Capabilities are `supported`, `unsupported` or `unknown`, each marked `documented` or `observed`. `repair` prints a plan and writes nothing.
 
-`agentHooks.mode` selects enforcement:
+`agentHooks.mode` selects enforcement. Enforcement is on by default (`workflow-required`); `backstage doctor` reports a missing hook as a failure with an approval-gated install command, and nothing is written to host settings until you run it with `--apply --approve`. Set `off` explicitly to opt out.
+
 
 | Mode | Effect |
 | --- | --- |
 | `off` | No enrichment or gating (agent approval of gated tasks is still refused) |
-| `enrich` (default) | Attach graded context to raw searches |
+| `enrich` | Attach graded context to raw searches |
 | `nudge` | Suggest Backstage search |
 | `consult-unlock` | Raw search and edits unlock after one consultation or a valid receipt |
-| `workflow-required` | Edits need a valid consultation receipt, an active task or an active run; reads stay open |
+| `workflow-required` (default) | Edits need a valid consultation receipt, an active task or an active run; reads stay open |
 | `strict` | `workflow-required`, plus raw discovery needs a receipt or consultation |
 | `deny` | Legacy: refuse raw discovery in favor of Backstage search |
 

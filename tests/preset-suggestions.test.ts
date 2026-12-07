@@ -8,6 +8,7 @@ import {
   LARGE_REPO_CODE_FILES,
   type SuggestionFacts,
   suggestPresets,
+  unresolvedPresets,
 } from "../src/detection/presets";
 import { scan } from "../src/detection/scan";
 import { skillPresets } from "../src/registry/catalog";
@@ -391,4 +392,103 @@ test("suggestions.ignorePresets in backstage.yaml silences a preset and is schem
   const list = out.suggestedPresets.map((s) => s.preset);
   expect(list).toContain("frontend-design");
   expect(list).not.toContain("accessibility");
+});
+
+// --- Unresolved recommendations are surfaced by route and doctor ------------
+
+const webFixture = () =>
+  fixture({
+    "package.json": '{"name":"web","scripts":{"start":"x"}}',
+    "public/index.html": "<!doctype html><title>t</title>",
+    "README.md": "# web",
+    "src/app.test.ts": "",
+  });
+type Unresolved = { preset: string; command: string };
+
+test("route and doctor list recommended presets nobody has resolved", async () => {
+  const root = webFixture();
+  await main(["init", "-p", root, "--agent", "claude", "--apply"]);
+  const routed = (await main([
+    "route",
+    "build a landing page",
+    "-p",
+    root,
+  ])) as {
+    unresolvedPresets?: Unresolved[];
+  };
+  expect(routed.unresolvedPresets?.map((p) => p.preset)).toEqual([
+    "frontend-design",
+    "accessibility",
+    "fullstack",
+  ]);
+  expect(routed.unresolvedPresets?.[0]?.command).toContain("--apply");
+  const explained = (await main([
+    "route",
+    "build a landing page",
+    "--explain",
+    "-p",
+    root,
+  ])) as { unresolvedPresets?: Unresolved[] };
+  expect(explained.unresolvedPresets).toHaveLength(3);
+  const doc = (await main(["doctor", "--fix", "-p", root])) as {
+    unresolvedPresets: Unresolved[];
+    remediation: string[];
+  };
+  expect(doc.unresolvedPresets).toHaveLength(3);
+  expect(doc.remediation).toContain(
+    "backstage skills enable --preset frontend-design --apply",
+  );
+});
+
+test("enabling or ignoring a preset resolves it, and 'consider' hints never count", async () => {
+  const root = webFixture();
+  await main(["init", "-p", root, "--agent", "claude", "--apply"]);
+  await main([
+    "skills",
+    "enable",
+    "--preset",
+    "frontend-design",
+    "-p",
+    root,
+    "--apply",
+  ]);
+  let routed = (await main(["route", "build a landing page", "-p", root])) as {
+    unresolvedPresets?: Unresolved[];
+  };
+  expect(routed.unresolvedPresets?.map((p) => p.preset)).toEqual([
+    "accessibility",
+    "fullstack",
+  ]);
+  for (const p of ["accessibility", "fullstack"])
+    await main(["skills", "enable", "--preset", p, "-p", root, "--apply"]);
+  routed = (await main(["route", "build a landing page", "-p", root])) as {
+    unresolvedPresets?: Unresolved[];
+  };
+  expect(routed.unresolvedPresets).toBeUndefined();
+
+  const ignored = webFixture();
+  await main(["init", "-p", ignored, "--agent", "claude", "--apply"]);
+  writeFileSync(
+    join(ignored, "backstage.yaml"),
+    `${(await Bun.file(join(ignored, "backstage.yaml")).text()).trimEnd()}\nsuggestions:\n  ignorePresets: [frontend-design, accessibility, fullstack]\n`,
+  );
+  const quiet = (await main([
+    "route",
+    "build a landing page",
+    "-p",
+    ignored,
+  ])) as {
+    unresolvedPresets?: Unresolved[];
+  };
+  expect(quiet.unresolvedPresets).toBeUndefined();
+  // 'consider' hints (a repo with no tests) are not unresolved.
+  expect(
+    unresolvedPresets(
+      {
+        profiles: [],
+        signals: { readme: true, docsPages: 0, tests: false, codeFiles: 3 },
+      },
+      [],
+    ),
+  ).toEqual([]);
 });

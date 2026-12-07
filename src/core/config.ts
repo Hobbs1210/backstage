@@ -53,6 +53,8 @@ export type AgentHookMode =
   | "workflow-required"
   | "strict"
   | "deny";
+/** Hook enforcement is on by default: edits need a consultation receipt or an active task. */
+export const DEFAULT_HOOK_MODE: AgentHookMode = "workflow-required";
 export interface ArchitectureLayerRule {
   name: string;
   paths: string[];
@@ -286,6 +288,7 @@ export interface Config {
 export const defaults: Config = {
   version: 1,
   localMcp: false,
+  agentHooks: { mode: DEFAULT_HOOK_MODE },
   agents: ["codex"],
   profiles: [],
   disableProfiles: [],
