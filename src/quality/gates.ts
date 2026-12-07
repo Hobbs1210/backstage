@@ -130,7 +130,7 @@ function discoverGates(
   cfg: Config,
   options: { workspace?: string; changed?: boolean } = {},
 ): { planned: PlannedGate[]; note?: string } {
-  const facts = scan(root, cfg.exclude, cfg.spec);
+  const facts = scan(root, cfg.exclude, cfg.spec, cfg.preview);
   let boundaries = facts.boundaries;
   let customs = cfg.gates;
   let note: string | undefined;

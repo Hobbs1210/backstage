@@ -288,7 +288,7 @@ function readmeLine(cfg: Config) {
   return "\nREADME: when a change alters install, usage, configuration, scripts, license, runtime versions, or CI, update the README in the same change; run backstage readme scan before finishing, take commands and badges only from backstage readme facts and backstage readme badges, refresh <!-- backstage:readme:<name> --> blocks only through a reviewed backstage readme sync digest, and never overwrite hand-written README prose.";
 }
 export function desired(root: string, cfg: Config): Desired {
-  const facts = scan(root, cfg.exclude, cfg.spec),
+  const facts = scan(root, cfg.exclude, cfg.spec, cfg.preview),
     profiles = [...new Set([...facts.profiles, ...cfg.profiles])].filter(
       (p) => !cfg.disableProfiles.includes(p),
     );

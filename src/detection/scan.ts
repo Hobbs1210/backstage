@@ -48,7 +48,78 @@ export const frameworks: Record<string, string> = {
   duckdb: "duckdb",
   mssql: "sql-server",
   "@azure/service-bus": "azure-service-bus",
+  // Build tools and UI libraries.
+  vite: "vite",
+  webpack: "webpack",
+  storybook: "storybook",
+  "@mui/material": "mui",
+  "@chakra-ui/react": "chakra",
+  bootstrap: "bootstrap",
+  "framer-motion": "motion",
+  // Mobile and desktop shells.
+  "react-native": "react-native",
+  expo: "expo",
+  electron: "electron",
+  "@tauri-apps/api": "tauri",
+  "@tauri-apps/cli": "tauri",
+  // Browser testing.
+  cypress: "cypress",
+  puppeteer: "puppeteer",
+  // Servers and APIs.
+  fastify: "fastify",
+  hono: "hono",
+  koa: "koa",
+  "@nestjs/core": "nestjs",
+  "@trpc/server": "trpc",
+  graphql: "graphql",
+  "@apollo/server": "apollo",
+  // Data stores and ORMs.
+  mongoose: "mongodb",
+  mongodb: "mongodb",
+  typeorm: "typeorm",
+  sequelize: "sequelize",
+  knex: "knex",
+  mysql2: "mysql",
+  // Quality tooling.
+  eslint: "eslint",
+  prettier: "prettier",
+  "@biomejs/biome": "biome",
+  // Authentication, analytics, consent, and payments.
+  passport: "auth",
+  "next-auth": "auth",
+  "@auth/core": "auth",
+  jsonwebtoken: "auth",
+  bcrypt: "auth",
+  bcryptjs: "auth",
+  lucia: "auth",
+  "@segment/analytics-next": "analytics",
+  "@segment/analytics-node": "analytics",
+  "posthog-js": "analytics",
+  "posthog-node": "analytics",
+  "mixpanel-browser": "analytics",
+  "react-ga4": "analytics",
+  "@vercel/analytics": "analytics",
+  "vanilla-cookieconsent": "cookie-consent",
+  "react-cookie-consent": "cookie-consent",
+  stripe: "payments",
+  "@stripe/stripe-js": "payments",
+  braintree: "payments",
+  // Games and creative code.
+  phaser: "phaser",
+  "pixi.js": "pixi",
+  remotion: "creative-code",
+  "@motion-canvas/core": "creative-code",
+  p5: "creative-code",
+  three: "creative-code",
 };
+/** Package scopes that map to one profile regardless of the package name. */
+const scopedFrameworks: [string, string][] = [
+  ["@storybook/", "storybook"],
+  ["@radix-ui/", "radix"],
+  ["@sentry/", "analytics"],
+  ["@amplitude/", "analytics"],
+  ["@remotion/", "creative-code"],
+];
 const markers: Record<string, string> = {
   "bun.lock": "bun",
   "bun.lockb": "bun",
@@ -74,6 +145,125 @@ const markers: Record<string, string> = {
   "flyway.conf": "migrations",
   "flyway.toml": "migrations",
   "project.godot": "godot",
+  "pubspec.yaml": "dart",
+  "Package.swift": "swift",
+  "AndroidManifest.xml": "android",
+};
+/**
+ * Language manifests read for framework and library names. Each entry pairs a
+ * manifest file name with word patterns and the profile they add.
+ */
+const manifestLibraries: [RegExp, [string, string][]][] = [
+  [
+    /^(?:pyproject\.toml|requirements.*\.txt|setup\.cfg|Pipfile)$/,
+    [
+      ["fastapi", "fastapi"],
+      ["django", "django"],
+      ["flask", "flask"],
+      ["sqlalchemy", "sqlalchemy"],
+      ["alembic", "alembic"],
+      ["celery", "celery"],
+      ["pytest", "pytest"],
+      ["pyjwt|authlib|passlib", "auth"],
+      ["posthog|mixpanel|segment-analytics|sentry-sdk", "analytics"],
+      ["stripe", "payments"],
+      ["pygame", "pygame"],
+      ["ruff", "ruff"],
+    ],
+  ],
+  [
+    /^go\.mod$/,
+    [
+      ["gin-gonic/gin", "gin"],
+      ["labstack/echo", "echo"],
+      ["go-chi/chi", "chi"],
+      ["gorm\\.io/gorm", "gorm"],
+      ["jackc/pgx|lib/pq", "postgresql"],
+      ["golang-jwt", "auth"],
+    ],
+  ],
+  [
+    /^Cargo\.toml$/,
+    [
+      ["axum", "axum"],
+      ["actix-web", "actix"],
+      ["sqlx", "sqlx"],
+      ["tokio", "tokio"],
+      ["bevy", "bevy"],
+      ["jsonwebtoken", "auth"],
+    ],
+  ],
+  [
+    /^(?:pom\.xml|build\.gradle(?:\.kts)?)$/,
+    [
+      ["spring-boot", "spring"],
+      ["quarkus", "quarkus"],
+      ["spring-security", "auth"],
+      ["com\\.android\\.(?:application|library)", "android"],
+    ],
+  ],
+  [/^pubspec\.yaml$/, [["flutter", "flutter"]]],
+];
+/** Build, test, and design-system config files; they mark their directory. */
+const configFiles: [RegExp, string][] = [
+  [/^tailwind\.config\.[cm]?[jt]s$/, "tailwind"],
+  [/^vite\.config\.[cm]?[jt]s$/, "vite"],
+  [/^webpack\.config\.[cm]?[jt]s$/, "webpack"],
+  [/^playwright\.config\.[cm]?[jt]s$/, "playwright"],
+  [/^cypress\.config\.[cm]?[jt]s$/, "cypress"],
+];
+/** Repository-level tooling; adds a profile without creating a boundary. */
+const repoFiles: [RegExp, string][] = [
+  [/^\.gitlab-ci\.ya?ml$/, "gitlab-ci"],
+  [/^azure-pipelines\.ya?ml$/, "azure-pipelines"],
+  [/^bitbucket-pipelines\.ya?ml$/, "bitbucket-pipelines"],
+  [/^Jenkinsfile$/, "jenkins"],
+  [/^\.circleci\/config\.ya?ml$/, "circleci"],
+  [/^turbo\.json$/, "turborepo"],
+  [/^nx\.json$/, "nx"],
+  [/^lerna\.json$/, "lerna"],
+  [/^pnpm-workspace\.yaml$/, "pnpm-workspace"],
+  [/(?:^|\/)(?:\.eslintrc(?:\.[a-z]+)?|eslint\.config\.[cm]?[jt]s)$/, "eslint"],
+  [/(?:^|\/)biome\.jsonc?$/, "biome"],
+  [
+    /(?:^|\/)(?:\.prettierrc(?:\.[a-z]+)?|prettier\.config\.[cm]?[jt]s)$/,
+    "prettier",
+  ],
+  [/(?:^|\/)\.?ruff\.toml$/, "ruff"],
+  [/(?:^|\/)\.storybook\//, "storybook"],
+  [/(?:^|\/)ProjectSettings\/ProjectVersion\.txt$/, "unity"],
+  [/\.xcodeproj\/project\.pbxproj$/, "swift"],
+  [/\.vue$/, "vue"],
+  [/\.svelte$/, "svelte"],
+  [/\.astro$/, "astro"],
+];
+/**
+ * File-name heuristics. They are reported separately as low confidence because
+ * a matching name does not prove the stack (a stray HTML fixture, a schema with
+ * an `email` column in a test).
+ */
+const heuristicFiles: [RegExp, string][] = [
+  [/\.html?$/, "html"],
+  [
+    /(?:^|\/)(?:DESIGN\.md|(?:design-)?tokens\.json|[^/]+\.tokens\.json)$/,
+    "design-tokens",
+  ],
+];
+const personalData =
+  /\b(?:email|phone(?:_?number)?|date_?of_?birth|dob|ssn|social_?security|street_?address|postal_?code)\b/i;
+const codeExt =
+  /\.(?:[cm]?[jt]sx?|py|go|rs|rb|php|java|kt|kts|cs|fs|vb|swift|ex|exs|scala|vue|svelte|dart|gd)$/i;
+const testPath =
+  /(?:^|\/)(?:tests?|__tests__|spec|e2e)\/|\.(?:test|spec)\.[cm]?[jt]sx?$|_test\.(?:go|py)$|(?:^|\/)test_[^/]+\.py$|Tests?\.cs$|(?:^|\/)src\/test\//;
+export type ScanSignals = {
+  /** A README at the repository root. */
+  readme: boolean;
+  /** Markdown pages under docs/. */
+  docsPages: number;
+  /** Test files or test directories anywhere in the tree. */
+  tests: boolean;
+  /** Source files with a known code extension. */
+  codeFiles: number;
 };
 /** compose.yaml, compose.yml, docker-compose.yaml, docker-compose.yml and their .override variants. */
 export const composeFile = /^(?:docker-)?compose(?:\.override)?\.ya?ml$/;
@@ -162,17 +352,35 @@ type Boundary = {
   scripts: string[];
   packageManager?: string;
 };
+/** Normalized relative preview directory, or null when it cannot be skipped. */
+function previewPrefix(preview: string | undefined) {
+  const p = (preview ?? "").replace(/\\/g, "/").replace(/^\.\/|\/+$/g, "");
+  if (!p || p === "." || p.startsWith("..") || isAbsolute(p)) return null;
+  return p;
+}
 export function scan(
   root: string,
   exclude: string[] = [],
   spec: { root?: string } = {},
+  preview: string | undefined = "design-preview",
 ) {
   const SPEC_MARKERS = specMarkers(spec.root);
   let top: string | undefined;
-  const paths = files(root, exclude),
+  // Design previews are Backstage output, not the project's own stack.
+  const skipDir = previewPrefix(preview);
+  const paths = files(root, exclude).filter(
+      (p) => !skipDir || (p !== skipDir && !p.startsWith(`${skipDir}/`)),
+    ),
     groups: Record<string, Boundary> = Object.create(null),
     repoProfiles = new Set<string>(),
+    heuristic = new Set<string>(),
     warnings: string[] = [];
+  const signals: ScanSignals = {
+    readme: false,
+    docsPages: 0,
+    tests: false,
+    codeFiles: 0,
+  };
   function group(path: string) {
     const dir = posix.dirname(path);
     groups[dir] ??= {
@@ -185,6 +393,35 @@ export function scan(
   }
   for (const path of paths) {
     const name = basename(path);
+    if (/^readme(?:\.[a-z]+)?$/i.test(path)) signals.readme = true;
+    if (/^docs\/.+\.mdx?$/i.test(path)) signals.docsPages++;
+    if (codeExt.test(name)) {
+      signals.codeFiles++;
+      if (testPath.test(path)) signals.tests = true;
+    }
+    for (const [rx, libs] of manifestLibraries) {
+      if (!rx.test(name)) continue;
+      const text = source(root, path) ?? "";
+      for (const [pattern, profile] of libs)
+        if (new RegExp(`\\b(?:${pattern})\\b`, "i").test(text))
+          group(path).profiles.push(profile);
+    }
+    for (const [rx, profile] of configFiles)
+      if (rx.test(name)) group(path).profiles.push(profile);
+    for (const [rx, profile] of repoFiles)
+      if (rx.test(path)) repoProfiles.add(profile);
+    for (const [rx, profile] of heuristicFiles)
+      if (rx.test(path) && name !== "index.html") heuristic.add(profile);
+    if (
+      (name === "schema.prisma" || /\.sql$/i.test(name)) &&
+      personalData.test(source(root, path) ?? "")
+    )
+      heuristic.add("personal-data");
+    if (
+      /\.csproj$/.test(name) &&
+      /<UseMaui>\s*true/i.test(source(root, path) ?? "")
+    )
+      group(path).profiles.push("maui");
     if (/\.(tf|bicep)$/.test(name))
       group(path).profiles.push(name.endsWith(".tf") ? "terraform" : "azure");
     if (
@@ -247,6 +484,7 @@ export function scan(
     try {
       const p = JSON.parse(source(root, path) ?? "");
       g.scripts = Object.keys(p.scripts ?? {}).sort();
+      if (p.workspaces) repoProfiles.add("monorepo");
       const pmName =
         typeof p.packageManager === "string"
           ? p.packageManager.split("@")[0]
@@ -271,7 +509,9 @@ export function scan(
           (Object.hasOwn(frameworks, pkg) ? frameworks[pkg] : null) ??
           (pkg.startsWith("@tanstack/")
             ? pkg.slice(1).replace("/", "-")
-            : null);
+            : null) ??
+          scopedFrameworks.find(([scope]) => pkg.startsWith(scope))?.[1] ??
+          null;
         if (id) {
           g.profiles.push(id);
           g.versions[id] = alias?.[2] ?? val;
@@ -364,16 +604,26 @@ export function scan(
   }
   for (const g of Object.values(groups))
     g.profiles = [...new Set(g.profiles)].sort();
+  for (const id of ["turborepo", "nx", "lerna", "pnpm-workspace"])
+    if (repoProfiles.has(id)) repoProfiles.add("monorepo");
+  const confirmed = new Set([
+    "core",
+    ...Object.values(groups).flatMap((g) => g.profiles),
+    ...repoProfiles,
+  ]);
+  const heuristicProfiles = [...heuristic]
+    .filter((p) => !confirmed.has(p))
+    .sort();
   return {
     project: basename(root),
     boundaries: Object.values(groups),
-    profiles: [
-      ...new Set([
-        "core",
-        ...Object.values(groups).flatMap((g) => g.profiles),
-        ...repoProfiles,
-      ]),
-    ].sort(),
+    profiles: [...confirmed].sort(),
+    /**
+     * Profiles suggested only by file names. They inform preset suggestions
+     * but never select upstream dependencies.
+     */
+    heuristicProfiles,
+    signals,
     warnings,
   };
 }

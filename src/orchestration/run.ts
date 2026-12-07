@@ -130,7 +130,7 @@ export function planRun(
     paths?: string[];
   } = {},
 ) {
-  const stack = scan(root, cfg.exclude, cfg.spec).profiles;
+  const stack = scan(root, cfg.exclude, cfg.spec, cfg.preview).profiles;
   const decision = route({
     request,
     stack,

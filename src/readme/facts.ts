@@ -747,7 +747,7 @@ export function readmeFacts(
   const has = (p: string) => all.has(prefix + p);
   const ev = (p: string, key?: string) =>
     `${prefix}${p}${key ? `#${key}` : ""}`;
-  cache.scan ??= scan(root, cfg.exclude, cfg.spec);
+  cache.scan ??= scan(root, cfg.exclude, cfg.spec, cfg.preview);
   const facts = cache.scan;
   const boundary = facts.boundaries.find((b) => b.path === ws);
   const pkg = parseJson(at("package.json"));

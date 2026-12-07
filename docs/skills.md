@@ -31,6 +31,32 @@ backstage sync --apply
 | `game` | 4 | Godot-first game development: design document, provider selection, playable vertical slice, engine measurements, tests, and export validation | `backstage-game`, `backstage-performance`, `backstage-test`, `backstage-design` |
 | `creative-media` | 3 | Code-driven creative media: brief, storyboard, independent review, approved draft, and final render with playback and license checks | `backstage-creative-media`, `backstage-design`, `backstage-brand-identity` |
 
+### Preset Suggestions
+
+`backstage scan` and `backstage init --dry-run` list presets that fit the detected stack and still have skills that are not enabled. Suggestions are read-only: nothing is enabled until you run `backstage skills enable --preset <name> --apply`, which adds to the current skills. (`init --preset` and `configure --preset` replace the skill set instead.)
+
+| Suggested preset | Recommended when | Shown as "consider" when |
+| --- | --- | --- |
+| `frontend-design`, `accessibility` | A UI stack, component file (`.vue`, `.svelte`, `.astro`), `index.html`, mobile or desktop shell, or design-system library is detected | The only evidence is a file name: another `.html` page or a `DESIGN.md` or tokens file |
+| `fullstack` | A confirmed UI plus a server framework, database, or server runtime | The UI side is only a file-name hint |
+| `backend` | A server framework, API layer, database, or ORM | — |
+| `spec` | A Backstage, OpenSpec, or Spec Kit layout | — |
+| `security-ops` | Containers, Kubernetes, Terraform, Bicep, or an auth library | Only a CI system is detected |
+| `privacy`, `compliance` | — | Analytics SDKs, cookie consent, payments, or personal-data columns in `schema.prisma` or `.sql` files |
+| `game` | Godot | Unity, Phaser, PixiJS, Bevy, or pygame |
+| `creative-media` | — | Remotion, Motion Canvas, p5, or three.js |
+| `readme` | Code without a root README | — |
+| `docs` | — | Five or more Markdown pages under `docs/` |
+| `hygiene` | — | 500 or more code files, or a monorepo |
+| `starter` | — | Code without any test files |
+
+`scan` reports file-name-only matches under `heuristicProfiles`. They feed suggestions but never select upstream dependencies. Design previews (`preview`, default `design-preview/`) are skipped. To silence a suggestion permanently:
+
+```yaml
+suggestions:
+  ignorePresets: [creative-media, starter]
+```
+
 ---
 
 ## Built-In Skills (123 across 15 Domains)

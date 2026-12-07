@@ -97,8 +97,8 @@ Without `key`, Backstage uses Git's SSH signing key (`gpg.format=ssh` and `user.
 
 | Command | Summary |
 | --- | --- |
-| `backstage init [--interactive] [--agent auto\|CLIENT,...] [--preset NAME] [--profile P,...] [--apply]` | Initialize `backstage.yaml`, `backstage.lock`, and managed client instructions/skills |
-| `backstage scan [--workspace DIR] [--changed]` | Discover package boundaries, lockfile-resolved versions, scripts, and detected profiles |
+| `backstage init [--interactive] [--agent auto\|CLIENT,...] [--preset NAME] [--profile P,...] [--apply]` | Initialize `backstage.yaml`, `backstage.lock`, and managed client instructions/skills; a dry run also lists `suggestedPresets` |
+| `backstage scan [--workspace DIR] [--changed]` | Discover package boundaries, lockfile-resolved versions, scripts, detected profiles, file-name-only `heuristicProfiles`, repository `signals`, and `suggestedPresets` with confidence and the skills each adds ([Preset Suggestions](skills.md#preset-suggestions)) |
 | `backstage status` | Report managed state, active config, and local task/index summary |
 | `backstage validate` | Validate `backstage.yaml`, verify `backstage.lock` against `schemas/lock.schema.json`, and assert zero managed drift |
 | `backstage sync [--scope project\|user] [--apply]` | Reconcile managed client files with `backstage.yaml` and `backstage.lock` (or preview/apply user-level MCP configs with `--scope user --apply --approve DIGEST`) |

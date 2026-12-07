@@ -169,6 +169,24 @@
       "type": "string",
       "pattern": "^[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*$"
     },
+    "suggestions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Preset suggestions printed by backstage scan and backstage init. Read-only hints; nothing is enabled automatically.",
+      "properties": {
+        "ignorePresets": {
+          "type": "array",
+          "description": "Preset names never to suggest for this project.",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        }
+      }
+    },
     "mandatoryGates": {
       "type": "array",
       "items": {

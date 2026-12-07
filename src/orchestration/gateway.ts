@@ -270,7 +270,7 @@ const BUILTINS: Tool[] = [
       );
       return {
         ...res,
-        boundaries: scan(root, cfg.exclude, cfg.spec).boundaries,
+        boundaries: scan(root, cfg.exclude, cfg.spec, cfg.preview).boundaries,
         architectureCheck: checkArchitecture(root, cfg),
         contracts: queryContracts(root, { limit: 30 }),
       };
@@ -286,7 +286,7 @@ const BUILTINS: Tool[] = [
     permissions: ["read:project"],
     source: "builtin:src/detection/scan.ts#scan",
     cache: "workspace",
-    handler: ({ root, cfg }) => scan(root, cfg.exclude, cfg.spec),
+    handler: ({ root, cfg }) => scan(root, cfg.exclude, cfg.spec, cfg.preview),
   },
   {
     name: "backstage.registry-inspect",

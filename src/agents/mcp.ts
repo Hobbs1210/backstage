@@ -903,7 +903,7 @@ export function createMcpSession(
                 uri,
                 mimeType: "application/json",
                 text: JSON.stringify(
-                  scan(root, cfg.exclude, cfg.spec),
+                  scan(root, cfg.exclude, cfg.spec, cfg.preview),
                   null,
                   2,
                 ),
@@ -1115,7 +1115,7 @@ export function createMcpSession(
             }
             case "project_scan": {
               checkKeys(args, ["if_none_match", "format"]);
-              payload = scan(root, cfg.exclude, cfg.spec);
+              payload = scan(root, cfg.exclude, cfg.spec, cfg.preview);
               break;
             }
             case "trace_symbol": {
@@ -1162,7 +1162,8 @@ export function createMcpSession(
               );
               payload = {
                 ...res,
-                boundaries: scan(root, cfg.exclude, cfg.spec).boundaries,
+                boundaries: scan(root, cfg.exclude, cfg.spec, cfg.preview)
+                  .boundaries,
                 architectureCheck: checkArchitecture(root, cfg),
                 contracts: queryContracts(root, { limit: 30 }),
               };
@@ -1191,7 +1192,7 @@ export function createMcpSession(
                 throw new RpcError(-32602, "request is required");
               const decision = route({
                 request,
-                stack: scan(root, cfg.exclude, cfg.spec).profiles,
+                stack: scan(root, cfg.exclude, cfg.spec, cfg.preview).profiles,
                 simulationPolicy: {
                   enabled: cfg.orchestration?.simulation?.enabled === true,
                 },

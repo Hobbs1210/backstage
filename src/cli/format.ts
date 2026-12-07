@@ -34,6 +34,32 @@ function table(headers: string[], rows: string[][]) {
 
 type Rec = Record<string, unknown>;
 
+/** Preset suggestions from scan and init, with the skills each would add. */
+function presetLines(value: unknown): string[] {
+  const list = Array.isArray(value) ? (value as Rec[]) : [];
+  if (!list.length) return [];
+  const shown = (skills: string[]) =>
+    skills.length > 3
+      ? `${skills.slice(0, 3).join(", ")}, +${skills.length - 3} more`
+      : skills.join(", ");
+  return [
+    "",
+    c.bold("Suggested presets"),
+    table(
+      ["PRESET", "CONFIDENCE", "BECAUSE", "ADDS"],
+      list.map((s) => [
+        String(s.preset),
+        String(s.confidence ?? "recommended"),
+        ((s.because as string[]) ?? []).join(", "),
+        shown((s.addsSkills as string[]) ?? []),
+      ]),
+    ),
+    c.dim(
+      "Enable: backstage skills enable --preset <name> --apply (adds to the current skills). Silence one: list it under suggestions.ignorePresets in backstage.yaml.",
+    ),
+  ];
+}
+
 export function formatHuman(
   cmd: string | undefined,
   sub: string | undefined,
@@ -131,6 +157,12 @@ export function formatHuman(
         ),
       );
     }
+    const heuristic = (r.heuristicProfiles as string[]) ?? [];
+    if (heuristic.length)
+      lines.push(
+        `${c.bold("Possible (file names only):")} ${heuristic.join(", ")}`,
+      );
+    lines.push(...presetLines(r.suggestedPresets));
     const warnings = (r.warnings as string[]) ?? [];
     if (warnings.length)
       lines.push("", c.yellow(`Warnings: ${warnings.join("; ")}`));
@@ -236,6 +268,7 @@ export function formatHuman(
     }
     if (r.gitignoreWarning)
       lines.push("", c.yellow(`Warning: ${r.gitignoreWarning}`));
+    lines.push(...presetLines(r.suggestedPresets));
     return lines.join("\n");
   }
 

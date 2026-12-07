@@ -265,6 +265,8 @@ export interface Config {
   spec?: SpecConfig;
   readme?: ReadmeConfig;
   orchestration?: OrchestrationConfig;
+  /** Preset suggestions from scan and init; nothing is enabled automatically. */
+  suggestions?: { ignorePresets?: string[] };
   agents: Client[];
   profiles: string[];
   disableProfiles: string[];

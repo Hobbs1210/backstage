@@ -63,6 +63,7 @@ import {
   startLocalDaemon,
   stopDaemon,
 } from "./daemon/server";
+import { type SuggestionFacts, suggestPresets } from "./detection/presets";
 import { frameworks, scan } from "./detection/scan";
 import { docs } from "./docs/pipeline";
 import {
@@ -598,7 +599,7 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
   const effectiveProfiles = () =>
     [
       ...new Set([
-        ...scan(root, cfg.exclude, cfg.spec).profiles,
+        ...scan(root, cfg.exclude, cfg.spec, cfg.preview).profiles,
         ...cfg.profiles,
       ]),
     ].filter((p) => !cfg.disableProfiles.includes(p));
@@ -1204,7 +1205,15 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
       break;
     }
     case "scan": {
-      const facts = scan(root, cfg.exclude, cfg.spec);
+      const withPresets = <T extends SuggestionFacts>(r: T) => ({
+        ...r,
+        suggestedPresets: suggestPresets(
+          r,
+          cfg.skills,
+          cfg.suggestions?.ignorePresets,
+        ),
+      });
+      const facts = scan(root, cfg.exclude, cfg.spec, cfg.preview);
       const ws = v("workspace")?.replace(/\/+$/, "");
       let boundaries = facts.boundaries;
       if (ws && ws !== ".") {
@@ -1225,22 +1234,22 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
         const profiles = [
           ...new Set(boundaries.flatMap((b) => b.profiles)),
         ].sort();
-        return {
+        return withPresets({
           ...facts,
           ...(ws && ws !== "." ? { workspace: ws } : {}),
           changed: true,
           changedFiles: dirty,
           boundaries,
           profiles,
-        };
+        });
       }
       if (ws && ws !== ".") {
         const profiles = [
           ...new Set(boundaries.flatMap((b) => b.profiles)),
         ].sort();
-        return { ...facts, workspace: ws, boundaries, profiles };
+        return withPresets({ ...facts, workspace: ws, boundaries, profiles });
       }
-      return facts;
+      return withPresets(facts);
     }
     case "doctor": {
       const coreTools = [
@@ -1531,6 +1540,20 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
           };
         }
       }
+      if (cmd === "init" && !result.applied) {
+        // Preview only: point at presets the detected stack calls for.
+        const suggestedPresets = suggestPresets(
+          scan(
+            root,
+            effectiveForRun.exclude,
+            effectiveForRun.spec,
+            effectiveForRun.preview,
+          ),
+          effectiveForRun.skills,
+          effectiveForRun.suggestions?.ignorePresets,
+        );
+        return { ...result, config: configResult, suggestedPresets };
+      }
       return { ...result, config: configResult };
     }
     case "rollback":
@@ -1644,7 +1667,7 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
       if (sub === "list") return names;
       if (sub === "presets" && isSkill) return skillPresets;
       if (sub === "detect" && !isSkill)
-        return scan(root, cfg.exclude, cfg.spec);
+        return scan(root, cfg.exclude, cfg.spec, cfg.preview);
       if (sub === "update" && isSkill) return plan("sync");
       if (isSkill && sub === "enable" && presetArg) {
         const preset = skillPresets[presetArg];
@@ -1893,7 +1916,7 @@ export async function main(argv: string[], io: MainIO = {}): Promise<unknown> {
       if (cmd === "map" && "hits" in result)
         return {
           ...result,
-          boundaries: scan(root, cfg.exclude, cfg.spec).boundaries,
+          boundaries: scan(root, cfg.exclude, cfg.spec, cfg.preview).boundaries,
         };
       return result;
     }

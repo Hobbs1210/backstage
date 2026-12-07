@@ -29,7 +29,7 @@ export async function runInitWizard(
   if (!process.stdin.isTTY)
     throw Error("Interactive wizard requires a TTY terminal.");
   const { detected } = detectClients(root);
-  const detectedScan = scan(root, base.exclude, base.spec);
+  const detectedScan = scan(root, base.exclude, base.spec, base.preview);
   const presetNames = Object.keys(skillPresets);
   const rl = createInterface({ input: process.stdin, output: process.stderr });
   try {

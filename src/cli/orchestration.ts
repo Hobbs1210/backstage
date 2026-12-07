@@ -156,7 +156,7 @@ function readJson<T>(root: string, rel: string): T {
  */
 export function orchestrationCommand(ctx: OrchestrationContext): unknown {
   const { root, cfg, cmd, sub, positionals, v, flag, apply } = ctx;
-  const stack = () => scan(root, cfg.exclude, cfg.spec).profiles;
+  const stack = () => scan(root, cfg.exclude, cfg.spec, cfg.preview).profiles;
 
   if (cmd === "route") {
     if (cfg.orchestration?.routing === "off")
